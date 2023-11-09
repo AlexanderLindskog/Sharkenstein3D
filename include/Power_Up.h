@@ -1,4 +1,4 @@
-#include "static.h"
+#include "Static.h"
 #if !defined(Power_up)
 #define Power_up
 
