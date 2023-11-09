@@ -1,9 +1,9 @@
 #if !defined(MAP)
 #define MAP
 
+#include <SFML/Graphics.hpp>
 #include <vector>
 
-#include "SFML/Graphics.hpp"
 
 class Map
 {

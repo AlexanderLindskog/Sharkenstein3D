@@ -1,7 +1,7 @@
 #if !defined(GAME_OBJECT)
 #define GAME_OBJECT
 
-#include "SFML/Graphics.hpp"
+#include <SFML/Graphics.hpp>
 
 class Game_Object
 {

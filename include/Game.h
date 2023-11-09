@@ -2,6 +2,7 @@
 #define GAME
 
 #include <vector>
+#include <SFML/Graphics.hpp>
 
 #include "Game_Object.h"
 #include "Map.h"
@@ -10,11 +11,11 @@
 class Game : public State
 {
 public:
-    Game() = default;
+    Game();
     ~Game();
     
-    void handle() override;
-    void update() override;
+    void handle(sf::Event) override;
+    void update(sf::Time) override;
     void render() override;
 private:
     Map map;
