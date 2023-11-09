@@ -1,6 +1,6 @@
 #include "Dynamic.h"
 
-#if !define(Projectile)
+#if !defined(Projectile)
 #define Projectile
 
 class Projectile : public Dynamic
