@@ -11,7 +11,7 @@ public:
     
     virtual void handle(sf::Event) = 0;
     virtual void update(sf::Time) = 0;
-    virtual void render() = 0;
+    virtual void render(sf::RenderWindow&) = 0;
 };
 
 

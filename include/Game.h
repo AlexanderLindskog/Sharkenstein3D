@@ -16,7 +16,7 @@ public:
     
     void handle(sf::Event) override;
     void update(sf::Time) override;
-    void render() override;
+    void render(sf::RenderWindow&) override; // kanske senare behöver bero av player
 private:
     Map map;
     Game_Object* player;
