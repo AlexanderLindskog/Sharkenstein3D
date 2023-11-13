@@ -3,7 +3,7 @@
 #include <stack>
 #include <memory>
 
-#include "Game.h"
+#include "Main_Menu.h"
 #include "State.h"
 
 using namespace std;
@@ -20,7 +20,7 @@ public:
                 states{},
                 clock{}
     {
-        states.push(new Game{});
+        states.push(new Main_Menu{});
     }
     ~program()
     {
@@ -48,7 +48,7 @@ public:
 
             states.top()->update(clock.restart());
             window.clear();
-            states.top()->render();
+            states.top()->render(window);
             window.display();
         }
     }
@@ -61,7 +61,7 @@ private:
 
 int main()
 {
-    program prog_example {};
-    prog_example.start();
+    program prog {};
+    prog.start();
     return 0;
 }
