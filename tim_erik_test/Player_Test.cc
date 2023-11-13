@@ -29,6 +29,11 @@ sf::Texture Player_Test::get_texture()
     return texture;
 }
 
+sf::Vector2f Player_Test::get_position()
+{
+    return position_vec;
+}
+
 void Player_Test::process_event(sf::Keyboard::Key key, bool checkPressed)
 {
     if(checkPressed == true)

@@ -1,11 +1,13 @@
 #include "Game_Object_test.h"
 #include "Star.h"
 #include "Player_Test.h"
+#include "Projectile_test.h"
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <iostream>
 #include <string>
+#include <stack>
 
 unsigned const screenw {640};
 unsigned const screenh {640};
@@ -14,6 +16,9 @@ unsigned const screenh {640};
 
 Player_Test player1{50,69, "shark.png"};
 Star star1{320,320, "star.png"};
+Projectile_test projectile{0, 0, "missile.png"};
+std::stack<Projectile_test> projectile_stack;
+
 
 
 
@@ -106,6 +111,11 @@ public:
                     {
                         player1.process_event(sf::Keyboard::D, true);
                     }
+                    if (event.key.code == sf::Keyboard::Space)
+                    {
+                        projectile.set_position(player1.get_position());
+                        projectile_stack.push(projectile);
+                    }
                 }
                 if (player1.get_sprite().getGlobalBounds().intersects(star1.get_sprite().getGlobalBounds()))
                 {
@@ -113,6 +123,15 @@ public:
                 }
             }
             window.clear();
+            if(!projectile_stack.empty())
+            {   
+                projectile_stack.top().update();
+                window.draw(projectile_stack.top().get_sprite());
+                if (projectile_stack.top().get_position().x > 640)
+                {
+                    projectile_stack.pop();
+                }
+            }
             player1.update();
             star1.update();
             window.draw(star1.get_sprite());
