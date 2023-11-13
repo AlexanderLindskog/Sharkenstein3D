@@ -15,8 +15,6 @@ public:
     virtual void update(sf::Time) = 0;
     virtual void render(sf::RenderWindow&) = 0;
     virtual void get_next_state(std::stack<State*>&) = 0;
-
-    //std::stack<State> states;
 };
 
 
