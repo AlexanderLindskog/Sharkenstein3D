@@ -1,36 +1,57 @@
 #include <SFML/Graphics.hpp>
 
+#include "Game.h"
+#include "Hajscore.h"
 #include "Main_Menu.h"
 
 using namespace std;
 
 
 Main_Menu::Main_Menu()
-    : button {sf::Vector2f{200, 150}, sf::Vector2f{360, 640}}
-{
-    //button = new Button{};
-}
+: State {},
+  game      {sf::Vector2f{500, 120}, sf::Vector2f{640, 100}, "resources/images/game_button.png"},
+  haj_score {sf::Vector2f{500, 120}, sf::Vector2f{640, 250}, "resources/images/haj_score_button.png"}
+{}
 
 Main_Menu::~Main_Menu()
-{
-    //delete button;
-}
+{}
 
-void Main_Menu::handle(sf::Event const& event)
+void Main_Menu::handle(sf::Event event)
+{}
+
+void Main_Menu::update(sf::Time t_delta)
+{}
+
+void Main_Menu::render(sf::RenderWindow& window)
 {
-    if ( event.type == sf::Mouse::Left )
+    game.render(window);
+    haj_score.render(window);
+    
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
     {
-        return;
+        sf::Vector2f click {sf::Mouse::getPosition(window)};
+        
+        if (haj_score.check_click(click))
+        {
+            haj_score.press();
+        }
+        else if (game.check_click(click))
+        {
+            game.press();
+        }
     }
-}
 
-void Main_Menu::update(sf::Time const& t_delta)
-{
     return;
 }
 
-void Main_Menu::render(sf::RenderTarget& window)
+void Main_Menu::get_next_state(std::stack<State*>& states)
 {
-    button.render(window);
-    return;
+    if (haj_score.is_pressed())
+    {
+        states.push(new Hajscore {});
+    }
+    else if (game.is_pressed())
+    {
+        states.push(new Game {});
+    }
 }

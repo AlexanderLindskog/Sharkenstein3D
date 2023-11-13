@@ -13,6 +13,8 @@ class Game : public State
 public:
     Game();
     ~Game();
+    Game(Game const&) = delete;
+    Game& operator=(Game const&) = delete;
 
     void handle(sf::Event) override;
     void update(sf::Time) override;

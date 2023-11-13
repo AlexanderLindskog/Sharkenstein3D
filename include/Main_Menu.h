@@ -11,14 +11,14 @@ class Main_Menu : public State
 public:
     Main_Menu();
     ~Main_Menu();
-    Main_Menu(Main_Menu const&) = delete;
-    Main_Menu& operator=(Main_Menu const&) = delete;
 
-    void handle(sf::Event const&) override;
-    void update(sf::Time const&) override;
-    void render(sf::RenderTarget&) override;
+    void handle(sf::Event) override;
+    void update(sf::Time) override;
+    void render(sf::RenderWindow&) override;
+    void get_next_state(std::stack<State*>&) override;
 private:
-    Button button;
+    Button game;
+    Button haj_score;
 };
 
 #endif // MAIN_MENU

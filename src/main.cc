@@ -3,9 +3,8 @@
 #include <stack>
 #include <memory>
 
-#include "Game.h"
+#include "Main_Menu.h"
 #include "State.h"
-#include "Hajscore.h"
 
 using namespace std;
 
@@ -21,7 +20,7 @@ public:
                 states{},
                 clock{}
     {
-        states.push(new Hajscore{});
+        states.push(new Main_Menu{});
     }
     ~program()
     {

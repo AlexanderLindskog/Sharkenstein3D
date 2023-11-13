@@ -8,7 +8,7 @@
 #include "Hajscore.h"
 
 
-Game::Game() : map{}, player{}, game_objects{}
+Game::Game() : State{}, map{}, player{}, game_objects{}
 {
 
 }
@@ -37,9 +37,8 @@ void Game::render(sf::RenderWindow& window)
 
 void Game::get_next_state(std::stack<State*>& states)
 {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::H))
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
         states.pop();
-        states.push(new Hajscore{});
     }
 }

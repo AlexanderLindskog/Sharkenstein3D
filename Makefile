@@ -25,7 +25,7 @@ MAINFILE := main.cc
 # Object modules
 MAIN = $(addprefix $(OBJDIR)/, main.o  Game.o  State.o  Menu_State.o  Game.o)
 
-MAIN_MENU = $(addprefix $(OBJDIR)/, Main_Menu.o Button.o main.o)
+MAIN_MENU = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o )
 
 SHOWCASE = $(addprefix $(OBJDIR)/, showcase.o)
 
