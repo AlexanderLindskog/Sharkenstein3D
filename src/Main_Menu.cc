@@ -13,13 +13,10 @@ Main_Menu::Main_Menu()
   haj_score {sf::Vector2f{500, 120}, sf::Vector2f{640, 250}, "resources/images/haj_score_button.png"}
 {}
 
-Main_Menu::~Main_Menu()
+void Main_Menu::handle(sf::Event const& event)
 {}
 
-void Main_Menu::handle(sf::Event event)
-{}
-
-void Main_Menu::update(sf::Time t_delta)
+void Main_Menu::update(sf::Time const& t_delta)
 {}
 
 void Main_Menu::render(sf::RenderWindow& window)

@@ -8,19 +8,17 @@
 #include "Hajscore.h"
 
 
-Game::Game() : State{}, map{}, player{}, game_objects{}
+Game::Game() : State{}, map{}, game_objects{}
 {
 
 }
 
-Game::~Game() {}
-
-void Game::handle(sf::Event event)
+void Game::handle(sf::Event const& event)
 {
 
 }
 
-void Game::update(sf::Time t_delta)
+void Game::update(sf::Time const& t_delta)
 {
 
 }

@@ -8,10 +8,10 @@ Hajscore::Hajscore()
 : State {}
 {}
 
-void Hajscore::handle(sf::Event event)
+void Hajscore::handle(sf::Event const& event)
 {}
 
-void Hajscore::update(sf::Time t_delta)
+void Hajscore::update(sf::Time const& t_delta)
 {}
 
 void Hajscore::render(sf::RenderWindow& window)
