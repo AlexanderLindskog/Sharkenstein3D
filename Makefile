@@ -29,6 +29,8 @@ MAIN_MENU = $(addprefix $(OBJDIR)/, Main_Menu.o Button.o main.o)
 
 SHOWCASE = $(addprefix $(OBJDIR)/, showcase.o)
 
+STATE_TEST = $(addprefix $(OBJDIR)/, main.o Game.o State.o Hajscore.o)
+
 # Main objetice - created with 'make' or 'make main'.
 main.out: $(MAIN)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
@@ -38,6 +40,9 @@ Main_Menu.out: $(MAIN_MENU)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 showcase.out: $(SHOWCASE)
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
+
+state_test.out: $(STATE_TEST)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Part objectives

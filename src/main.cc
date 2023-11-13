@@ -3,8 +3,9 @@
 #include <stack>
 #include <memory>
 
-#include "Main_Menu.h"
+#include "Game.h"
 #include "State.h"
+#include "Hajscore.h"
 
 using namespace std;
 
@@ -20,7 +21,7 @@ public:
                 states{},
                 clock{}
     {
-        states.push(new Main_Menu{});
+        states.push(new Hajscore{});
     }
     ~program()
     {
@@ -35,7 +36,8 @@ public:
         while ( prog_is_running )
         {
             sf::Event event {};
-            
+            State* active_state = states.top();
+
             while ( window.pollEvent(event) )
             {
                 if ( event.type == sf::Event::Closed )
@@ -43,13 +45,14 @@ public:
                     prog_is_running = false;
                     window.close();
                 }
-                states.top()->handle(event);
+                active_state->handle(event);
             }
 
-            states.top()->update(clock.restart());
+            active_state->update(clock.restart());
             window.clear();
-            states.top()->render(window);
+            active_state->render(window);
             window.display();
+            active_state->get_next_state(states);
         }
     }
 private:

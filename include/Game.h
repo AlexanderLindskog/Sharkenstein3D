@@ -13,10 +13,11 @@ class Game : public State
 public:
     Game();
     ~Game();
-    
+
     void handle(sf::Event) override;
     void update(sf::Time) override;
-    void render() override;
+    void render(sf::RenderWindow&) override;
+    void get_next_state(std::stack<State*>&) override;
 private:
     Map map;
     Game_Object* player;
