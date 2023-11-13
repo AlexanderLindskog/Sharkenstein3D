@@ -9,9 +9,9 @@ public:
     State() = default;
     virtual ~State() = default;
     
-    virtual void handle(sf::Event) = 0;
-    virtual void update(sf::Time) = 0;
-    virtual void render() = 0;
+    virtual void handle(sf::Event const&) = 0;
+    virtual void update(sf::Time const&) = 0;
+    virtual void render(sf::RenderTarget&) = 0;
 };
 
 
