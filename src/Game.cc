@@ -18,7 +18,7 @@ void Game::handle(sf::Event const& event)
 
 }
 
-void Game::update(sf::Time const& t_delta)
+void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
 
 }

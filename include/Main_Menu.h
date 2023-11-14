@@ -13,7 +13,7 @@ public:
     ~Main_Menu() = default;
 
     void handle(sf::Event const&) override;
-    void update(sf::Time const&) override;
+    void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<State*>&) override;
 private:

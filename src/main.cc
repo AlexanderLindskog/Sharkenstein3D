@@ -47,7 +47,7 @@ public:
                 active_state->handle(event);
             }
 
-            active_state->update(clock.restart());
+            active_state->update(window, clock.restart());
             window.clear();
             active_state->render(window);
             window.display();
