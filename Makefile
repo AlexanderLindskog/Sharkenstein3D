@@ -23,15 +23,21 @@ LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-
 MAINFILE := main.cc
 
 # Object modules
-MAIN =  $(OBJDIR)/main.o  $(OBJDIR)/Game.o  $(OBJDIR)/State.o  $(OBJDIR)/Menu_State.o  $(OBJDIR)/Game.o 
+MAIN = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o)
 
 # Main objetice - created with 'make' or 'make main'.
-main.out: $(MAIN) Makefile
-	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $(MAIN) $(LDFLAGS)
+main.out: $(MAIN)
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Part objectives
-$(OBJDIR)/%.o:  $(SRC)/%.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/%.cc -o $@
+$(OBJDIR)/%.o:  $(SRC)/%.cc $(IDIR)/%.h | dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
+$(OBJDIR)/main.o: $(SRC)/main.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
+$(OBJDIR)/test_main.o: $(SRC)/test_main.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
 dir:
 	@mkdir -p $(OBJDIR)
@@ -42,5 +48,5 @@ clean:
 
 # 'make zap' also removes the executable and backup files.
 zap: clean
-	@ \rm -rf main *~
+	@ \rm -rf *.out *~
 
