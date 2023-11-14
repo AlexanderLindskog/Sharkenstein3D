@@ -5,19 +5,14 @@
 #include "Game.h"
 
 Hajscore::Hajscore()
-{
+: State {}
+{}
 
-}
+void Hajscore::handle(sf::Event const& event)
+{}
 
-void Hajscore::handle(sf::Event event)
-{
-
-}
-
-void Hajscore::update(sf::Time t_delta)
-{
-
-}
+void Hajscore::update(sf::Time const& t_delta)
+{}
 
 void Hajscore::render(sf::RenderWindow& window)
 {
@@ -30,9 +25,8 @@ void Hajscore::render(sf::RenderWindow& window)
 
 void Hajscore::get_next_state(std::stack<State*>& states)
 {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::G))
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
         states.pop();
-        states.push(new Game{});
     }
 }
