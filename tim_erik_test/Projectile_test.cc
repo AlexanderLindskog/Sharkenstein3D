@@ -2,7 +2,7 @@
 #include <SFML/Graphics.hpp>
 
 Projectile_test::Projectile_test(double const x, double const y, std::string const& filename)
-: Game_Object_test(x, y, filename)
+: Dynamic_test(x, y, filename)
 {}
 
 sf::Sprite Projectile_test::get_sprite()

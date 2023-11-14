@@ -1,9 +1,8 @@
-#ifndef GAME_OBJECT_TEST_H
-#define GAME_OBJECT_TEST_H
-
 #include <SFML/Graphics.hpp>
 #include <string>
 
+#ifndef GAME_OBJECT_TEST_H
+#define GAME_OBJECT_TEST_H
 
 class Game_Object_test
 {

@@ -1,10 +1,10 @@
 #include <SFML/Graphics.hpp>
-#include "Game_Object_test.h"
+#include "Dynamic_test.h"
 
 #ifndef PROJECTILE_H
 #define PROJECTILE_H
 
-class Projectile_test : public Game_Object_test
+class Projectile_test : public Dynamic_test
 {
 public:
     Projectile_test(double const, double const, std::string const&);
@@ -15,9 +15,6 @@ public:
     void set_position(sf::Vector2f const& position);
 
 
-    
-    
-
     void update() override;
     //void collides();
     //void collision();
@@ -25,9 +22,6 @@ private:
     //bool has_collided;
     //sf::Sprite sprite;
     //sf::Texture texture;
-
-    //double x_pos;
-    //double y_pos;
     
 };
 

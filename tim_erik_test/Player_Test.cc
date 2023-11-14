@@ -4,7 +4,7 @@
 //Include sfml/graphics?
 
 Player_Test::Player_Test(double const x, double const y, std::string const& filename)
-: Game_Object_test{x, y, filename}, up {false}, down{false}, left{false}, right{false}
+: Mortal_test{x, y, filename}, up {false}, down{false}, left{false}, right{false}
 {
     /*
     if (!texture.sf::Texture::loadFromFile("shark.png"))

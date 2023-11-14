@@ -2,6 +2,9 @@
 #include "Star.h"
 #include "Player_Test.h"
 #include "Projectile_test.h"
+#include "Static_test.h"
+#include "Dynamic_test.h"
+#include "Mortal_test.h"
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>

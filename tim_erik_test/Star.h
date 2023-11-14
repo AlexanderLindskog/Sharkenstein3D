@@ -1,11 +1,11 @@
 
 #include <SFML/Graphics.hpp>
-#include "Game_Object_test.h"
+#include "Static_test.h"
 
 #ifndef STAR_H
 #define STAR_H
 
-class Star : public Game_Object_test
+class Star : public Static_test
 {
 public:
     Star(double const, double const, std::string const&);

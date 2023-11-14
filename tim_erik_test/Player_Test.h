@@ -1,11 +1,11 @@
 #include <SFML/Graphics.hpp>
-#include "Game_Object_test.h"
+#include "Mortal_test.h"
 #include <string>
 
 #ifndef PLAYER_TEST_H
 #define PLAYER_TEST_H
 
-class Player_Test : public Game_Object_test
+class Player_Test : public Mortal_test
 {
 public:
     Player_Test(double const, double const, std::string const&);

@@ -4,7 +4,7 @@
 //Include sfml/graphics?
 
 Star::Star(double const x, double const y, std::string const& filename)
-: Game_Object_test{x, y, filename}, has_collided{false}
+: Static_test{x, y, filename}, has_collided{false}
 {
     /*
     if (!texture.sf::Texture::loadFromFile("star.png"))
