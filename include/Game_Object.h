@@ -1,22 +1,28 @@
-#if !defined(GAME_OBJECT)
-#define GAME_OBJECT
-
 #include <SFML/Graphics.hpp>
+#include <string>
+
+#ifndef GAME_OBJECT_H
+#define GAME_OBJECT_H
 
 class Game_Object
 {
 public:
-    Game_Object();
-    virtual ~Game_Object() = default;
-    
-    virtual void update(float);
-    virtual bool collides(Game_Object);
-    virtual void collision();
+    Game_Object(double const, double const, std::string const&);
+    //~Game_Object();
+
+    virtual sf::Sprite get_sprite() = 0;
+    virtual sf::Texture get_texture() = 0;
+
+    virtual void update() = 0;
+
+    //virtual bool collides();
+    //virtual void collision();
 protected:
-    double x_pos;
-    double y_pos;
     sf::Sprite sprite;
     sf::Texture texture;
+    sf::Vector2f position_vec;
+
+    
 };
 
-#endif // GAME_OBJECT
+#endif
