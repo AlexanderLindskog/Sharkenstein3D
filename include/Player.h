@@ -12,7 +12,7 @@ public:
 
     void process_event(sf::Keyboard::Key key, bool checkPressed);
     void update() override;
-    sf::Vector2f get_position();
+    sf::Vector2f get_position() override;
     sf::Sprite get_sprite() override;
     sf::Texture get_texture() override;
     //bool collides(Game_Object) override;

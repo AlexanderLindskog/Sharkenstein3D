@@ -1,4 +1,4 @@
-#include "Game_Object_test.h"
+#include "Game_Object.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 

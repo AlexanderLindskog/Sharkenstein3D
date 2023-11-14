@@ -1,10 +1,10 @@
-#include "Game_Object_test.h"
+#include "Game_Object.h"
 #include "Star.h"
-#include "Player_Test.h"
-#include "Projectile_test.h"
-#include "Static_test.h"
-#include "Dynamic_test.h"
-#include "Mortal_test.h"
+#include "Player.h"
+#include "Projectile.h"
+#include "Static.h"
+#include "Dynamic.h"
+#include "Mortal.h"
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
@@ -17,10 +17,10 @@ unsigned const screenh {640};
 
 
 
-Player_Test player1{50,69, "shark.png"};
-Star star1{320,320, "star.png"};
-Projectile_test projectile{0, 0, "missile.png"};
-std::stack<Projectile_test> projectile_stack;
+Player player1{50,69, "resources/images/shark.png"};
+Star star1{320,320, "resources/images/star.png"};
+Projectile projectile{0, 0, "resources/images/missile.png"};
+std::stack<Projectile> projectile_stack;
 
 
 

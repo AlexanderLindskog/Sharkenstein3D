@@ -25,8 +25,14 @@ MAINFILE := main.cc
 # Object modules
 MAIN = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o)
 
+OBJECT_TEST = $(addprefix $(OBJDIR)/, test_star.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
+
 # Main objetice - created with 'make' or 'make main'.
 main.out: $(MAIN)
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
+
+#kommentar
+object_test.out: $(OBJECT_TEST)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Part objectives
@@ -37,6 +43,9 @@ $(OBJDIR)/main.o: $(SRC)/main.cc
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
 $(OBJDIR)/test_main.o: $(SRC)/test_main.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
+$(OBJDIR)/test_star.o: $(SRC)/test_star.cc
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
 dir:
