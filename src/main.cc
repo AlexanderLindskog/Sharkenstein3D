@@ -7,7 +7,7 @@
 #include "State.h"
 #include "Program.h"
 
-using namespace std;
+
 
 unsigned const screenw {1280};
 unsigned const screenh {720};

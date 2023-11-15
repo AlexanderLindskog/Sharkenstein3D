@@ -9,7 +9,8 @@ class Map
 {
 public:
     Map();
-    //sf::Sprite get_sprite();
+    
+    sf::Sprite get_sprite();
 private:
     std::vector<std::vector<int>> map_matrix;
 };

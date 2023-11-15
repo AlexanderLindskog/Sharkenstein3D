@@ -1,20 +1,27 @@
+#include <SFML/Graphics.hpp>
 #include "Mortal.h"
+#include <string>
 
-#if !defined(Player)
-#define Player
+#ifndef PLAYER_H
+#define PLAYER_H
 
-//sf::Sprite
 class Player : public Mortal
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
+    Player(double const, double const, std::string const&);
 
-    void update_weapon();
-    void use_weapon();
+    void process_event(sf::Keyboard::Key key, bool checkPressed);
+    void update() override;
+    sf::Vector2f get_position() override;
+    sf::Sprite get_sprite() override;
+    sf::Texture get_texture() override;
+    //bool collides(Game_Object) override;
+    //void collision() override;
 private:
-    Weapon weapon;
+    bool up;
+    bool down;
+    bool left;
+    bool right;    
 };
 
 #endif

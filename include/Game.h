@@ -1,6 +1,7 @@
 #if !defined(GAME)
 #define GAME
 
+#include <memory>
 #include <vector>
 #include <SFML/Graphics.hpp>
 
@@ -12,14 +13,16 @@ class Game : public State
 {
 public:
     Game();
-    ~Game();
-    
-    void handle(sf::Event) override;
-    void update(sf::Time) override;
-    void render(sf::RenderWindow&) override; // kanske senare behöver bero av player
+    ~Game() = default;
+    Game(Game const&) = delete;
+    Game& operator=(Game const&) = delete;
+
+    void handle(sf::Event const&) override;
+    void update(sf::RenderWindow&, sf::Time const&) override;
+    void render(sf::RenderWindow&) override;
+    void get_next_state(std::stack<State*>&) override;
 private:
     Map map;
-    Game_Object* player;
     std::vector<Game_Object*> game_objects;
     float time;
 };

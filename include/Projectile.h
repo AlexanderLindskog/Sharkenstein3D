@@ -1,19 +1,24 @@
+#include <SFML/Graphics.hpp>
 #include "Dynamic.h"
 
-#if !defined(Projectile)
-#define Projectile
+#ifndef PROJECTILE_H
+#define PROJECTILE_H
 
 class Projectile : public Dynamic
 {
 public:
-    double direction();
+    Projectile(double const, double const, std::string const&);
 
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
-
+    sf::Sprite get_sprite() override;
+    sf::Texture get_texture() override;
+    sf::Vector2f get_position();
+    void set_position(sf::Vector2f const& position);
+    void update() override;
+    //void collides();
+    //void collision();
 private:
+    //bool has_collided;
+    
+};
 
-;}
-
-#endif Projectile
+#endif
