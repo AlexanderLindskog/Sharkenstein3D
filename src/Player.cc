@@ -1,10 +1,14 @@
 #include "Player.h"
 #include <SFML/Graphics.hpp>
+#include <SFML/Window/Keyboard.hpp>
 #include <string>
+#include <iostream>
+#include <cmath>
+#include <numbers>
 
 
 Player::Player(double const x, double const y, std::string const& filename)
-: Mortal{x, y, filename}, up {false}, down{false}, left{false}, right{false}
+: Mortal{x, y, filename}, rotate{0}  //, up {false}, down{false}, left{false}, right{false}, rotate_clockwise{false}, rotate_counterclockwise{false,}
 {}
 
 sf::Sprite Player::get_sprite()
@@ -22,59 +26,47 @@ sf::Vector2f Player::get_position()
     return position_vec;
 }
 
-void Player::process_event(sf::Keyboard::Key key, bool checkPressed)
+double Player::get_rotation()
 {
-    if(checkPressed == true)
-    {
-        if(key == sf::Keyboard::W)
-        {
-            up = true;
-        }
-        if(key == sf::Keyboard::S)
-        {
-            down = true;
-        }
-        if(key == sf::Keyboard::A)
-        {
-            right = true;
-        }
-        if(key == sf::Keyboard::D)
-        {
-            left = true;
-        }
-    }
-    else 
-    {
-        up = false;
-        down = false;
-        left = false;
-        right = false;
-    }
+    return rotate;
 }
 
 void Player::update()
 {
     sf::Vector2f move_player;
-    if(up)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
-        move_player.y -= 5.0f;
-        up = false;
+        move_player.x += 0.1 * cos(2* M_PI * rotate / 360 - M_PI_2);
+        move_player.y += 0.1 * sin(2 * M_PI * rotate / 360 - M_PI_2);
+        //up = false;
     }
-       if(down)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
     {
-        move_player.y += 5.0f;
-        down = false;
+        move_player.x += 0.1 * cos(2 * M_PI * rotate / 360 + M_PI_2);
+        move_player.y += 0.1 * sin(2 * M_PI * rotate / 360 + M_PI_2);
+        //down = false;
     }
-       if(left)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
-        move_player.x += 5.0f;
-        left = false;
+        move_player.x += 0.1 * cos(2 * M_PI * rotate / 360  + M_PI);
+        move_player.y += 0.1 * sin(2 * M_PI * rotate / 360  + M_PI);
+        //left = false;
     }
-       if(right)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
-        move_player.x -= 5.0f;
-        right = false;
+        move_player.x += 0.1 * cos(2 * M_PI * rotate / 360);
+        move_player.y += 0.1 * sin(2 * M_PI * rotate / 360);
+        //right = false;
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+    {
+        rotate -= 0.1;
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+    {
+        rotate += 0.1;
     }
     position_vec += move_player;
+    sprite.sf::Sprite::setRotation(rotate);
     sprite.sf::Sprite::setPosition(position_vec);
 }

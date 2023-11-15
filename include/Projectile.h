@@ -14,9 +14,11 @@ public:
     sf::Vector2f get_position();
     void set_position(sf::Vector2f const& position);
     void update() override;
+    void set_rotation(double const&);
     //void collides();
     //void collision();
 private:
+    double rotate;
     //bool has_collided;
     
 };

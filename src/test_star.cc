@@ -6,6 +6,7 @@
 #include "Dynamic.h"
 #include "Mortal.h"
 
+#include <SFML/Window/Keyboard.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <iostream>
@@ -57,34 +58,17 @@ public:
                     progIsRunning = false;
                     window.close();
                 }
-                if (event.type == sf::Event::KeyPressed)
+                if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
                 {
-                    if (event.key.code == sf::Keyboard::W)
-                    {
-                        player1.process_event(sf::Keyboard::W, true);
-                    }
-                    if (event.key.code == sf::Keyboard::S)
-                    {
-                        player1.process_event(sf::Keyboard::S, true);
-                    }
-                    if (event.key.code == sf::Keyboard::A)
-                    {
-                        player1.process_event(sf::Keyboard::A, true);
-                    }
-                    if (event.key.code == sf::Keyboard::D)
-                    {
-                        player1.process_event(sf::Keyboard::D, true);
-                    }
-                    if (event.key.code == sf::Keyboard::Space)
-                    {
-                        projectile.set_position(player1.get_position());
-                        projectiles.push_back(projectile);
-                    }
+                    projectile.set_position(player1.get_position());
+                    projectile.set_rotation(player1.get_rotation());
+                    projectiles.push_back(projectile);
                 }
                 if (player1.get_sprite().getGlobalBounds().intersects(star1.get_sprite().getGlobalBounds()))
                 {
                     star1.collides();
                 }
+                
             }
             window.clear();
              // Update and draw all projectiles
