@@ -1,6 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include "Program.h"
-#include "Game.h"
+#include "Main_Menu.h"
 
 Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true},
@@ -8,7 +8,7 @@ Program::Program(unsigned const screenw, unsigned const screenh) :
     states{},
     clock{}
 {
-    states.push(new Game{}); // ska nog i senare implementationer in skapa ett Game
+    states.push(new Main_Menu{});
 }
 
 Program::~Program()
@@ -26,6 +26,7 @@ void Program::start()
     {
         // handle delen
         sf::Event event {};
+        State* active_state = states.top();
         
         while ( window.pollEvent(event) )
         {
@@ -34,15 +35,18 @@ void Program::start()
                 prog_is_running = false;
                 window.close();
             }
-            states.top()->handle(event);
+            active_state->handle(event);
         }
 
         // update delen
-        states.top()->update(window, clock.restart());
+        active_state ->update(window, clock.restart());
 
         // display delen
         window.clear();
-        states.top()->render(window);
+        active_state ->render(window);
         window.display();
+
+        // delen som ger nästa state
+        active_state ->get_next_state(states);
     }
 }
