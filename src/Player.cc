@@ -35,11 +35,11 @@ void Player::update()
     {
         move_player.y += 1.0f;
     }
-       if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::A))
+       if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::D))
     {
         move_player.x += 1.0f;
     }
-       if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::D))
+       if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::A))
     {
         move_player.x -= 1.0f;
     }
