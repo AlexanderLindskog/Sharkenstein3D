@@ -35,7 +35,8 @@ public:
         while ( prog_is_running )
         {
             sf::Event event {};
-            
+            State* active_state = states.top();
+
             while ( window.pollEvent(event) )
             {
                 if ( event.type == sf::Event::Closed )
@@ -43,13 +44,14 @@ public:
                     prog_is_running = false;
                     window.close();
                 }
-                states.top()->handle(event);
+                active_state->handle(event);
             }
 
-            states.top()->update(clock.restart());
+            active_state->update(window, clock.restart());
             window.clear();
-            states.top()->render(window);
+            active_state->render(window);
             window.display();
+            active_state->get_next_state(states);
         }
     }
 private:

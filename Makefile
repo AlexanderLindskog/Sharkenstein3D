@@ -23,25 +23,29 @@ LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-
 MAINFILE := main.cc
 
 # Object modules
-MAIN = $(addprefix $(OBJDIR)/, main.o  Game.o  State.o  Menu_State.o  Game.o)
+MAIN = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o)
 
-MAIN_MENU = $(addprefix $(OBJDIR)/, Main_Menu.o Button.o main.o)
-
-SHOWCASE = $(addprefix $(OBJDIR)/, showcase.o)
+OBJECT_TEST = $(addprefix $(OBJDIR)/, test_star.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
 
 # Main objetice - created with 'make' or 'make main'.
 main.out: $(MAIN)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
-# Main_Menu
-Main_Menu.out: $(MAIN_MENU)
-	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
-
-showcase.out: $(SHOWCASE)
+#kommentar
+object_test.out: $(OBJECT_TEST)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Part objectives
-$(OBJDIR)/%.o:  $(SRC)/%.cc | dir
+$(OBJDIR)/%.o:  $(SRC)/%.cc $(IDIR)/%.h | dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
+$(OBJDIR)/main.o: $(SRC)/main.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
+$(OBJDIR)/test_main.o: $(SRC)/test_main.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
+$(OBJDIR)/test_star.o: $(SRC)/test_star.cc
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
 dir:
