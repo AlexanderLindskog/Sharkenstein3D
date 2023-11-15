@@ -3,16 +3,21 @@
 
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include "Map_Tile.h"
 
 
 class Map
 {
 public:
     Map();
-    
-    sf::Sprite get_sprite();
-private:
-    std::vector<std::vector<int>> map;
+
+    void move_map();
+    void render_map();
+
+    //double x;
+    //double y;
+
+    std::vector< Map_Tile* > map;
 };
 
 #endif // MAP
