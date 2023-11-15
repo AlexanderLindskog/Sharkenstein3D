@@ -87,6 +87,7 @@ public:
                 }
             }
             window.clear();
+             // Update and draw all projectiles
             for (std::vector<Projectile>::iterator it = projectiles.begin(); it != projectiles.end();) {
                 it->update();
                 window.draw(it->get_sprite());
