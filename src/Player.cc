@@ -1,10 +1,12 @@
 #include "Player.h"
 #include <SFML/Graphics.hpp>
+#include <SFML/Window/Keyboard.hpp>
+
 #include <string>
 
 
 Player::Player(double const x, double const y, std::string const& filename)
-: Mortal{x, y, filename}, up {false}, down{false}, left{false}, right{false}
+: Mortal{x, y, filename}
 {}
 
 sf::Sprite Player::get_sprite()
@@ -22,58 +24,24 @@ sf::Vector2f Player::get_position()
     return position_vec;
 }
 
-void Player::process_event(sf::Keyboard::Key key, bool checkPressed)
-{
-    if(checkPressed == true)
-    {
-        if(key == sf::Keyboard::W)
-        {
-            up = true;
-        }
-        if(key == sf::Keyboard::S)
-        {
-            down = true;
-        }
-        if(key == sf::Keyboard::A)
-        {
-            right = true;
-        }
-        if(key == sf::Keyboard::D)
-        {
-            left = true;
-        }
-    }
-    else 
-    {
-        up = false;
-        down = false;
-        left = false;
-        right = false;
-    }
-}
-
 void Player::update()
 {
     sf::Vector2f move_player;
-    if(up)
+    if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::W))
     {
-        move_player.y -= 5.0f;
-        up = false;
+        move_player.y -= 1.0f;
     }
-       if(down)
+       if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::S))
     {
-        move_player.y += 5.0f;
-        down = false;
+        move_player.y += 1.0f;
     }
-       if(left)
+       if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::A))
     {
-        move_player.x += 5.0f;
-        left = false;
+        move_player.x += 1.0f;
     }
-       if(right)
+       if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::D))
     {
-        move_player.x -= 5.0f;
-        right = false;
+        move_player.x -= 1.0f;
     }
     position_vec += move_player;
     sprite.sf::Sprite::setPosition(position_vec);

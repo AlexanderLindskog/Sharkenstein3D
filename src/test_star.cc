@@ -57,30 +57,17 @@ public:
                     progIsRunning = false;
                     window.close();
                 }
+                
                 if (event.type == sf::Event::KeyPressed)
                 {
-                    if (event.key.code == sf::Keyboard::W)
-                    {
-                        player1.process_event(sf::Keyboard::W, true);
-                    }
-                    if (event.key.code == sf::Keyboard::S)
-                    {
-                        player1.process_event(sf::Keyboard::S, true);
-                    }
-                    if (event.key.code == sf::Keyboard::A)
-                    {
-                        player1.process_event(sf::Keyboard::A, true);
-                    }
-                    if (event.key.code == sf::Keyboard::D)
-                    {
-                        player1.process_event(sf::Keyboard::D, true);
-                    }
                     if (event.key.code == sf::Keyboard::Space)
                     {
                         projectile.set_position(player1.get_position());
                         projectiles.push_back(projectile);
                     }
                 }
+               
+
                 if (player1.get_sprite().getGlobalBounds().intersects(star1.get_sprite().getGlobalBounds()))
                 {
                     star1.collides();
