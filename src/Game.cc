@@ -1,16 +1,25 @@
+#include <memory>
 #include <vector>
 #include <SFML/Graphics.hpp>
 
 #include "Game_Object.h"
+#include "Star.h"
+#include "Player.h"
+#include "Projectile.h"
+#include "Static.h"
+#include "Dynamic.h"
+#include "Mortal.h"
 #include "Map.h"
 #include "State.h"
 #include "Game.h"
-#include "Hajscore.h"
+#include "Map.h"
 
+using namespace std;
 
 Game::Game() : State{}, map{}, game_objects{}
 {
-
+    game_objects.push_back(new Player{50, 69, "resources/images/shark.png"});
+    game_objects.push_back(new Star{320, 320, "resources/images/star.png"});
 }
 
 void Game::handle(sf::Event const& event)
@@ -20,17 +29,63 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
+    vector<Game_Object*> new_game_objects {};
 
+    // Check and handle collisions
+    for (unsigned i { 0 }; i < game_objects.size(); ++i)
+    {
+        for (unsigned j { i + 1 }; j < game_objects.size(); ++j)
+        {
+            if (game_objects.at(i)->collides(game_objects.at(j)))
+            {
+                game_objects.at(i)->collision(game_objects.at(j));
+                game_objects.at(j)->collision(game_objects.at(i));
+            }
+        }
+    }
+
+    // Check and handle collision with walls
+    for (auto game_object : game_objects)
+    {
+        game_object->map_collision(Map& map);
+    }
+
+    // Update time related and create new objects
+    for (auto game_object : game_objects)
+    {
+        game_object->update(t_delta, new_game_objects);
+    }
+
+    // Delete game objects
+    for (unsigned i { 0 }; i < game_objects.size();)
+    {
+        if (game_objects.at(i)->is_expired())
+        {
+            std::swap(game_objects.at(i), game_objects.back());
+            delete game_objects.back();
+            game_objects.pop_back();
+        }
+        else
+        {
+            ++i;
+        }
+    }
+
+    // Add new objects to objects
+    game_objects.insert(game_objects.end(),
+                        new_game_objects.begin(),
+                        new_game_objects.end());
+
+    return;
 }
 
 void Game::render(sf::RenderWindow& window)
 {
-    sf::CircleShape circle1 {50};
-    circle1.setOrigin(25,25);
-    circle1.setPosition(300,300);
-    circle1.setFillColor(sf::Color::Green);
-    window.draw(circle1);
-
+    for (auto game_object : game_objects)
+    {
+        game_object->render(window);
+    }
+    return;
 }
 
 void Game::get_next_state(std::stack<State*>& states)
@@ -39,4 +94,5 @@ void Game::get_next_state(std::stack<State*>& states)
     {
         states.pop();
     }
+    return;
 }
