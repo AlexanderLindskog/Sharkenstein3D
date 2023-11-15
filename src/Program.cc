@@ -38,7 +38,7 @@ void Program::start()
         }
 
         // update delen
-        states.top()->update(clock.restart());
+        states.top()->update(window, clock.restart());
 
         // display delen
         window.clear();
