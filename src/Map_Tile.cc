@@ -7,6 +7,10 @@ Map_Tile::Map_Tile(int x, int y, int description) : x{x}, y{y}, description{desc
     {
         sprite.setFillColor(sf::Color::Red);
     }
+    else if (description == 2)
+    {
+        sprite.setFillColor(sf::Color::White);
+    }
     else
     {
         sprite.setFillColor(sf::Color::Green);

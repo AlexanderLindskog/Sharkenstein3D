@@ -12,9 +12,10 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
+Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(500.f,700.f),sf::Vector2f(screenw,screenh)}
 {
 
+    view.zoom(2.0f);
 
 }
 
@@ -30,7 +31,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Game::render(sf::RenderWindow& window)
 {   
-
+    
     window.setView(view);
     for (auto & thing : map.map)
     {   
