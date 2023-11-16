@@ -1,9 +1,10 @@
 #include "Map.h"
+#include "Map_Tile.h"
 #include <iostream>
 
-Map::Map() : map{}
+Map::Map() : map_tiles{}
 {
-    int map_def[][5] = {    {1,1,1,1,1},
+    int map_def[5][5] = {   {1,1,1,1,1},
                             {1,1,0,0,1},
                             {1,0,0,0,1},
                             {1,0,0,0,1},
@@ -12,8 +13,9 @@ Map::Map() : map{}
     for (int row = 0; row < 5; row++)
     {
         for (int col = 0; col < 5; col++)
-        {
-            map.push_back(new Map_Tile {row, col, map_def[row][col]});
+        {   
+            //std::cout << row << col << std::endl;
+            map_tiles.push_back(new Map_Tile {row, col, map_def[row][col]});
             //std::cout << row << col << std::endl;
         }
     }

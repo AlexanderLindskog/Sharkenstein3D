@@ -6,12 +6,12 @@ Map_Tile::Map_Tile(int x, int y, int description) : x{x}, y{y}, description{desc
     if (description == 1)
     {
         sprite.setFillColor(sf::Color::Red);
-        std::cout << "Vägg" << std::endl;
+        //std::cout << "Vägg" << std::endl;
     }
     else
     {
         sprite.setFillColor(sf::Color::Green);
-        std::cout << "Inte vägg" << std::endl;
+        //std::cout << "Inte vägg" << std::endl;
     }
     sprite.setPosition(100 * x, 100 * y);
     //sprite.setSize(sf::Vector2f(100,100));

@@ -12,10 +12,10 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-Game::Game() : State{}, map{}, game_objects{}, view{}
+Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
 {
-    view.setSize(screenw,screenh);
-
+    //I initieringslistan tar jag bort view{} när
+    //jag byter ställe på view{}
 }
 
 void Game::handle(sf::Event const& event)
@@ -30,25 +30,22 @@ void Game::update(sf::Time const& t_delta)
 
 void Game::render(sf::RenderWindow& window)
 {   
-    //sf::View view;
+    //När view läggs här har jag inte stött på några problem
+    /*
+    sf::View view;
+    view.setSize(screenw,screenh);
     view.setCenter(100.f,100.f);
+    */
     window.setView(view);
-    std::cout << "Ny Renderar" << std::endl;
-    for (auto & thing : map.map)
+    
+    //std::cout << "Ny frame" << std::endl;
+    for (auto & thing : map.map_tiles)
     {   
-        std::cout << "2Renderar" << std::endl;
+        //std::cout << "Renderar1" << std::endl;
         window.draw(thing->sprite);
-        std::cout << "Renderar" << std::endl;
+        //std::cout << "Renderar2" << std::endl;
     }
     window.setView(window.getDefaultView());
-
-    /*
-    sf::CircleShape circle1 {50};
-    circle1.setOrigin(25,25);
-    circle1.setPosition(300,300);
-    circle1.setFillColor(sf::Color::Green);
-    window.draw(circle1);
-    */
 }
 
 void Game::get_next_state(std::stack<State*>& states)

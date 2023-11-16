@@ -17,7 +17,7 @@ public:
     //double x;
     //double y;
 
-    std::vector< Map_Tile* > map;
+    std::vector< Map_Tile* > map_tiles;
 };
 
 #endif // MAP

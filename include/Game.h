@@ -22,9 +22,12 @@ public:
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<State*>&) override;
 private:
+    //Om view läggs här fungerar koden bara ibland, och det blir
+    //olika felmeddelande varjee gång.
+    sf::View view;
+    
     Map map;
     std::vector<Game_Object*> game_objects;
-    sf::View view;
 };
 
 #endif // GAME
