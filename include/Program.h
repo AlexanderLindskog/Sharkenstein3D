@@ -1,0 +1,28 @@
+#if !defined(PROGRAM)
+#define PROGRAM
+
+#include <vector>
+#include <SFML/Graphics.hpp>
+
+#include <SFML/Graphics.hpp>
+#include <iostream>
+#include <stack>
+#include <memory>
+
+#include "State.h"
+
+class Program
+{
+public:
+    Program(unsigned const, unsigned const);
+    ~Program();
+    void start();
+
+private:
+    bool prog_is_running;
+    sf::RenderWindow window;
+    std::stack<State*> states;
+    sf::Clock clock;
+};
+
+#endif // PROGRAM
