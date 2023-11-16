@@ -1,6 +1,7 @@
 #include "Dynamic.h"
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <vector>
 
 #ifndef MORTAL_H
 #define MORTAL_H
@@ -8,16 +9,11 @@
 class Mortal : public Dynamic
 {
 public:
-    Mortal(double const, double const, std::string const&);
+    Mortal(double const, double const, std::string const&, double const&);
 
-    virtual sf::Sprite get_sprite() = 0;
-    virtual sf::Texture get_texture() = 0;
-    virtual sf::Vector2f get_position() = 0;
+    virtual void collision(Game_Object* &) = 0;
+    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
 
-    virtual void update() = 0;
-
-    //virtual bool collides();
-    //virtual void collision();
 protected:
     
 };

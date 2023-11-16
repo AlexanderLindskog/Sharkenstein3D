@@ -8,16 +8,11 @@
 class Static : public Game_Object
 {
 public:
-    Static(double const, double const, std::string const&);
+    Static(double const, double const, std::string const&, double const&);
 
-    virtual sf::Sprite get_sprite() = 0;
-    virtual sf::Texture get_texture() = 0;
-    virtual void update() = 0;
-    //void collides();
-    //void collision();
-private:
-    bool has_collided;
-
+    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
+    virtual void collision(Game_Object* &) = 0;
+protected:
     
 };
 
