@@ -32,9 +32,9 @@ Game::~Game()
 
 void Game::deleteGameObjects()
 {
-    for (unsigned i = 0; i < game_objects.size(); ++i)
+    for (auto game_object : game_objects)
     {
-        delete game_objects[i];
+        delete game_object;
     }
     game_objects.clear();
 }
@@ -62,6 +62,12 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         }
     }
 
+    // Check and handle collision with walls
+    for (auto game_object : game_objects)
+    {
+        game_object->map_collision(map);
+    }
+
     // Update time-related and create new objects
     for (auto game_object : game_objects)
     {
@@ -69,7 +75,19 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     }
 
     // Delete game objects marked as expired
-    deleteGameObjects();
+    for (unsigned i { 0 }; i < game_objects.size();)
+    {
+        if (game_objects.at(i)->is_expired())
+        {
+            std::swap(game_objects.at(i), game_objects.back());
+            delete game_objects.back();
+            game_objects.pop_back();
+        }
+        else
+        {
+            ++i;
+        }
+    }
 
     // Add new objects to the vector
     game_objects.insert(game_objects.end(),

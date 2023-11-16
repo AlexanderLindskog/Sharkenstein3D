@@ -29,19 +29,19 @@ void Player::update()
     sf::Vector2f move_player;
     if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::W))
     {
-        move_player.y -= 1.0f;
+        move_player.y -= 0.9f;
     }
        if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::S))
     {
-        move_player.y += 1.0f;
+        move_player.y += 0.9f;
     }
        if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::D))
     {
-        move_player.x += 1.0f;
+        move_player.x += 0.9f;
     }
        if( sf::Keyboard::isKeyPressed (sf::Keyboard::Key::A))
     {
-        move_player.x -= 1.0f;
+        move_player.x -= 0.9f;
     }
     position_vec += move_player;
     sprite.sf::Sprite::setPosition(position_vec);
