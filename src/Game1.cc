@@ -32,9 +32,9 @@ Game::~Game()
 
 void Game::deleteGameObjects()
 {
-    for (auto game_object : game_objects)
+    for (unsigned i = 0; i < game_objects.size(); ++i)
     {
-        delete game_object;
+        delete game_objects[i];
     }
     game_objects.clear();
 }
@@ -52,7 +52,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
     {
-        for (unsigned j { i + 1 }; j < game_objects.size() - 1; ++j)
+        for (unsigned j { i + 1 }; j < game_objects.size(); ++j)
         {
             if (game_objects.at(i)->has_collided(game_objects.at(j)))
             {
@@ -62,7 +62,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         }
     }
 
-    // Update time related and create new objects
+    // Update time-related and create new objects
     for (auto game_object : game_objects)
     {
         game_object->update(t_delta, new_game_objects);
@@ -75,4 +75,20 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     game_objects.insert(game_objects.end(),
                         new_game_objects.begin(),
                         new_game_objects.end());
+}
+
+void Game::render(sf::RenderWindow& window)
+{
+    for (auto game_object : game_objects)
+    {
+        game_object->render(window);
+    }
+}
+
+void Game::get_next_state(std::stack<State*>& states)
+{
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
+    {
+        states.pop();
+    }
 }
