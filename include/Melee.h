@@ -1,16 +1,13 @@
-#include "Enemy.h"
+#if !defined(MELEE)
+#define MELEE
 
-#if !defined(Melee)
-#define Melee
+#include "Enemy.h"
 
 class Melee : public Enemy
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
+    void handle_collision() override;
 private:
-    float invincibillity() override;
 };
 
 #endif

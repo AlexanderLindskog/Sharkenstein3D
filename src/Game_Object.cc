@@ -37,9 +37,6 @@ double Game_Object::get_radius()
     return radius;
 }
 
-//void Game_Object::collision(Game_Object* & game_object)
-//{}
-
 
 bool Game_Object::has_collided(Game_Object* const game_object) const
 {

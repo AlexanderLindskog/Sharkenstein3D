@@ -5,3 +5,4 @@ objdir/*
 *.exe
 .vscode/*
 *.ghc
+*.d
