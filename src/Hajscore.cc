@@ -11,7 +11,7 @@ Hajscore::Hajscore()
 void Hajscore::handle(sf::Event const& event)
 {}
 
-void Hajscore::update(sf::Time const& t_delta)
+void Hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 {}
 
 void Hajscore::render(sf::RenderWindow& window)
