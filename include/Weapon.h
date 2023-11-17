@@ -10,7 +10,7 @@ public:
 
     virtual void update(float);
     virtual bool collides(Game_Object);
-    virtual void collision();
+    virtual void handle_collision();
 protected:
     float duration;
 };

@@ -12,7 +12,7 @@ public:
     Player(double const, double const, std::string const&, double const&);
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
-    void collision(Game_Object* &) override;
+    void handle_collision(Game_Object* &) override;
 private:
 };
 

@@ -10,7 +10,7 @@ Star::Star(double const x, double const y, std::string const& filename, double c
 void Star::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {}
 
-void Star::collision(Game_Object* & game_object)
+void Star::handle_collision(Game_Object* & game_object)
 {
     position_vec += sf::Vector2f(640, 640);
 }

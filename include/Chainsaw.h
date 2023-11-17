@@ -8,7 +8,7 @@ class Chainsaw : public Weapon
 public:
     void update(float) override;
     bool collides(Game_Object) override;
-    void collision() override;
+    void handle_collision() override;
 
     void use() overrride;
 private:
