@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "Mortal.h"
 #include <string>
+#include <vector>
 
 #ifndef PLAYER_H
 #define PLAYER_H
@@ -8,20 +9,11 @@
 class Player : public Mortal
 {
 public:
-    Player(double const, double const, std::string const&);
+    Player(double const, double const, std::string const&, double const&);
 
-    void process_event(sf::Keyboard::Key key, bool checkPressed);
-    void update() override;
-    sf::Vector2f get_position() override;
-    sf::Sprite get_sprite() override;
-    sf::Texture get_texture() override;
-    //bool collides(Game_Object) override;
-    //void collision() override;
+    void update(sf::Time const&, std::vector<Game_Object*> &) override;
+    void collision(Game_Object* &) override;
 private:
-    bool up;
-    bool down;
-    bool left;
-    bool right;    
 };
 
 #endif

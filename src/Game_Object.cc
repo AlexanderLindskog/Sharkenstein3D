@@ -1,9 +1,10 @@
 #include "Game_Object.h"
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <cmath>
 
-Game_Object::Game_Object(double const x, double const y, std::string const& filename)
-: position_vec{sf::Vector2f(x,y)}
+Game_Object::Game_Object(double const x, double const y, std::string const& filename, double const& theta)
+: position_vec{sf::Vector2f(x,y)}, angle{theta}, expired{false}
 {
     if (!texture.sf::Texture::loadFromFile(filename))
     {
@@ -13,4 +14,41 @@ Game_Object::Game_Object(double const x, double const y, std::string const& file
     sprite.sf::Sprite::setPosition(position_vec);
     auto size { texture.sf::Texture::getSize()};
     sprite.sf::Sprite::setOrigin(size.x / 2, size.y / 2);
+    radius = 0.5 * std::sqrt(std::pow(size.x, 2) + std::pow(size.y, 2));
+}
+
+void Game_Object::render(sf::RenderWindow & window)
+{
+    window.draw(sprite);
+}
+
+sf::Vector2f Game_Object::get_position()
+{
+    return position_vec;
+}
+
+double Game_Object::get_angle()
+{
+    return angle;
+}
+
+double Game_Object::get_radius()
+{
+    return radius;
+}
+
+//void Game_Object::collision(Game_Object* & game_object)
+//{}
+
+
+bool Game_Object::has_collided(Game_Object* const game_object) const
+{
+    return (std::sqrt(std::pow(game_object->get_position().x - position_vec.x, 2) + 
+            std::pow(game_object->get_position().y - position_vec.y, 2)) <= radius + game_object->get_radius());
+    
+}
+
+bool Game_Object::is_expired() const
+{
+    return expired;
 }
