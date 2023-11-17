@@ -12,10 +12,11 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
+Game::Game() : State{}, textures{}, map{textures}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
 {
-    //I initieringslistan tar jag bort view{} när
-    //jag byter ställe på view{}
+    //textures["cobble"];
+    this->load_textures();
+    view.zoom(1.f);
 }
 
 void Game::handle(sf::Event const& event)
@@ -25,7 +26,7 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::Time const& t_delta)
 {
-    
+
 }
 
 void Game::render(sf::RenderWindow& window)
@@ -39,7 +40,7 @@ void Game::render(sf::RenderWindow& window)
     window.setView(view);
     
     //std::cout << "Ny frame" << std::endl;
-    for (auto & thing : map.map_tiles)
+    for (Map_Tile* & thing : map.map_tiles)
     {   
         //std::cout << "Renderar1" << std::endl;
         window.draw(thing->sprite);
@@ -54,4 +55,10 @@ void Game::get_next_state(std::stack<State*>& states)
     {
         states.pop();
     }
+}
+
+void Game::load_textures()
+{
+    textures["cobble"].loadFromFile("resources/images/cobblestone.png");
+    textures["brick"].loadFromFile("resources/images/bricks.png");
 }

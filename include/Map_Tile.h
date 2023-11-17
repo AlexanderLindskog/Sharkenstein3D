@@ -8,13 +8,13 @@
 class Map_Tile
 {
 public:
-    Map_Tile(int, int, int);
+    Map_Tile(int, int, int, std::map<std::string,sf::Texture>&);
 
     int x;
     int y;
     int description;
 
-    sf::RectangleShape sprite;
+    sf::Sprite sprite;
 private:
 };
 

@@ -4,6 +4,8 @@
 #include <memory>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include <map>
+#include <string>
 
 #include "Game_Object.h"
 #include "Map.h"
@@ -21,11 +23,13 @@ public:
     void update(sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<State*>&) override;
+    void load_textures();
 private:
     //Om view läggs här fungerar koden bara ibland, och det blir
     //olika felmeddelande varjee gång.
     sf::View view;
-    
+    std::map<std::string,sf::Texture> textures;
+
     Map map;
     std::vector<Game_Object*> game_objects;
 };

@@ -2,7 +2,7 @@
 #include "Map_Tile.h"
 #include <iostream>
 
-Map::Map() : map_tiles{}
+Map::Map(std::map<std::string,sf::Texture>& textures) : map_tiles{}
 {
     int map_def[5][5] = {   {1,1,1,1,1},
                             {1,1,0,0,1},
@@ -15,7 +15,7 @@ Map::Map() : map_tiles{}
         for (int col = 0; col < 5; col++)
         {   
             //std::cout << row << col << std::endl;
-            map_tiles.push_back(new Map_Tile {row, col, map_def[row][col]});
+            map_tiles.push_back(new Map_Tile {row, col, map_def[row][col],textures});
             //std::cout << row << col << std::endl;
         }
     }

@@ -1,19 +1,18 @@
 #include "Map_Tile.h"
 #include <iostream>
 
-Map_Tile::Map_Tile(int x, int y, int description) : x{x}, y{y}, description{description}, sprite{sf::Vector2f(100,100)}
+Map_Tile::Map_Tile(int x, int y, int description, std::map<std::string,sf::Texture>& textures) : x{x}, y{y}, description{description}, sprite{}
 {   
     if (description == 1)
     {
-        sprite.setFillColor(sf::Color::Red);
-        //std::cout << "Vägg" << std::endl;
+        sprite.setTexture(textures["brick"]);
     }
     else
     {
-        sprite.setFillColor(sf::Color::Green);
-        //std::cout << "Inte vägg" << std::endl;
+        sprite.setTexture(textures["cobble"]);
     }
-    sprite.setPosition(100 * x, 100 * y);
+    sprite.setTextureRect(sf::IntRect(0,0,64,64));
+    sprite.setPosition(64 * x, 64 * y);
     //sprite.setSize(sf::Vector2f(100,100));
     //sprite.setTextureRect(sf::IntRect(0,0,100,100));
 }

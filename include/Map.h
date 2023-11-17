@@ -9,7 +9,7 @@
 class Map
 {
 public:
-    Map();
+    Map(std::map<std::string,sf::Texture>&);
 
     void move_map();
     void render_map();
