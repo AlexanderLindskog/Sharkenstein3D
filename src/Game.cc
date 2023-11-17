@@ -53,12 +53,12 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 */
 
     // Update time related and create new objects
-    for (auto game_object : game_objects)
+    for (Game_Object* game_object : game_objects)
     {
         game_object->update(t_delta, new_game_objects);
     }
 
-/*
+
     // Delete game objects
     for (unsigned i { 0 }; i < game_objects.size();)
     {
@@ -73,7 +73,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
             ++i;
         }
     }
-*/
+
     // Add new objects to objects
     game_objects.insert(game_objects.end(),
                         new_game_objects.begin(),

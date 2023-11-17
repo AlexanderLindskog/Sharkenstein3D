@@ -9,7 +9,7 @@ class Game_Object
 {
 public:
     Game_Object(double const, double const, std::string const&, double const&);
-    //~Game_Object();
+    virtual ~Game_Object() = default;
 
     virtual double get_angle();
     virtual sf::Vector2f get_position();
@@ -18,7 +18,7 @@ public:
     virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
     virtual void render(sf::RenderWindow &);
     virtual double get_radius();
-    virtual bool virtual is_expired() const;
+    virtual bool is_expired() const;
 
 protected:
     sf::Sprite sprite;
