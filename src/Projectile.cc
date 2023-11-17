@@ -1,32 +1,19 @@
 #include "Projectile.h"
 #include <SFML/Graphics.hpp>
+#include <cmath>
+#include <vector>
 
-Projectile::Projectile(double const x, double const y, std::string const& filename)
-: Dynamic(x, y, filename)
+Projectile::Projectile(double const x, double const y, std::string const& filename, double const& angle)
+: Dynamic(x, y, filename, angle)
 {}
 
-sf::Sprite Projectile::get_sprite()
-{
-    return sprite;
-}
+void Projectile::collision(Game_Object* & game_object)
+{}
 
-sf::Texture Projectile::get_texture()
+void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
-    return texture;
-}
-
-sf::Vector2f Projectile::get_position()
-{
-    return position_vec;
-}
-
-void Projectile::set_position(sf::Vector2f const& position)
-{
-    position_vec = position;
-}
-
-void Projectile::update()
-{
-    position_vec.x += 0.1;
+    position_vec.x += 200 * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
+    position_vec.y += 200 * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
     sprite.sf::Sprite::setPosition(position_vec);
+    sprite.sf::Sprite::setRotation(angle);
 }

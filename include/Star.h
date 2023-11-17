@@ -1,5 +1,6 @@
 #include "Static.h"
 #include <SFML/Graphics.hpp>
+#include <vector>
 
 #ifndef STAR_H
 #define STAR_H
@@ -7,16 +8,12 @@
 class Star : public Static
 {
 public:
-    Star(double const, double const, std::string const&);
+    Star(double const, double const, std::string const&, double const&);
 
-    sf::Sprite get_sprite() override;
-    sf::Texture get_texture() override;
-    void update() override;
-    void collides();
-    void collision();
+    void update(sf::Time const&, std::vector<Game_Object*> &) override;
+    void collision(Game_Object* &) override;
 private:
-    bool has_collided;
-    
+
 };
 
 #endif

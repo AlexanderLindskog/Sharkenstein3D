@@ -27,13 +27,14 @@ endif
 MAIN_SRC = $(SRC_DIR)/main.cc
 TEST_SRC = $(SRC_DIR)/test_star.cc
 
-# Object files
-MAIN_OBJ = $(OBJ_DIR)/main.o $(OBJ_DIR)/State.o $(OBJ_DIR)/Game.o $(OBJ_DIR)/Hajscore.o $(OBJ_DIR)/Main_Menu.o $(OBJ_DIR)/Button.o $(OBJ_DIR)/Map.o
-TEST_OBJ = $(OBJ_DIR)/test_star.o $(OBJ_DIR)/Game_Object.o $(OBJ_DIR)/Static.o $(OBJ_DIR)/Dynamic.o $(OBJ_DIR)/Star.o $(OBJ_DIR)/Projectile.o $(OBJ_DIR)/Mortal.o $(OBJ_DIR)/Player.o
+# Object modules
+MAIN = $(addprefix $(OBJDIR)/, main.o Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
 
-# Dependency files
-MAIN_DEPS = $(MAIN_OBJ:.o=.d)
-TEST_DEPS = $(TEST_OBJ:.o=.d)
+OBJECT_TEST = $(addprefix $(OBJDIR)/, test_star.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
+
+# Main objetice - created with 'make' or 'make main'.
+main.out: $(MAIN)
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Executables
 MAIN_OUT = main.out
