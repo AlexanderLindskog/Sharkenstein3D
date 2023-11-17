@@ -1,31 +1,26 @@
+#
 # Makefile
+#
 
 # Folders
-SRC_DIR = src
-INCLUDE_DIR = include
-OBJ_DIR = obj
+SRC = src
 
-# Compiler
-CXX = g++
+# this is the directory I will compile from (i.e. the argument to -I)
+IDIR := include
 
-# Compilation flags
-CXXFLAGS += -Wno-deprecated-declarations -Wall -Wextra -pedantic -std=c++17 -Weffc++ -I$(SFML_ROOT)/include -I$(INCLUDE_DIR)
+# all object files will be put here
+OBJDIR := objdir
 
-# Dependency generation flags
-CXXFLAGS += -MMD -MP
+# Compiler (g++)
+CCC = g++
 
-# Linking flags
+# Compiling flags
+CCFLAGS +=  -Wno-deprecated-declarations -Wall -Wextra -pedantic -std=c++17 -Weffc++ -I$(SFML_ROOT)/include
+
 LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-system
 
-# Additional flags for macOS
-ifeq ($(shell uname -s),Darwin)
-	CXXFLAGS += -stdlib=libc++
-	LDFLAGS += -stdlib=libc++
-endif
-
-# Main source files
-MAIN_SRC = $(SRC_DIR)/main.cc
-TEST_SRC = $(SRC_DIR)/test_star.cc
+# file which contains the main function
+MAINFILE := main.cc
 
 # Object modules
 MAIN = $(addprefix $(OBJDIR)/, main.o Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
@@ -36,30 +31,31 @@ OBJECT_TEST = $(addprefix $(OBJDIR)/, test_star.o Game_Object.o Static.o Dynamic
 main.out: $(MAIN)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
-# Executables
-MAIN_OUT = main.out
-TEST_OUT = test_star.out
+#kommentar
+object_test.out: $(OBJECT_TEST)
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
-# Targets
-all: $(MAIN_OUT)
+# Part objectives
+$(OBJDIR)/%.o:  $(SRC)/%.cc $(IDIR)/%.h | dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-test: $(TEST_OUT)
+$(OBJDIR)/main.o: $(SRC)/main.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(MAIN_OUT): $(MAIN_OBJ) | $(OBJ_DIR)
-	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+$(OBJDIR)/test_main.o: $(SRC)/test_main.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(TEST_OUT): $(TEST_OBJ) | $(OBJ_DIR)
-	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+$(OBJDIR)/test_star.o: $(SRC)/test_star.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cc | $(OBJ_DIR)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+dir:
+	@mkdir -p $(OBJDIR)
 
-$(OBJ_DIR):
-	mkdir -p $(OBJ_DIR)
-
+# 'make clean' removes object files and memory dumps.
 clean:
-	@rm -rf $(OBJ_DIR)/*.o *.out *~
+	@ \rm -rf $(OBJDIR)/*.o *.gch core
 
-# Include dependency files
--include $(MAIN_DEPS)
--include $(TEST_DEPS)
+# 'make zap' also removes the executable and backup files.
+zap: clean
+	@ \rm -rf *.out *~
+
