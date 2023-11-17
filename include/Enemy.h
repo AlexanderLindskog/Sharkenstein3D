@@ -1,17 +1,13 @@
-#include "Mortal.h"
+#if !defined(ENEMY)
+#define ENEMY
 
-#if !defined(Enemy)
-#define Enemy
+#include "Mortal.h"
 
 class Enemy : public Mortal
 {
 public:
-    virtual void update(float);
-    virtual bool collides(Game_Object);
-    virtual void handle_collision();
-
+    virtual void handle_collision() override;
 protected:
-    virtual invincibillity() const = 0;
 };
 
 #endif

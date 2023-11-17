@@ -1,17 +1,17 @@
+#ifndef STAR_H
+#define STAR_H
+
 #include "Static.h"
 #include <SFML/Graphics.hpp>
 #include <vector>
-
-#ifndef STAR_H
-#define STAR_H
 
 class Star : public Static
 {
 public:
     Star(double const, double const, std::string const&, double const&);
+    ~Star() = default;
 
-    void update(sf::Time const&, std::vector<Game_Object*> &) override;
-    void handle_collision(Game_Object* &) override;
+    void handle_collision(Game_Object*) override;
 private:
 
 };

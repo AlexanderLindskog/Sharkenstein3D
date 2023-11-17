@@ -1,18 +1,15 @@
-#include "Weapon.h"
+#if !defined(ROCKET_LAUNCHER)
+#define ROCKET_LAUNCHER
 
-#if !defined(Rocket_launcher)
-#define Rocket_Launcher
+#include "Weapon.h"
 
 class Rocket_Launcher : public Weapon
 {
 public:
-    void use() overrride;
     
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void handle_collision() override;
+    void handle_collision(Game_Object*) override;
 private:
-    float cooldown();
+    float cooldown;
 };
 
 #endif

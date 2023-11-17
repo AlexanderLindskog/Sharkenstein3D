@@ -13,7 +13,7 @@ Player::Player(double const x, double const y, std::string const& filename, doub
 : Mortal{x, y, filename, theta}
 {}
 
-void Player::handle_collision(Game_Object* & game_object)
+void Player::handle_collision(Game_Object* game_object)
 {}
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
