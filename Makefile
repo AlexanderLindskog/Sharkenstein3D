@@ -23,7 +23,7 @@ LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-
 MAINFILE := main.cc
 
 # Object modules
-MAIN = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
+MAIN = $(addprefix $(OBJDIR)/, main.o Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
 
 OBJECT_TEST = $(addprefix $(OBJDIR)/, test_star.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
 
