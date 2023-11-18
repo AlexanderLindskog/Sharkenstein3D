@@ -20,6 +20,10 @@ Game::Game() : State{}, map{}, game_objects{}
 {
     game_objects.push_back(new Player{50, 69, "resources/images/shark.png", 0});
     game_objects.push_back(new Star{320, 320, "resources/images/star.png", 0});
+    game_objects.push_back(new Star{600, 600, "resources/images/star.png", 0});
+    game_objects.push_back(new Star{1000, 300, "resources/images/star.png", 0});
+    game_objects.push_back(new Star{1000, 600, "resources/images/star.png", 0});
+    game_objects.push_back(new Star{300, 600, "resources/images/star.png", 0});
 }
 
 void Game::handle(sf::Event const& event)
@@ -38,8 +42,8 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         {
             if (game_objects.at(i)->has_collided(game_objects.at(j)))
             {
-                game_objects.at(i)->collision(game_objects.at(j));
-                game_objects.at(j)->collision(game_objects.at(i));
+                game_objects.at(i)->handle_collision(game_objects.at(j));
+                game_objects.at(j)->handle_collision(game_objects.at(i));
             }
         }
     }

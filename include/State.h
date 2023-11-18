@@ -1,10 +1,10 @@
+#if !defined(STATE)
+#define STATE
+
 #include <SFML/Graphics.hpp>
 #include <stack>
 #include <string>
 #include <vector>
-
-#if !defined(STATE)
-#define STATE
 
 class State
 {
