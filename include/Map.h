@@ -13,9 +13,12 @@ public:
 
     void move_map();
     void render_map();
-    bool has_collided(sf::Vector2f);
+    bool has_collided(sf::Vector2f, sf::Vector2f);
 
     std::vector< Map_Tile* > map_tiles;
+
+    int col_nr;
+    int row_nr;
 };
 
 #endif // MAP

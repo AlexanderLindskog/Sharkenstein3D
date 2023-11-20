@@ -21,11 +21,13 @@ public:
     virtual double get_radius();
     virtual bool is_expired() const;
     virtual void map_collision(Map& map);
+    virtual sf::Vector2f get_size();
 
 protected:
     sf::Sprite sprite;
     sf::Texture texture;
     sf::Vector2f position_vec;
+    sf::Vector2u size;
     double angle;
     double radius;
     bool expired;

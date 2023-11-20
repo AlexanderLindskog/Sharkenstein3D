@@ -4,7 +4,7 @@
 #include <cmath>
 
 Game_Object::Game_Object(double const x, double const y, std::string const& filename, double const& theta)
-: position_vec{sf::Vector2f(x,y)}, angle{theta}, expired{false}
+: position_vec{sf::Vector2f(x,y)}, angle{theta}, expired{false}, size{}
 {
     if (!texture.sf::Texture::loadFromFile(filename))
     {
@@ -12,7 +12,7 @@ Game_Object::Game_Object(double const x, double const y, std::string const& file
     }   
     sprite.sf::Sprite::setTexture(texture);
     sprite.sf::Sprite::setPosition(position_vec);
-    auto size { texture.sf::Texture::getSize()};
+    size = texture.sf::Texture::getSize();
     sprite.sf::Sprite::setOrigin(size.x / 2, size.y / 2);
     radius = 0.5 * std::sqrt(std::pow(size.x, 2) + std::pow(size.y, 2));
 }
@@ -53,4 +53,10 @@ bool Game_Object::is_expired() const
 void Game_Object::map_collision(Map& map)
 {
     return;
+}
+
+sf::Vector2f Game_Object::get_size()
+{   
+    sf::Vector2f size_vector {size.x, size.y};
+    return size_vector;
 }
