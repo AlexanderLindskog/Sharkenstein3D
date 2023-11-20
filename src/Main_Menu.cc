@@ -16,14 +16,8 @@ Main_Menu::Main_Menu()
 void Main_Menu::handle(sf::Event const& event)
 {}
 
-void Main_Menu::update(sf::Time const& t_delta)
-{}
-
-void Main_Menu::render(sf::RenderWindow& window)
+void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
 {
-    game.render(window);
-    haj_score.render(window);
-    
     if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
     {
         sf::Vector2f click {sf::Mouse::getPosition(window)};
@@ -37,6 +31,12 @@ void Main_Menu::render(sf::RenderWindow& window)
             game.press();
         }
     }
+}
+
+void Main_Menu::render(sf::RenderWindow& window)
+{
+    game.render(window);
+    haj_score.render(window);
 
     return;
 }

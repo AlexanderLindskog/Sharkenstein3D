@@ -12,7 +12,8 @@ Map_Tile::Map_Tile(int x, int y, int description, std::map<std::string,sf::Textu
         sprite.setTexture(textures["cobble"]);
     }
     sprite.setTextureRect(sf::IntRect(0,0,64,64));
-    sprite.setPosition(64 * x, 64 * y);
+    sprite.setScale(3.f,3.f);
+    sprite.setPosition(64 * 3 * x, 64 * 3 * y);
     //sprite.setSize(sf::Vector2f(100,100));
     //sprite.setTextureRect(sf::IntRect(0,0,100,100));
 }

@@ -20,7 +20,7 @@ public:
     Game& operator=(Game const&) = delete;
 
     void handle(sf::Event const&) override;
-    void update(sf::Time const&) override;
+    void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<State*>&) override;
     void load_textures();
@@ -32,6 +32,7 @@ private:
 
     Map map;
     std::vector<Game_Object*> game_objects;
+    Game_Object* player;
 };
 
 #endif // GAME

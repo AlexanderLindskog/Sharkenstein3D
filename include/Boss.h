@@ -1,17 +1,13 @@
-#include "Enemy.h"
+#if !defined(BOSS)
+#define BOSS
 
-#if !defined(Boss)
-#define Boss
+#include "Enemy.h"
 
 class Boss : public Enemy
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
-
+    void handle_collision() override;
 private:
-    float invincibillity() override;
 };
 
 #endif

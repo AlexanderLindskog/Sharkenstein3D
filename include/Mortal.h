@@ -1,18 +1,22 @@
-#include "Dynamic.h"
+#ifndef MORTAL_H
+#define MORTAL_H
 
-#if !defined(Mortal)
-#define Mortal
+#include "Dynamic.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
 
 class Mortal : public Dynamic
 {
 public:
-    virtual void update(float);
-    virtual bool collides(Game_Object);
-    virtual void collision();
+    Mortal(double const, double const, std::string const&, double const&);
+    virtual ~Mortal() = default;
+
+    virtual void handle_collision(Game_Object*) = 0;
+    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
 
 protected:
-    int hp;
-    virtual float invincibillity() = 0;
+    
 };
 
 #endif

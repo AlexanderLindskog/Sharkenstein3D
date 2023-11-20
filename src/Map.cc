@@ -20,3 +20,5 @@ Map::Map(std::map<std::string,sf::Texture>& textures) : map_tiles{}
         }
     }
 }
+
+void Map::has_collided(sf::Vector2f);

@@ -1,16 +1,19 @@
-#include "Game_Object.h"
+#ifndef STATIC_H
+#define STATIC_H
 
-#if !defined(Static)
-#define Static
+#include "Game_Object.h"
+#include <SFML/Graphics.hpp>
+#include <string>
 
 class Static : public Game_Object
 {
 public:
-    virtual void update(float);
-    virtual bool collides(Game_Object);
-    virtual void collision();
-protected:
+    Static(double const, double const, std::string const&, double const&);
+    virtual ~Static() = default;
 
+    virtual void update(sf::Time const&, std::vector<Game_Object*> &) override;
+protected:
+    
 };
 
 #endif

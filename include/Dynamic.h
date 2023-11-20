@@ -1,17 +1,20 @@
 #include "Game_Object.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
 
-#if !defined(Dynamics)
-#define Dynamics
+#ifndef DYNAMIC_H
+#define DYNAMIC_H
 
-class Dynamic
+class Dynamic : public Game_Object
 {
 public:
-    virtual void update(float);
-    virtual bool collides(Game_Object);
-    virtual void collision();
+    Dynamic(double const, double const, std::string const&, double const&);
+    virtual ~Dynamic();
 
+    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
 protected:
+    
 };
 
-
-#edif // Dynamic
+#endif // Dynamic

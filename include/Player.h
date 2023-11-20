@@ -1,20 +1,20 @@
+#ifndef PLAYER_H
+#define PLAYER_H
+
+#include <SFML/Graphics.hpp>
 #include "Mortal.h"
+#include <string>
+#include <vector>
 
-#if !defined(Player)
-#define Player
-
-//sf::Sprite
 class Player : public Mortal
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
+    Player(double const, double const, std::string const&, double const&);
 
-    void update_weapon();
-    void use_weapon();
+    void update(sf::Time const&, std::vector<Game_Object*> &) override;
+    void handle_collision(Game_Object*) override;
+    void map_collision(Map& map) override; 
 private:
-    Weapon weapon;
 };
 
 #endif

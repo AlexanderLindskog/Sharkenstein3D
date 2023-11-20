@@ -15,22 +15,23 @@ OBJDIR := objdir
 CCC = g++
 
 # Compiling flags
-CCFLAGS +=  -Wno-deprecated-declarations -Wall -Wextra -pedantic -std=c++17 -Weffc++ -I$(SFML_ROOT)/include
+CCFLAGS += -MMD -Wno-deprecated-declarations -Wall -Wextra -pedantic -std=c++17 -Weffc++ -I$(SFML_ROOT)/include
 
 LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-system
 
-# file which contains the main function
-MAINFILE := main.cc
-
 # Object modules
-MAIN = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o)
+MAIN = $(addprefix $(OBJDIR)/, main.o Map_Tile.o Static.o Projectile.o Game_Object.o Mortal.o Dynamic.o Player.o Star.o Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o)
 TEST = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Map_Tile.o)
+OBJECT_TEST = $(addprefix $(OBJDIR)/, test_star.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
 
-# Main objetice - created with 'make' or 'make main'.
+# Main objectives - created with 'make' or 'make main'.
 main.out: $(MAIN)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 test.out: $(TEST)
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
+#kommentar
+object_test.out: $(OBJECT_TEST)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Part objectives
@@ -43,14 +44,19 @@ $(OBJDIR)/main.o: $(SRC)/main.cc
 $(OBJDIR)/test_main.o: $(SRC)/test_main.cc
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
+$(OBJDIR)/test_star.o: $(SRC)/test_star.cc
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
 dir:
 	@mkdir -p $(OBJDIR)
 
+# Include automatically generated dependency files
+-include $(wildcard $(OBJDIR)/*.d)
+
 # 'make clean' removes object files and memory dumps.
 clean:
-	@ \rm -rf $(OBJDIR)/*.o *.gch core
+	@ \rm -rf $(OBJDIR)/*.o $(OBJDIR)/*.d *.gch core
 
 # 'make zap' also removes the executable and backup files.
 zap: clean
 	@ \rm -rf *.out *~
-
