@@ -1,6 +1,7 @@
 #include <memory>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include <iostream>
 
 #include "Game_Object.h"
 #include "Star.h"
@@ -13,17 +14,26 @@
 #include "State.h"
 #include "Game.h"
 #include "Map.h"
+#include "Enemy.h"
+#include "Melee.h"
+
+
+
+unsigned const screenw {1280};
+unsigned const screenh {720};
+
 
 using namespace std;
 
-Game::Game() : State{}, map{}, game_objects{}
+Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(500.f,700.f),sf::Vector2f(screenw,screenh)}
 {
-    game_objects.push_back(new Player{50, 69, "resources/images/shark.png", 0});
+    game_objects.push_back(new Player{50, 69, "resources/images/stifler_square.png", 0});
     game_objects.push_back(new Star{320, 320, "resources/images/star.png", 0});
     game_objects.push_back(new Star{600, 600, "resources/images/star.png", 0});
-    game_objects.push_back(new Star{1000, 300, "resources/images/star.png", 0});
-    game_objects.push_back(new Star{1000, 600, "resources/images/star.png", 0});
-    game_objects.push_back(new Star{300, 600, "resources/images/star.png", 0});
+    game_objects.push_back(new Melee{1000, 300, "resources/images/shark.png", 0});
+    game_objects.push_back(new Melee{1000, 600, "resources/images/shark.png", 0});
+    game_objects.push_back(new Melee{300, 600, "resources/images/shark.png", 0});
+    game_objects.push_back(new Melee{1000,0, "resources/images/shark.png", 0});
 }
 
 void Game::handle(sf::Event const& event)
@@ -38,7 +48,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
     {
-        for (unsigned j { i + 1 }; j < game_objects.size() - 1; ++j)
+        for (unsigned j { i + 1 }; j < game_objects.size(); ++j)
         {
             if (game_objects.at(i)->has_collided(game_objects.at(j)))
             {
@@ -67,10 +77,11 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     for (unsigned i { 0 }; i < game_objects.size();)
     {
         if (game_objects.at(i)->is_expired())
-        {
+        { 
             std::swap(game_objects.at(i), game_objects.back());
             delete game_objects.back();
             game_objects.pop_back();
+
         }
         else
         {

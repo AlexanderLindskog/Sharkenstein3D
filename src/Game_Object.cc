@@ -19,8 +19,8 @@ Game_Object::Game_Object(double const x, double const y, std::string const& file
 
 void Game_Object::render(sf::RenderWindow & window)
 {
-    sprite.setPosition(get_position());
-    sprite.setRotation(get_angle());
+    sprite.setPosition(position_vec);
+    sprite.setRotation(angle);
     window.draw(sprite);
 }
 
