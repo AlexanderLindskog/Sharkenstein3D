@@ -16,9 +16,7 @@ Player::Player(double const x, double const y, std::string const& filename, doub
 {}
 
 void Player::handle_collision(Game_Object* game_object)
-{
-    //const std::type_info& star = typeid(game_object);
-    
+{  
     if (typeid(*game_object) == typeid(Star))
     {
         --stars_left;
