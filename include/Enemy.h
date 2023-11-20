@@ -10,7 +10,7 @@
 class Enemy : public Mortal
 {
 public:
-    Enemy(double const, double const, std::string const&, double const&, int);
+    Enemy(double const, double const, std::string const&, double const&, int, double);
     //virtual ~Enemy() = default;
 
     virtual void handle_collision(Game_Object*) = 0;

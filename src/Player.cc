@@ -5,16 +5,31 @@
 #include <string>
 #include <iostream>
 #include <cmath>
-#include <numbers>
 #include <vector>
+#include <typeinfo>
+#include "Projectile.h"
+#include "Melee.h"
 
 
 Player::Player(double const x, double const y, std::string const& filename, double const& theta)
-: Mortal{x, y, filename, theta, 3}
+: Mortal{x, y, filename, theta, 3, 5}
 {}
 
 void Player::handle_collision(Game_Object* game_object)
-{}
+{
+    if(typeid(*game_object) == typeid(Melee) && invincibility_frame <= 0)
+    {
+        if (hp != 1)
+        {
+            hp -= 1;
+            invincibility_frame = 5;
+        }
+        else
+        {
+            expired = true;
+        }
+    }
+}
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
@@ -53,6 +68,10 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         object_vector.push_back(projectile);
     }
     position_vec += move_player;
-    sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec);
+    //sprite.sf::Sprite::setRotation(angle);
+    //sprite.sf::Sprite::setPosition(position_vec);
+    if (invincibility_frame > 0)
+    {
+        invincibility_frame -= t_delta.asSeconds();
+    }
 }

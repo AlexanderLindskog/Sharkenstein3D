@@ -9,7 +9,7 @@
 #include <iostream>
 
 Melee::Melee(double const x, double const y, std::string const& filename, double const& theta)
-: Enemy{x, y, filename, theta, 1}
+: Enemy{x, y, filename, theta, 2, 0}
 {}
 
 void Melee::handle_collision(Game_Object* game_object)
@@ -17,7 +17,7 @@ void Melee::handle_collision(Game_Object* game_object)
     
     if(typeid(*game_object) == typeid(Projectile))
     {
-        if (hp != 0)
+        if (hp != 1)
         {
             hp -= 1;
         }
@@ -35,7 +35,7 @@ void Melee::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_v
 
     //position_vec += move_enemy;
     //sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec); 
+    //sprite.sf::Sprite::setPosition(position_vec); 
 
 } 
 
