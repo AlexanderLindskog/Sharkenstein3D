@@ -26,7 +26,7 @@ Game::Game() : State{}, map{}, game_objects{}
     game_objects.push_back(new Star{1000, 300, "resources/images/star.png", 0});
     game_objects.push_back(new Star{1000, 600, "resources/images/star.png", 0});
     game_objects.push_back(new Star{300, 600, "resources/images/star.png", 0});
-    game_objects.push_back(new Melee{50,69, "resources/images/shark.png", 0});
+    game_objects.push_back(new Melee{100,169, "resources/images/shark.png", 0});
 }
 
 void Game::handle(sf::Event const& event)
