@@ -17,7 +17,6 @@
 #include "Enemy.h"
 #include "Melee.h"
 
-#include <iostream>
 
 
 unsigned const screenw {1280};
@@ -28,7 +27,7 @@ using namespace std;
 
 Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(500.f,700.f),sf::Vector2f(screenw,screenh)}
 {
-    game_objects.push_back(new Player{50, 69, "resources/images/stifler.png", 0});
+    game_objects.push_back(new Player{50, 69, "resources/images/stifler_square.png", 0});
     game_objects.push_back(new Star{320, 320, "resources/images/star.png", 0});
     game_objects.push_back(new Star{600, 600, "resources/images/star.png", 0});
     game_objects.push_back(new Melee{1000, 300, "resources/images/shark.png", 0});
