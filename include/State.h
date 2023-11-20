@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <stack>
 #include <string>
+#include <vector>
 
 class State
 {

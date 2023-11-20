@@ -1,28 +1,32 @@
-#include <SFML/Graphics.hpp>
-#include <string>
-
 #ifndef GAME_OBJECT_H
 #define GAME_OBJECT_H
+
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
 
 class Game_Object
 {
 public:
-    Game_Object(double const, double const, std::string const&);
-    //~Game_Object();
+    Game_Object(double const, double const, std::string const&, double const&);
+    virtual ~Game_Object() = default;
 
-    virtual sf::Sprite get_sprite() = 0;
-    virtual sf::Texture get_texture() = 0;
+    virtual double get_angle();
+    virtual sf::Vector2f get_position();
+    virtual bool has_collided(Game_Object* const) const;
+    virtual void handle_collision(Game_Object*) = 0;
+    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
+    virtual void render(sf::RenderWindow &);
+    virtual double get_radius();
+    virtual bool is_expired() const;
 
-    virtual void update() = 0;
-
-    //virtual bool collides();
-    //virtual void collision();
 protected:
     sf::Sprite sprite;
     sf::Texture texture;
     sf::Vector2f position_vec;
-
-    
+    double angle;
+    double radius;
+    bool expired;
 };
 
 #endif

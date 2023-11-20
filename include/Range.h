@@ -1,16 +1,13 @@
-#include "Enemy.h"
+#if !defined(RANGE)
+#define RANGE
 
-#if !defined(Range)
-#define Range
+#include "Enemy.h"
 
 class Range : public Enemy
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
+    void handle_collision() override;
 private:
-    float invincibillity() override;
 };
 
 #endif

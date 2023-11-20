@@ -1,80 +1,58 @@
 #include "Player.h"
+#include "Projectile.h"
 #include <SFML/Graphics.hpp>
+#include <SFML/Window/Keyboard.hpp>
 #include <string>
+#include <iostream>
+#include <cmath>
+#include <numbers>
+#include <vector>
 
 
-Player::Player(double const x, double const y, std::string const& filename)
-: Mortal{x, y, filename}, up {false}, down{false}, left{false}, right{false}
+Player::Player(double const x, double const y, std::string const& filename, double const& theta)
+: Mortal{x, y, filename, theta}
 {}
 
-sf::Sprite Player::get_sprite()
-{
-    return sprite;
-}
+void Player::handle_collision(Game_Object* game_object)
+{}
 
-sf::Texture Player::get_texture()
-{
-    return texture;
-}
-
-sf::Vector2f Player::get_position()
-{
-    return position_vec;
-}
-
-void Player::process_event(sf::Keyboard::Key key, bool checkPressed)
-{
-    if(checkPressed == true)
-    {
-        if(key == sf::Keyboard::W)
-        {
-            up = true;
-        }
-        if(key == sf::Keyboard::S)
-        {
-            down = true;
-        }
-        if(key == sf::Keyboard::A)
-        {
-            right = true;
-        }
-        if(key == sf::Keyboard::D)
-        {
-            left = true;
-        }
-    }
-    else 
-    {
-        up = false;
-        down = false;
-        left = false;
-        right = false;
-    }
-}
-
-void Player::update()
+void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
     sf::Vector2f move_player;
-    if(up)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
-        move_player.y -= 5.0f;
-        up = false;
+        move_player.x += 100 * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+        move_player.y += 100 * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
     }
-       if(down)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
     {
-        move_player.y += 5.0f;
-        down = false;
+        move_player.x += 100 * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+        move_player.y += 100 * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
     }
-       if(left)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
-        move_player.x += 5.0f;
-        left = false;
+        move_player.x += 100 * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+        move_player.y += 100 * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
     }
-       if(right)
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
-        move_player.x -= 5.0f;
-        right = false;
+        move_player.x += 100 * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
+        move_player.y += 100 * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+    {
+        angle -= 100 * t_delta.asSeconds();
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+    {
+        angle += 100 * t_delta.asSeconds();
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+    {
+        Projectile* projectile = new Projectile{position_vec.x, position_vec.y, "resources/images/missile.png", angle};
+        object_vector.push_back(projectile);
     }
     position_vec += move_player;
+    sprite.sf::Sprite::setRotation(angle);
     sprite.sf::Sprite::setPosition(position_vec);
 }

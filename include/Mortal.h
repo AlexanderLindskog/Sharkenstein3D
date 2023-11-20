@@ -1,23 +1,20 @@
+#ifndef MORTAL_H
+#define MORTAL_H
+
 #include "Dynamic.h"
 #include <SFML/Graphics.hpp>
 #include <string>
-
-#ifndef MORTAL_H
-#define MORTAL_H
+#include <vector>
 
 class Mortal : public Dynamic
 {
 public:
-    Mortal(double const, double const, std::string const&);
+    Mortal(double const, double const, std::string const&, double const&);
+    virtual ~Mortal() = default;
 
-    virtual sf::Sprite get_sprite() = 0;
-    virtual sf::Texture get_texture() = 0;
-    virtual sf::Vector2f get_position() = 0;
+    virtual void handle_collision(Game_Object*) = 0;
+    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
 
-    virtual void update() = 0;
-
-    //virtual bool collides();
-    //virtual void collision();
 protected:
     
 };
