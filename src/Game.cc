@@ -74,6 +74,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         if (game_objects.at(i)->is_expired())
         {
+            std::cout << "ta bort" << std::endl;
             std::swap(game_objects.at(i), game_objects.back());
             delete game_objects.back();
             game_objects.pop_back();

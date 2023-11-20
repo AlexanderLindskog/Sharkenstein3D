@@ -65,11 +65,9 @@ void Player::map_collision(Map& map)
 {   
     if( map.has_collided(get_position(), get_radius() ) == true)
     {   
-        std::cout << "Kolliderat" << std::endl;
         position_vec -= next_movement;
         sprite.sf::Sprite::setPosition(position_vec);
     }
-    std::cout << get_position().x << ' ' << get_position().y << std::endl;
 }
 
 sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)

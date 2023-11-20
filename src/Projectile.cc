@@ -19,3 +19,11 @@ void Projectile::handle_collision(Game_Object*)
 {
 
 }
+
+void Projectile::map_collision(Map& map)
+{   
+    if( map.has_collided(get_position(), get_radius() ) == true)
+    {   
+        expired = true;
+    }
+}

@@ -34,7 +34,6 @@ bool Map::has_collided(sf::Vector2f position_vector, double radius)
     int player_row { std::floor(position_vector.x / (64*3))};
     int player_col { std::floor(position_vector.y / (64*3))};
     
-    std::cout << player_row << ' ' << player_col << std::endl;
 
     for (int i = -1; i <= 1; i++)
     {
