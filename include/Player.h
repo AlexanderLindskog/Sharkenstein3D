@@ -2,9 +2,12 @@
 #define PLAYER_H
 
 #include <SFML/Graphics.hpp>
-#include "Mortal.h"
 #include <string>
 #include <vector>
+#include <stack>
+
+#include "Mortal.h"
+#include "Weapon.h"
 
 class Player : public Mortal
 {
@@ -13,9 +16,9 @@ public:
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
     void handle_collision(Game_Object*) override;
-    
-private:
+protected:
     int stars_left;
+    std::stack<Weapon*> weapon;
 };
 
 #endif
