@@ -21,7 +21,6 @@ public:
     virtual double get_radius();
     virtual bool is_expired() const;
     virtual void map_collision(Map& map);
-    virtual sf::Vector2f get_size();
 
 protected:
     sf::Sprite sprite;

@@ -29,7 +29,7 @@ Map::Map(std::map<std::string,sf::Texture>& textures) : map_tiles{}, col_nr{}, r
     map_file.close();
 }
 
-bool Map::has_collided(sf::Vector2f position_vector, sf::Vector2f size_vector)
+bool Map::has_collided(sf::Vector2f position_vector, double radius)
 {   
     int player_row { std::floor(position_vector.x / (64*3))};
     int player_col { std::floor(position_vector.y / (64*3))};
@@ -42,21 +42,18 @@ bool Map::has_collided(sf::Vector2f position_vector, sf::Vector2f size_vector)
         {   
             if( i + player_row >=0 && j + player_col >= 0 && j + player_col < row_nr && i + player_row < col_nr)
             {
-                std::cout << i + player_row << ' ' << j + player_col << std::endl;
-                std::cout << map_tiles.at((i + player_row) + col_nr * (j + player_col))->description << std::endl;
-                
-                int new_row { floor( (position_vector.x + i * size_vector.x / 2) / (64 * 3)) };
-                int new_col { floor( (position_vector.y + j * size_vector.y / 2) / (64 * 3)) };
+                int new_row { floor( (position_vector.x + i * radius) / (64 * 3)) };
+                int new_col { floor( (position_vector.y + j * radius) / (64 * 3)) };
 
-                std::cout << new_row << ' ' << new_col << std::endl;
-                std::cout << std::endl;
-                
-
-                //if ( floor( (position_vector.x + i * size_vector.x) / (64 * 3)) )
-                
+                if ( new_row == i + player_row && new_col == j + player_col && map_tiles.at(new_row + col_nr * new_col)->description == 1)
+                {
+                    return true;
+                }
+                                
             }
         }
     }
+    return false;
 }
 
     

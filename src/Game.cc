@@ -56,12 +56,6 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     }
 
 
-    // Check and handle collision with walls
-    for (auto game_object : game_objects)
-    {
-        game_object->map_collision(map);
-    }
-
 
     // Update time related and create new objects
     for (Game_Object* game_object : game_objects)
@@ -69,6 +63,11 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         game_object->update(t_delta, new_game_objects);
     }
 
+    // Check and handle collision with walls
+    for (auto game_object : game_objects)
+    {
+        game_object->map_collision(map);
+    }
 
     // Delete game objects
     for (unsigned i { 0 }; i < game_objects.size();)
