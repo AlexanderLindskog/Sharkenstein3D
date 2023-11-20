@@ -20,6 +20,7 @@ public:
     virtual double get_radius();
     virtual bool is_expired() const;
 
+
 protected:
     sf::Sprite sprite;
     sf::Texture texture;
