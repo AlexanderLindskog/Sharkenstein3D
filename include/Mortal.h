@@ -9,14 +9,14 @@
 class Mortal : public Dynamic
 {
 public:
-    Mortal(double const, double const, std::string const&, double const&);
+    Mortal(double const, double const, std::string const&, double const&, int);
     virtual ~Mortal() = default;
 
     virtual void handle_collision(Game_Object*) = 0;
     virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
 
 protected:
-    
+   int hp; 
 };
 
 #endif
