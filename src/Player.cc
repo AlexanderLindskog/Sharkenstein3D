@@ -56,7 +56,9 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     sprite.sf::Sprite::setPosition(position_vec);
 }
 
+/*
 void map_collision(Map& map)
 {
     map.
 }
+*/

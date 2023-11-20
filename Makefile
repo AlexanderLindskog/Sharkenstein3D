@@ -38,13 +38,13 @@ object_test.out: $(OBJECT_TEST)
 $(OBJDIR)/%.o:  $(SRC)/%.cc $(IDIR)/%.h | dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(OBJDIR)/main.o: $(SRC)/main.cc
+$(OBJDIR)/main.o: $(SRC)/main.cc | dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(OBJDIR)/test_main.o: $(SRC)/test_main.cc
+$(OBJDIR)/test_main.o: $(SRC)/test_main.cc | dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(OBJDIR)/test_star.o: $(SRC)/test_star.cc
+$(OBJDIR)/test_star.o: $(SRC)/test_star.cc | dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
 dir:
