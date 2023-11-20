@@ -14,13 +14,13 @@ Game_Object::Game_Object(double const x, double const y, std::string const& file
     sprite.sf::Sprite::setPosition(position_vec);
     auto size { texture.sf::Texture::getSize()};
     sprite.sf::Sprite::setOrigin(size.x / 2, size.y / 2);
-    radius = 0.5 * std::sqrt(std::pow(size.x, 2) + std::pow(size.y, 2));
+    radius = 50;
 }
 
 void Game_Object::render(sf::RenderWindow & window)
 {
-    sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec);
+    sprite.setRotation(angle);
+    sprite.setPosition(position_vec);
     window.draw(sprite);
 }
 
