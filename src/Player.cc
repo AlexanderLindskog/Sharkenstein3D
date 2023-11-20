@@ -10,7 +10,7 @@
 
 
 Player::Player(double const x, double const y, std::string const& filename, double const& theta)
-: Mortal{x, y, filename, theta}
+: Mortal{x, y, filename, theta, 3}
 {}
 
 void Player::handle_collision(Game_Object* game_object)
