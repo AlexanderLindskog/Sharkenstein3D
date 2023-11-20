@@ -24,7 +24,7 @@ public:
 private:
     Map map;
     std::vector<Game_Object*> game_objects;
-    float time;
+    sf::View view;
 };
 
 #endif // GAME

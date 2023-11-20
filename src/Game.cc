@@ -1,6 +1,7 @@
 #include <memory>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include <iostream>
 
 #include "Game_Object.h"
 #include "Star.h"
@@ -19,9 +20,13 @@
 #include <iostream>
 
 
+unsigned const screenw {1280};
+unsigned const screenh {720};
+
+
 using namespace std;
 
-Game::Game() : State{}, map{}, game_objects{}
+Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(500.f,700.f),sf::Vector2f(screenw,screenh)}
 {
     game_objects.push_back(new Player{50, 69, "resources/images/stifler.png", 0});
     game_objects.push_back(new Star{320, 320, "resources/images/star.png", 0});
