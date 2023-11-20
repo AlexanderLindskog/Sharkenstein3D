@@ -20,11 +20,10 @@ CCFLAGS += -MMD -Wno-deprecated-declarations -Wall -Wextra -pedantic -std=c++17 
 LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-system
 
 # Object modules
-MAIN = $(addprefix $(OBJDIR)/, main.o Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
+MAIN = $(addprefix $(OBJDIR)/, main.o Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o Map_Tile.o)
 
 OBJECT_TEST = $(addprefix $(OBJDIR)/, test_star.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o)
-TEST = $(addprefix $(OBJDIR)/, main.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Map_Tile.o Program.o)
-
+TEST = $(addprefix $(OBJDIR)/,  main.o Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o Map.o Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o Map_Tile.o)
 # Main objectives - created with 'make' or 'make main'.
 main.out: $(MAIN)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)

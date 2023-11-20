@@ -15,6 +15,10 @@
 #include "Game.h"
 #include "Map.h"
 
+unsigned const screenw {1280};
+unsigned const screenh {720};
+
+
 using namespace std;
 
 Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(500.f,700.f),sf::Vector2f(screenw,screenh)}
