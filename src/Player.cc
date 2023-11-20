@@ -10,10 +10,15 @@
 #include "Star.h"
 #include "Player.h"
 
+#include "Player.h"
+#include "Projectile.h"
+#include "Rocket_Launcher.h"
 
 Player::Player(double const x, double const y, std::string const& filename, double const& theta)
-: Mortal{x, y, filename, theta, 3, 5}, stars_left{2}
-{}
+: Mortal{x, y, filename, theta, 3, 5}, stars_left{2}, weapon{}
+{
+    weapon.push(new Rocket_Launcher{this, "resources/images/rocket_launcher.png"});
+}
 
 void Player::handle_collision(Game_Object* game_object)
 {
@@ -38,6 +43,7 @@ void Player::handle_collision(Game_Object* game_object)
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
+    // Movement
     sf::Vector2f move_player;
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
@@ -67,19 +73,27 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     {
         angle += 100 * t_delta.asSeconds();
     }
+    position_vec += move_player;
+
+    // Weapon
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
     {
-        Projectile* projectile = new Projectile{position_vec.x, position_vec.y, "resources/images/missile.png", angle};
-        object_vector.push_back(projectile);
+        weapon.top()->use(this, object_vector);
     }
-    position_vec += move_player;
-    //sprite.sf::Sprite::setRotation(angle);
-    //sprite.sf::Sprite::setPosition(position_vec);
+    weapon.top()->update(t_delta, object_vector);
+    if (weapon.top()->is_expired())
+    {
+        delete weapon.top();
+        weapon.pop();
+    }
+
+    // Invincibillity
     if (invincibility_frame > 0)
     {
         invincibility_frame -= t_delta.asSeconds();
     }
-    //Creates something when all stars is collected?
+    
+    // Creates something when all stars is collected?
     if (stars_left == 0)
     {
         Star* final_star = new Star{640, 320, "resources/images/grand_star.png", 0};
