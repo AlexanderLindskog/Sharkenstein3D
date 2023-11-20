@@ -6,6 +6,11 @@
 #if !defined(ENEMY)
 #define ENEMY
 
+#include "Mortal.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
+
 class Enemy : public Mortal
 {
 public:

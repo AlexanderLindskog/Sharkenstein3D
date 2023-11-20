@@ -6,6 +6,10 @@
 #if !defined(MELEE)
 #define MELEE
 
+#include "Enemy.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+
 class Melee : public Enemy
 {
 public:
@@ -13,8 +17,7 @@ public:
     virtual ~Melee() = default;
 
     void handle_collision(Game_Object*) override;
-    void update(sf::Time const&, std::vector<Game_Object*> &) override;
-    
+    using Enemy::update;
 private:
 };
 
