@@ -27,7 +27,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 {
     this->load_textures();
     view.zoom(1.f);
-    player = new Player{50, 69, "resources/images/stifler_square.png", 0};
+    player = new Player{50, 69, "resources/images/test_shooter.png",0};
     game_objects.push_back(player);
     game_objects.push_back(new Star{320, 320, "resources/images/star.png", 0});
     game_objects.push_back(new Star{600, 600, "resources/images/star.png", 0});

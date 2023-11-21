@@ -7,7 +7,9 @@
 
 Projectile::Projectile(double const x, double const y, std::string const& filename, double const& angle)
 : Dynamic(x, y, filename, angle)
-{}
+{
+    radius = 20;
+}
 
 void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
