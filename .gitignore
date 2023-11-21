@@ -1,4 +1,8 @@
+*~
+objdir/*
 *.out
 *.o
 *.exe
 .vscode/*
+*.ghc
+*.d
