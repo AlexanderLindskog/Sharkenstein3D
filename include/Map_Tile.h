@@ -8,11 +8,11 @@
 class Map_Tile
 {
 public:
-    Map_Tile(int, int, int, std::map<std::string,sf::Texture>&);
+    Map_Tile(int, int, char, std::map<std::string,sf::Texture>&);
 
     int x;
     int y;
-    int description;
+    char description;
 
     sf::Sprite sprite;
     sf::Vector2f get_pos;
