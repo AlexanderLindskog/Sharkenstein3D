@@ -28,14 +28,34 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 {
     this->load_textures();
     view.zoom(1.f);
-    player = new Player{50, 69, "resources/images/stifler_square.png", 0};
-    game_objects.push_back(player);
-    game_objects.push_back(new Star{320, 320, "resources/images/star.png", 0});
-    game_objects.push_back(new Star{600, 600, "resources/images/star.png", 0});
-    game_objects.push_back(new Melee{1000, 300, "resources/images/shark.png", 0});
-    game_objects.push_back(new Melee{1000, 600, "resources/images/shark.png", 0});
-    game_objects.push_back(new Melee{300, 600, "resources/images/shark.png", 0});
-    game_objects.push_back(new Melee{1000,0, "resources/images/shark.png", 0});
+ 
+    // en ruta 64*4 = 256
+    for (Map_Tile* & map_tile : map.map_tiles)
+    {   
+        int current_x = (map_tile -> x)*4*64 + 2*64;
+        int current_y = (map_tile -> y)*4*64 + 2*64;
+
+        switch (map_tile -> description)
+        {
+        case '2':
+            // lägg in stjärnor på plater där det står 2
+            game_objects.push_back(new Star{current_x, current_y, "resources/images/star.png", 0});
+            break;
+        case '3':
+            // lägg in hajar på platser där det står 3
+            game_objects.push_back(new Melee{current_x, current_y, "resources/images/shark.png", 0});
+            break;
+        case '4':
+            // lägg till spelare på platser där det står 4
+            player = new Player{current_x, current_y, "resources/images/stifler_square.png", 0};
+            game_objects.push_back(player);
+            break;
+
+
+        default:
+            break;
+        }
+    }
 }
 
 void Game::handle(sf::Event const& event)
