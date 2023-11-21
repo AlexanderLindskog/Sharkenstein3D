@@ -9,15 +9,16 @@
 class Map
 {
 public:
-    Map();
+    Map(std::map<std::string,sf::Texture>&);
 
     void move_map();
     void render_map();
+    bool has_collided(sf::Vector2f, double);
 
-    //double x;
-    //double y;
+    std::vector< Map_Tile* > map_tiles;
 
-    std::vector< Map_Tile* > map;
+    int col_nr;
+    int row_nr;
 };
 
 #endif // MAP

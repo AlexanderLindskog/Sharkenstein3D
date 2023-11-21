@@ -15,7 +15,7 @@
 #include "Rocket_Launcher.h"
 
 Player::Player(double const x, double const y, std::string const& filename, double const& theta)
-: Mortal{x, y, filename, theta, 3, 5}, stars_left{2}, weapon{}
+: Mortal{x, y, filename, theta, 3, 5}, stars_left{2}, weapon{}, next_movement{}
 {
     weapon.push(new Rocket_Launcher{this, "resources/images/rocket_launcher.png"});
 }
@@ -39,32 +39,10 @@ void Player::handle_collision(Game_Object* game_object)
         --stars_left;
     }
 }
-    
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
-    // Movement
-    sf::Vector2f move_player;
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
-    {
-        move_player.x += 100 * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
-        move_player.y += 100 * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
-    }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-    {
-        move_player.x += 100 * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
-        move_player.y += 100 * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
-    }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-    {
-        move_player.x += 100 * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
-        move_player.y += 100 * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
-    }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-    {
-        move_player.x += 100 * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
-        move_player.y += 100 * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
-    }
+    // Rotation
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
     {
         angle -= 100 * t_delta.asSeconds();
@@ -73,7 +51,11 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     {
         angle += 100 * t_delta.asSeconds();
     }
-    position_vec += move_player;
+
+    // Movement
+    position_vec += get_next_movement(t_delta);
+    sprite.sf::Sprite::setRotation(angle);
+    sprite.sf::Sprite::setPosition(position_vec);
 
     // Weapon
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
@@ -100,4 +82,40 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         object_vector.push_back(final_star);
         stars_left = -1;
     } 
+}
+
+void Player::map_collision(Map& map)
+{   
+    if( map.has_collided(get_position(), get_radius() ) == true)
+    {   
+        position_vec -= next_movement;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+}
+
+sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)
+{   
+    next_movement.x = 0.f;
+    next_movement.y = 0.f;
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+    {
+        next_movement.x += 100 * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+        next_movement.y += 100 * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+    {
+        next_movement.x += 100 * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+        next_movement.y += 100 * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+    {
+        next_movement.x += 100 * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+        next_movement.y += 100 * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+    {
+        next_movement.x += 100 * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
+        next_movement.y += 100 * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
+    }
+    return next_movement;
 }

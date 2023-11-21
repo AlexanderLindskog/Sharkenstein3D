@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include "Map.h"
 
 class Game_Object
 {
@@ -19,12 +20,13 @@ public:
     virtual void render(sf::RenderWindow &);
     virtual double get_radius();
     virtual bool is_expired() const;
-
+    virtual void map_collision(Map& map);
 
 protected:
     sf::Sprite sprite;
     sf::Texture texture;
     sf::Vector2f position_vec;
+    sf::Vector2u size;
     double angle;
     double radius;
     bool expired;
