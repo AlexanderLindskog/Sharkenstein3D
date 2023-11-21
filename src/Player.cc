@@ -78,7 +78,7 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     // Creates something when all stars is collected?
     if (stars_left == 0)
     {
-        Star* final_star = new Star{640, 320, "resources/images/grand_star.png", 0};
+        Star* final_star = new Star{6656, 1536, "resources/images/grand_star.png", 0};
         object_vector.push_back(final_star);
         stars_left = -1;
     } 
