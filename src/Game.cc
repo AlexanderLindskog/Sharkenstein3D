@@ -16,6 +16,7 @@
 #include "Map.h"
 #include "Enemy.h"
 #include "Melee.h"
+#include "Hajscore.h"
 
 
 
@@ -119,6 +120,16 @@ void Game::get_next_state(std::stack<State*>& states)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
         states.pop();
+    }
+    if (player->has_won())
+    {
+        states.pop();
+        states.push(new Hajscore {});
+    }
+    if (player->is_dead())
+    {
+        states.pop();
+        states.push(new Hajscore {});
     }
 }
 

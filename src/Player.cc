@@ -15,7 +15,7 @@
 #include "Rocket_Launcher.h"
 
 Player::Player(double const x, double const y, std::string const& filename, double const& theta)
-: Mortal{x, y, filename, theta, 3, 5}, stars_left{2}, weapon{}, next_movement{}
+: Mortal{x, y, filename, theta, 3, 5}, stars_left{2}, weapon{}, next_movement{}, won_game{false}
 {
     weapon.push(new Rocket_Launcher{this, "resources/images/rocket_launcher.png"});
 }
@@ -24,19 +24,19 @@ void Player::handle_collision(Game_Object* game_object)
 {
     if(typeid(*game_object) == typeid(Melee) && invincibility_frame <= 0)
     {
-        if (hp != 1)
-        {
-            hp -= 1;
-            invincibility_frame = 5;
-        }
-        else
-        {
-            expired = true;
-        }
+        hp -= 1;
+        invincibility_frame = 1;
     } 
     if (typeid(*game_object) == typeid(Star))
     {
-        --stars_left;
+        if (stars_left > 0)
+        {
+            --stars_left;
+        }
+        else
+        {
+            won_game = true;
+        }
     }
 }
 
@@ -118,4 +118,14 @@ sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)
         next_movement.y += 100 * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
     }
     return next_movement;
+}
+
+bool Player::has_won() const
+{
+    return won_game;
+}
+
+bool Player::is_dead() const
+{
+    return hp <= 0;
 }
