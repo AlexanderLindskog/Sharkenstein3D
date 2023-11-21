@@ -95,27 +95,28 @@ void Player::map_collision(Map& map)
 
 sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)
 {   
+    int speed{300};
     next_movement.x = 0.f;
     next_movement.y = 0.f;
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
-        next_movement.x += 100 * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
-        next_movement.y += 100 * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+        next_movement.x += speed * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+        next_movement.y += speed * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
     {
-        next_movement.x += 100 * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
-        next_movement.y += 100 * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+        next_movement.x += speed * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+        next_movement.y += speed * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
-        next_movement.x += 100 * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
-        next_movement.y += 100 * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+        next_movement.x += speed * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+        next_movement.y += speed * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
-        next_movement.x += 100 * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
-        next_movement.y += 100 * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
+        next_movement.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
+        next_movement.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
     }
     return next_movement;
 }
