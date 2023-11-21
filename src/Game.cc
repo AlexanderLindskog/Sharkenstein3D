@@ -47,7 +47,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{current_x, current_y, "resources/images/stifler_square.png", 0};
+            player = new Player{current_x, current_y, "resources/images/shooter.png", 0};
             game_objects.push_back(player);
             break;
         default:
