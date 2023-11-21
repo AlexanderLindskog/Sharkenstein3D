@@ -2,7 +2,6 @@
 #include <iostream>
 #include <stack>
 #include <memory>
-
 #include "Game.h"
 #include "State.h"
 #include "Program.h"

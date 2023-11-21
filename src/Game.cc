@@ -28,7 +28,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 {
     this->load_textures();
     view.zoom(1.f);
- 
+
     // en ruta 64*4 = 256
     for (Map_Tile* & map_tile : map.map_tiles)
     {   
@@ -50,8 +50,6 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             player = new Player{current_x, current_y, "resources/images/stifler_square.png", 0};
             game_objects.push_back(player);
             break;
-
-
         default:
             break;
         }
