@@ -23,11 +23,12 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-using namespace std;
-
-Game::Game() : State{}, map{}, game_objects{}, view{sf::Vector2f(500.f,700.f),sf::Vector2f(screenw,screenh)}
+Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
 {
-    game_objects.push_back(new Player{50, 69, "resources/images/stifler_square.png", 0});
+    this->load_textures();
+    view.zoom(1.f);
+    player = new Player{50, 69, "resources/images/stifler_square.png", 0};
+    game_objects.push_back(player);
     game_objects.push_back(new Star{320, 320, "resources/images/star.png", 0});
     game_objects.push_back(new Star{600, 600, "resources/images/star.png", 0});
     game_objects.push_back(new Melee{1000, 300, "resources/images/shark.png", 0});
@@ -43,7 +44,7 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
-    vector<Game_Object*> new_game_objects {};
+    std::vector<Game_Object*> new_game_objects {};
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -58,20 +59,17 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         }
     }
 
-/*
-    // Check and handle collision with walls
-    for (auto game_object : game_objects)
-    {
-        game_object->map_collision(Map& map);
-    }
-*/
-
     // Update time related and create new objects
     for (Game_Object* game_object : game_objects)
     {
         game_object->update(t_delta, new_game_objects);
     }
 
+    // Check and handle collision with walls
+    for (auto game_object : game_objects)
+    {
+        game_object->map_collision(map);
+    }
 
     // Delete game objects
     for (unsigned i { 0 }; i < game_objects.size();)
@@ -98,11 +96,21 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 }
 
 void Game::render(sf::RenderWindow& window)
-{
+{   
+    view.setCenter(player->get_position());
+    window.setView(view);
+    
+    for (Map_Tile* & thing : map.map_tiles)
+    {   
+        window.draw(thing->sprite);
+    }
+
     for (auto game_object : game_objects)
     {
         game_object->render(window);
     }
+
+    window.setView(window.getDefaultView());
     return;
 }
 
@@ -112,5 +120,10 @@ void Game::get_next_state(std::stack<State*>& states)
     {
         states.pop();
     }
-    return;
+}
+
+void Game::load_textures()
+{
+    textures["cobble"].loadFromFile("resources/images/cobblestone.png");
+    textures["brick"].loadFromFile("resources/images/bricks.png");
 }
