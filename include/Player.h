@@ -18,10 +18,13 @@ public:
     void handle_collision(Game_Object*) override;
     void map_collision(Map& map) override; 
     sf::Vector2f get_next_movement(sf::Time const&);
+    bool has_won() const;
+    bool is_dead() const;
 protected:
     int stars_left;
     std::stack<Weapon*> weapon;
     sf::Vector2f next_movement;
+    bool won_game;
 };
 
 #endif

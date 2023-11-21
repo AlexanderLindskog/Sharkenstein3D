@@ -27,8 +27,8 @@ void Rocket_Launcher::use(Game_Object* const player, std::vector<Game_Object*>& 
     if (cooldown <= 0)
     {
         sf::Vector2f offset {};
-        offset.x = player->get_radius() * cos(player->get_angle() * M_PI / 180);
-        offset.y = player->get_radius() * sin(player->get_angle() * M_PI / 180);
+        offset.x = 2 * player->get_radius() * cos(player->get_angle() * M_PI / 180);
+        offset.y = 2 * player->get_radius() * sin(player->get_angle() * M_PI / 180);
         offset += player->get_position();
 
         Game_Object* projectile = new Projectile{offset.x, offset.y, "resources/images/missile.png", player->get_angle()};

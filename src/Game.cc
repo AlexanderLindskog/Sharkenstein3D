@@ -16,6 +16,7 @@
 #include "Map.h"
 #include "Enemy.h"
 #include "Melee.h"
+#include "Hajscore.h"
 
 
 
@@ -27,7 +28,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 {
     this->load_textures();
     view.zoom(1.f);
- 
+
     // en ruta 64*4 = 256
     for (Map_Tile* & map_tile : map.map_tiles)
     {   
@@ -38,19 +39,17 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         {
         case '2':
             // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(new Star{current_x, current_y, "resources/images/star.png", 0});
+            game_objects.push_back(new Star{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0});
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(new Melee{current_x, current_y, "resources/images/shark.png", 0});
+            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0});
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{current_x, current_y, "resources/images/stifler_square.png", 0};
+            player = new Player{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shooter.png", 0};
             game_objects.push_back(player);
             break;
-
-
         default:
             break;
         }
@@ -147,6 +146,16 @@ void Game::get_next_state(std::stack<State*>& states)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
         states.pop();
+    }
+    if (player->has_won())
+    {
+        states.pop();
+        states.push(new Hajscore {});
+    }
+    if (player->is_dead())
+    {
+        states.pop();
+        states.push(new Hajscore {});
     }
 }
 

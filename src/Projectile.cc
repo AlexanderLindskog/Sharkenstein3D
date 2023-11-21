@@ -1,14 +1,18 @@
-#include "Projectile.h"
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include <vector>
 #include "Melee.h"
 #include "Explosion.h"
 
+#include "Projectile.h"
+#include "Melee.h"
+#include "Player.h"
 
 Projectile::Projectile(double const x, double const y, std::string const& filename, double const& angle)
 : Dynamic(x, y, filename, angle)
-{}
+{
+    radius = 20;
+}
 
 void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
@@ -24,7 +28,7 @@ void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & obj
 
 void Projectile::handle_collision(Game_Object* game_object)
 {
-    if(typeid(*game_object) == typeid(Melee))
+    if(typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Player))
     {
         expired = true;
     }
