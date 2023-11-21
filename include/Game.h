@@ -10,6 +10,7 @@
 #include "Game_Object.h"
 #include "Map.h"
 #include "State.h"
+#include "Player.h"
 
 class Game : public State
 {
@@ -27,7 +28,7 @@ public:
 private:
     std::map<std::string,sf::Texture> textures;
     Map map;
-    Game_Object* player;
+    Player* player;
     std::vector<Game_Object*> game_objects;
     sf::View view;
 };

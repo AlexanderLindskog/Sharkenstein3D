@@ -16,6 +16,7 @@
 #include "Map.h"
 #include "Enemy.h"
 #include "Melee.h"
+#include "Hajscore.h"
 
 
 
@@ -27,7 +28,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 {
     this->load_textures();
     view.zoom(1.f);
- 
+
     // en ruta 64*4 = 256
     for (Map_Tile* & map_tile : map.map_tiles)
     {   
@@ -46,11 +47,9 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{current_x, current_y, "resources/images/stifler_square.png", 0};
+            player = new Player{current_x, current_y, "resources/images/shooter.png", 0};
             game_objects.push_back(player);
             break;
-
-
         default:
             break;
         }
@@ -139,6 +138,16 @@ void Game::get_next_state(std::stack<State*>& states)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
         states.pop();
+    }
+    if (player->has_won())
+    {
+        states.pop();
+        states.push(new Hajscore {});
+    }
+    if (player->is_dead())
+    {
+        states.pop();
+        states.push(new Hajscore {});
     }
 }
 
