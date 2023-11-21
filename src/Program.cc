@@ -12,12 +12,6 @@ Program::Program(unsigned const screenw, unsigned const screenh) :
     states{},
     clock{}
 {
-    /*
-    if(!music.sf::Music::openFromFile("resources/atdoomsgate.ogg"))
-    {
-        throw std::logic_error("Could not load music");
-    }
-    */
     states.push(new Main_Menu{});
 }
 
@@ -42,6 +36,7 @@ void Program::start()
     sf::Music music;
     music.openFromFile("resources/menu_music.ogg");
     music.play();
+    music.setLoop(true);
     bool change_state {false};
     std::string state_now = "Main_Menu";
 
@@ -83,6 +78,7 @@ void Program::start()
                 else
                 {
                 music.play();
+                music.setLoop(true);
                 }
             }
             

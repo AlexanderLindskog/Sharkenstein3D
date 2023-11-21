@@ -39,15 +39,15 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         {
         case '2':
             // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(new Star{current_x, current_y, "resources/images/star.png", 0});
+            game_objects.push_back(new Star{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0});
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(new Melee{current_x, current_y, "resources/images/shark.png", 0});
+            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0});
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{current_x, current_y, "resources/images/shooter.png", 0};
+            player = new Player{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shooter.png", 0};
             game_objects.push_back(player);
             break;
         default:
