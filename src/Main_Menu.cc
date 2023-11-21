@@ -1,5 +1,5 @@
 #include <SFML/Graphics.hpp>
-
+#include <SFML/Audio.hpp>
 #include "Game.h"
 #include "Hajscore.h"
 #include "Main_Menu.h"
@@ -34,7 +34,7 @@ void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
 }
 
 void Main_Menu::render(sf::RenderWindow& window)
-{
+{   
     game.render(window);
     haj_score.render(window);
 
