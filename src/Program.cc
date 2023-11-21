@@ -35,6 +35,7 @@ void Program::start()
 
     sf::Music music;
     music.openFromFile("resources/menu_music.ogg");
+    music.setVolume(70.f);
     music.play();
     music.setLoop(true);
     bool change_state {false};
@@ -77,8 +78,9 @@ void Program::start()
                 }
                 else
                 {
-                music.play();
-                music.setLoop(true);
+                    music.setVolume(70.f);
+                    music.play();
+                    music.setLoop(true);
                 }
             }
             

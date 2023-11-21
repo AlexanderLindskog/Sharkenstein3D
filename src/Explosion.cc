@@ -1,11 +1,19 @@
 #include "Explosion.h"
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <string>
 #include <vector>
 
 Explosion::Explosion(double const x, double const y, std::string const& filename, double const& theta)
 : Static{x, y, filename, theta}
-{}
+{
+    if (!explosion_buffer.loadFromFile("resources/explosion2.ogg"))
+    {
+        throw std::logic_error("Could not load exlposion.ogg");
+    }
+    explosion_sound.setBuffer(explosion_buffer);
+    explosion_sound.play();
+}
 
 void Explosion::handle_collision(Game_Object* game_object)
 {
