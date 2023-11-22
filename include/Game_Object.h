@@ -20,7 +20,7 @@ public:
     virtual void render(sf::RenderWindow &);
     virtual double get_radius();
     virtual bool is_expired() const;
-    virtual void map_collision(Map& map);
+    virtual void map_collision(Map& map, std::vector<Game_Object*> &);
 
 protected:
     sf::Sprite sprite;

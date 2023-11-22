@@ -84,7 +84,7 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     } 
 }
 
-void Player::map_collision(Map& map)
+void Player::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
 {   
     if( map.has_collided(get_position(), get_radius() ) == true)
     {   
