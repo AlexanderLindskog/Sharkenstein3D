@@ -26,9 +26,8 @@ protected:
     sf::Sprite sprite;
     sf::Texture texture;
     sf::Vector2f position_vec;
-    sf::Vector2u size;
-    double angle;
-    double radius;
+    float angle;
+    float radius;
     bool expired;
 };
 

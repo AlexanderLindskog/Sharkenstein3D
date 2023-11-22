@@ -47,7 +47,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{current_x, current_y, "resources/images/shooter.png", 0};
+            player = new Player{current_x, current_y, "resources/images/shooter.png", 0, game_objects};
             game_objects.push_back(player);
             break;
         default:
@@ -98,7 +98,6 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
             std::swap(game_objects.at(i), game_objects.back());
             delete game_objects.back();
             game_objects.pop_back();
-
         }
         else
         {
@@ -119,15 +118,20 @@ void Game::render(sf::RenderWindow& window)
     view.setCenter(player->get_position());
     window.setView(view);
     
+    // Map
     for (Map_Tile* & thing : map.map_tiles)
     {   
         window.draw(thing->sprite);
     }
 
+    // Game_Object
     for (auto game_object : game_objects)
     {
         game_object->render(window);
     }
+
+    // HUD
+    player->render_hud(window);
 
     window.setView(window.getDefaultView());
     return;
