@@ -10,6 +10,7 @@ Projectile::Projectile(double const x, double const y, std::string const& filena
 : Dynamic(x, y, filename, angle)
 {
     radius = 20;
+    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2 + 10, texture.getSize().y / 2 -15);
 }
 
 void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
