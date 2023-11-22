@@ -11,28 +11,37 @@
 #include <sstream>
 
 Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
-: State {}, incoming_score {init_incomingscore}, new_name {init_new_name}, new_name_bool {false}, saved {false}
+: State {}, incoming_score {init_incomingscore}, new_name {init_new_name}, new_name_bool {true}, saved {false}
 {
     Hajscore::load_data();
     Hajscore::load_text();
 
     std::vector<std::tuple<std::string, int>> temp_hajscores;
-    for (int i = 0; i < 5; i++)
+    if (hajscores.size() > 0)
     {
-        if (std::get<1>(hajscores[i]) > init_incomingscore)
+        for (int i = 0;i < hajscores.size(); i++)
         {
-            temp_hajscores.push_back(hajscores[i]);
-        }
-        else
-        {
-            temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
-            for (int j = i; j < 4; j++)
+            if (std::get<1>(hajscores[i]) > init_incomingscore)
             {
-                temp_hajscores.push_back(hajscores[j]);
+                temp_hajscores.push_back(hajscores[i]);
+            }
+            else
+            {
+                temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
+                for (int j {i}; j < hajscores.size(); j++)
+                {
+                    temp_hajscores.push_back(hajscores[j]);
+                }
+                break;
             }
         }
     }
+    else if (hajscores.size() == 0 && new_name != "")
+    {
+        temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
+    }
     hajscores = temp_hajscores;
+
     Hajscore::save_data();
 }
 
@@ -61,7 +70,7 @@ void Hajscore::render(sf::RenderWindow& window)
     
     //score_text.setPosition(width / 2 - score_text.getLocalBounds().width / 2, height / 2 - score_text.getLocalBounds().height / 2);
 
-    for (unsigned int i = 0; i < 5; i++)
+    for (unsigned int i = 0; i < hajscores.size(); i++)
     {
         std::stringstream ss;
         ss << std::get<1>(hajscores[i]);
@@ -93,7 +102,11 @@ void Hajscore::get_next_state(std::stack<State*>& states)
 void Hajscore::load_data()
 {
     std::ifstream ip("resources/hajscore.csv");
-    if(!ip.is_open()) std::cout << "Error: File open" << std::endl;
+    if(!ip.is_open()) 
+    {
+        Hajscore::save_data();
+        return;
+    }
     std::string name {};
     std::string score {};
     std::tuple hajscore {};
@@ -101,6 +114,10 @@ void Hajscore::load_data()
     while(ip.good())
     {
         getline(ip, name, ',');
+        if (name == "")
+        {
+            return;
+        }
         getline(ip, score, '\n');
         hajscores.push_back(std::make_tuple(name, stoi(score)));
     }
@@ -120,11 +137,37 @@ void Hajscore::load_text()
 
 void Hajscore::save_data()
 {
-    remove("resources/hajscore.csv");
-    std::ofstream HajscoreFile("resources/hajscore.csv");
-    for (int i = 0; i < 5; i++)
+    
+    if (!remove("resources/hajscore.csv"))
     {
-        HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
+        std::cout << "Error removing file" << std::endl;
+        std::ofstream HajscoreFile("resources/hajscore.csv");
+        HajscoreFile.close();
     }
+    if (hajscores.size() == 0)
+    {
+        return;
+    }
+    std::ofstream HajscoreFile("resources/hajscore.csv");
+    if (hajscores.size() < 5 && hajscores.size() > 0)
+    {
+        for (int i = 0; i < hajscores.size(); i++)
+        {
+            HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
+        }
+    }
+    else
+    {
+        return;
+    }
+
+    /*else
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            std::cout << "Här borde jag inte komma in" << std::endl;
+            HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
+        }
+    }*/
     HajscoreFile.close();
 }

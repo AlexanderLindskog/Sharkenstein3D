@@ -73,13 +73,21 @@ void New_hajscore::render(sf::RenderWindow& window)
 }
 
 void New_hajscore::get_next_state(std::stack<State*>& states)
-{
-    if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Return)) || (std::get<1>(hajscores[4]) > incoming_score))
+{   if (!sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
+        {
+            return;
+        }
+    if (hajscores.empty())
+    { 
+        states.pop();
+        states.push(new Hajscore {input_text, incoming_score});
+    }
+    else if (std::get<1>(hajscores.back()) >= incoming_score)
     {
         states.pop();
         states.push(new Hajscore {input_text, incoming_score});
     }
-    else if (std::get<1>(hajscores[4]) > incoming_score)
+    else if (std::get<1>(hajscores.back()) < incoming_score)
     {
         states.pop();
         states.push(new Hajscore {});
@@ -89,7 +97,12 @@ void New_hajscore::get_next_state(std::stack<State*>& states)
 void New_hajscore::load_data()
 {
     std::ifstream ip("resources/hajscore.csv");
-    if(!ip.is_open()) std::cout << "Error: File open" << std::endl;
+    if(!ip.is_open())
+    {
+        std::ofstream HajscoreFile("resources/hajscore.csv");
+        HajscoreFile.close();
+        return;
+    }
     std::string name {};
     std::string score {};
     std::tuple hajscore {};
@@ -97,6 +110,10 @@ void New_hajscore::load_data()
     while(ip.good())
     {
         getline(ip, name, ',');
+        if (name == "")
+        {
+            return;
+        }
         getline(ip, score, '\n');
         hajscores.push_back(std::make_tuple(name, stoi(score)));
     }
