@@ -10,10 +10,10 @@
 class Weapon : public Dynamic
 {
 public:
-    Weapon(Game_Object* const, std::string const&);
-
-    virtual void use(Game_Object* const, std::vector<Game_Object*>&) = 0;
+    Weapon(Game_Object* const, std::string const&, float);
 protected:
+    Game_Object* player;
+    float weapon_time;
 };
 
 #endif
