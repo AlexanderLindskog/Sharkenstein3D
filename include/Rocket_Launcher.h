@@ -1,18 +1,22 @@
-#include "Weapon.h"
+#if !defined(ROCKET_LAUNCHER)
+#define ROCKET_LAUNCHER
 
-#if !defined(Rocket_launcher)
-#define Rocket_Launcher
+#include <vector>
+#include <stack>
+
+#include "Weapon.h"
 
 class Rocket_Launcher : public Weapon
 {
 public:
-    void use() overrride;
+    Rocket_Launcher(Game_Object* const, std::string const&);
     
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
-private:
-    float cooldown();
+    void handle_collision(Game_Object*) override;
+    void update(sf::Time const&,
+                std::vector<Game_Object*>&) override;
+    void use(Game_Object* const, std::vector<Game_Object*>&) override;
+protected:
+    float cooldown;
 };
 
 #endif

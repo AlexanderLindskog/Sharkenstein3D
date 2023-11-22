@@ -1,17 +1,21 @@
 #include "Enemy.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
 
-#if !defined(Boss)
-#define Boss
+#if !defined(BOSS)
+#define BOSS
 
 class Boss : public Enemy
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
+    Boss(double const, double const, std::string const&, double const&);
+    //virtual ~Boss() = default;
 
+    void handle_collision(Game_Object*) override;
+    void update(sf::Time const&, std::vector<Game_Object*> &) override;
+    
 private:
-    float invincibillity() override;
 };
 
 #endif

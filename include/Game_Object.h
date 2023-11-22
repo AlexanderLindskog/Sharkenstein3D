@@ -1,9 +1,10 @@
+#ifndef GAME_OBJECT_H
+#define GAME_OBJECT_H
+
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
-
-#ifndef GAME_OBJECT_H
-#define GAME_OBJECT_H
+#include "Map.h"
 
 class Game_Object
 {
@@ -14,16 +15,18 @@ public:
     virtual double get_angle();
     virtual sf::Vector2f get_position();
     virtual bool has_collided(Game_Object* const) const;
-    virtual void collision(Game_Object* &) = 0;
+    virtual void handle_collision(Game_Object*) = 0;
     virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
     virtual void render(sf::RenderWindow &);
     virtual double get_radius();
     virtual bool is_expired() const;
+    virtual void map_collision(Map& map);
 
 protected:
     sf::Sprite sprite;
     sf::Texture texture;
     sf::Vector2f position_vec;
+    sf::Vector2u size;
     double angle;
     double radius;
     bool expired;

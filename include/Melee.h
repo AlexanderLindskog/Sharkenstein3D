@@ -1,16 +1,21 @@
-#include "Enemy.h"
+#if !defined(MELEE)
+#define MELEE
 
-#if !defined(Melee)
-#define Melee
+#include "Enemy.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
 
 class Melee : public Enemy
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
+    Melee(double const, double const, std::string const&, double const&);
+    //virtual ~Melee() = default;
+
+    void handle_collision(Game_Object*) override;
+    void update(sf::Time const&, std::vector<Game_Object*> &) override;
+
 private:
-    float invincibillity() override;
 };
 
 #endif

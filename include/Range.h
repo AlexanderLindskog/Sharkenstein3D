@@ -1,16 +1,21 @@
 #include "Enemy.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
 
-#if !defined(Range)
-#define Range
+#if !defined(RANGE)
+#define RANGE
 
 class Range : public Enemy
 {
 public:
-    void update(float) override;
-    bool collides(Game_Object) override;
-    void collision() override;
+    Range(double const, double const, std::string const&, double const&);
+    virtual ~Range() = default;
+
+    void handle_collision(Game_Object*) override;
+    void update(sf::Time const&, std::vector<Game_Object*> &) override;
+    
 private:
-    float invincibillity() override;
 };
 
 #endif

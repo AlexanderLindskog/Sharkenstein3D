@@ -4,10 +4,13 @@
 #include <memory>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include <map>
+#include <string>
 
 #include "Game_Object.h"
 #include "Map.h"
 #include "State.h"
+#include "Player.h"
 
 class Game : public State
 {
@@ -21,10 +24,13 @@ public:
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<State*>&) override;
+    void load_textures();
 private:
+    std::map<std::string,sf::Texture> textures;
     Map map;
+    Player* player;
     std::vector<Game_Object*> game_objects;
-    float time;
+    sf::View view;
 };
 
 #endif // GAME

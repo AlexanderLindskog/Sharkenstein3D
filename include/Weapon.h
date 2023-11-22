@@ -1,18 +1,19 @@
-#include "Dynamic.h"
+#if !defined(WEAPON)
+#define WEAPON
 
-#if !defined(Weapon)
-#define Weapon
+#include <vector>
+#include <stack>
+
+#include "Game_Object.h"
+#include "Dynamic.h"
 
 class Weapon : public Dynamic
 {
 public:
-    virtual void use() = 0;
+    Weapon(Game_Object* const, std::string const&);
 
-    virtual void update(float);
-    virtual bool collides(Game_Object);
-    virtual void collision();
+    virtual void use(Game_Object* const, std::vector<Game_Object*>&) = 0;
 protected:
-    float duration;
 };
 
 #endif
