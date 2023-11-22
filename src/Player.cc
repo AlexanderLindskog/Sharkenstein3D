@@ -11,6 +11,8 @@
 #include "Player.h"
 #include "Projectile.h"
 #include "Rocket_Launcher.h"
+#include "Power_Up.h"
+#include "Chainpowerup.h"
 
 Player::Player(double const x, double const y, std::string const& filename, double const& theta, std::vector<Game_Object*>& game_objects)
 : Mortal{x, y, filename, theta, 3, 1}, stars_left{2}, weapon{}, next_movement{}, won_game{false}
@@ -37,6 +39,13 @@ void Player::handle_collision(Game_Object* game_object)
             won_game = true;
         }
     }
+
+    if (typeid(*game_object) == typeid(Power_Up))
+    {
+        std::cout << "weapon ska bli expired" << std::endl;
+        weapon->set_expired();
+    }
+
 }
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
@@ -69,6 +78,29 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         object_vector.push_back(final_star);
         stars_left = -1;
     } 
+
+    if (weapon ->is_expired())
+    {
+        std::cout << "weapon ->is_expired()" << std::endl;
+
+        weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
+        object_vector.push_back(weapon);
+        /*
+        if (typeid(weapon) == typeid(Rocket_Launcher))
+        {
+            std::cout << "En rocket launcer is expired" << std::endl;
+            weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
+            object_vector.push_back(weapon);
+        }
+        else if (typeid(weapon) == typeid(Chainpowerup))
+        {
+            weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+            object_vector.push_back(weapon);
+        }
+        */
+        
+    }
+
 }
 
 void Player::map_collision(Map& map)

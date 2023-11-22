@@ -17,6 +17,8 @@
 #include "Enemy.h"
 #include "Melee.h"
 #include "Hajscore.h"
+#include "Power_Up.h"
+#include "Chainpowerup.h"
 
 
 
@@ -49,6 +51,10 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             // lägg till spelare på platser där det står 4
             player = new Player{current_x, current_y, "resources/images/shooter.png", 0, game_objects};
             game_objects.push_back(player);
+            break;
+        case '5':
+            // lägg in powerup på plater där det står 5
+            game_objects.push_back(new Power_Up{current_x, current_y, "resources/images/insta_kill.png", 0});
             break;
         default:
             break;
