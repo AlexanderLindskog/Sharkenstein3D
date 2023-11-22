@@ -17,6 +17,7 @@
 #include "Enemy.h"
 #include "Melee.h"
 #include "Hajscore.h"
+#include "Range.h"
 
 
 
@@ -27,9 +28,13 @@ unsigned const screenh {720};
 Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
 {
     this->load_textures();
-    view.zoom(1.f);
+    view.zoom(2.f);
 
     // en ruta 64*4 = 256
+    //Skapar en spelare, sätter position senare
+    player = new Player{0, 0, "resources/images/shooter.png", 0};
+    game_objects.push_back(player);
+
     for (Map_Tile* & map_tile : map.map_tiles)
     {   
         int current_x = (map_tile -> x)*4*64 + 2*64;
@@ -43,12 +48,15 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0});
+            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map});
+            break;
+        case '5':
+            // lägg in range på platser där det står 5
+            game_objects.push_back(new Range{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shooter.png", 0};
-            game_objects.push_back(player);
+            player->set_position(static_cast<double>(current_x), static_cast<double>(current_y));
             break;
         default:
             break;

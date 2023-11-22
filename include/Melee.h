@@ -3,13 +3,15 @@
 
 #include "Enemy.h"
 #include <SFML/Graphics.hpp>
+#include "Player.h"
+#include "Map.h"
 #include <string>
 #include <vector>
 
 class Melee : public Enemy
 {
 public:
-    Melee(double const, double const, std::string const&, double const&);
+    Melee(double const, double const, std::string const&, double const&, Player*, Map const&);
     //virtual ~Melee() = default;
 
     void handle_collision(Game_Object*) override;
