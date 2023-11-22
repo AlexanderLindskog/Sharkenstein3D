@@ -1,12 +1,17 @@
 #include <SFML/Graphics.hpp>
 #include "Program.h"
 #include "Main_Menu.h"
+#include <string>
+
+#include <iostream>
 
 Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true},
     window{sf::VideoMode(screenw, screenh), "Hajar ibland oss"},
     states{},
-    clock{}
+    clock{},
+    input_text_bool {false},
+    input_text {""}
 {
     states.push(new Main_Menu{});
 }

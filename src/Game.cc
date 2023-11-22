@@ -17,6 +17,7 @@
 #include "Enemy.h"
 #include "Melee.h"
 #include "Hajscore.h"
+#include "New_hajscore.h"
 
 
 
@@ -142,7 +143,7 @@ void Game::get_next_state(std::stack<State*>& states)
     if (player->has_won())
     {
         states.pop();
-        states.push(new Hajscore {});
+        states.push(new New_hajscore {600});
     }
     if (player->is_dead())
     {
