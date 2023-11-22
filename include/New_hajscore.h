@@ -23,7 +23,7 @@ public:
 private:
     bool input_text_bool;
     std::string input_text;
-    std::vector<std::tuple<std::string, std::string>> hajscores;
+    std::vector<std::tuple<std::string, int>> hajscores;
     sf::Font font;
     sf::Text score_text;
     int incoming_score;

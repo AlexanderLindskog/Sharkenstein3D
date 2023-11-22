@@ -8,12 +8,32 @@
 #include <iostream>
 #include <tuple>
 #include <vector>
+#include <sstream>
 
 Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
-: State {}, incoming_score {init_incomingscore}, new_name {""}, new_name_bool {false}, saved {false}
+: State {}, incoming_score {init_incomingscore}, new_name {init_new_name}, new_name_bool {false}, saved {false}
 {
     Hajscore::load_data();
     Hajscore::load_text();
+
+    std::vector<std::tuple<std::string, int>> temp_hajscores;
+    for (int i = 0; i < 5; i++)
+    {
+        if (std::get<1>(hajscores[i]) > init_incomingscore)
+        {
+            temp_hajscores.push_back(hajscores[i]);
+        }
+        else
+        {
+            temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
+            for (int j = i; j < 4; j++)
+            {
+                temp_hajscores.push_back(hajscores[j]);
+            }
+        }
+    }
+    hajscores = temp_hajscores;
+    Hajscore::save_data();
 }
 
 Hajscore::Hajscore()
@@ -43,7 +63,10 @@ void Hajscore::render(sf::RenderWindow& window)
 
     for (unsigned int i = 0; i < 5; i++)
     {
-        score_text.setString(std::get<0>(hajscores[i]) + " : " + std::get<1>(hajscores[i]));
+        std::stringstream ss;
+        ss << std::get<1>(hajscores[i]);
+        std::string score_string = ss.str();
+        score_text.setString(std::get<0>(hajscores[i]) + " : " + score_string);
         height += score_text.getLocalBounds().height;
         width = size.x / 2 - score_text.getLocalBounds().width / 2;
 
@@ -53,13 +76,7 @@ void Hajscore::render(sf::RenderWindow& window)
     /*
     if (new_name_bool && !saved)
     {
-        remove("resources/hajscore.csv");
-        std::ofstream HajscoreFile("resources/hajscore.csv");
-        for (int i = 0; i < hajscores.size(); i++)
-        {
-            HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
-        }
-        HajscoreFile.close();
+        
         saved = true;
     }
     */
@@ -85,7 +102,7 @@ void Hajscore::load_data()
     {
         getline(ip, name, ',');
         getline(ip, score, '\n');
-        hajscores.push_back(std::make_tuple(name, score));
+        hajscores.push_back(std::make_tuple(name, stoi(score)));
     }
 }
 void Hajscore::load_text()
@@ -99,4 +116,15 @@ void Hajscore::load_text()
     score_text.setFillColor(sf::Color::White);
     score_text.setOutlineColor(sf::Color::Black);
     score_text.setOutlineThickness(2);
+}
+
+void Hajscore::save_data()
+{
+    remove("resources/hajscore.csv");
+    std::ofstream HajscoreFile("resources/hajscore.csv");
+    for (int i = 0; i < 5; i++)
+    {
+        HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
+    }
+    HajscoreFile.close();
 }

@@ -15,7 +15,6 @@ New_hajscore::New_hajscore(int init_incomingscore)
 {
     New_hajscore::load_data();
     New_hajscore::load_text();
-
 }
 
 New_hajscore::New_hajscore()
@@ -27,8 +26,8 @@ New_hajscore::New_hajscore()
 
 void New_hajscore::handle(sf::Event const& event)
 {
-    if (event.type == sf::Event::KeyPressed)
-        {
+    //if (event.type == sf::Event::KeyPressed)
+      //  {
             if (event.type == sf::Event::TextEntered)
             {
                 if (event.text.unicode < 128)
@@ -36,8 +35,8 @@ void New_hajscore::handle(sf::Event const& event)
                     input_text += static_cast<char>(event.text.unicode);
                 }
             }
-        }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Backspace))
+        //}
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Backspace))
         {
             input_text.pop_back();
         }
@@ -49,38 +48,41 @@ void New_hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 void New_hajscore::render(sf::RenderWindow& window)
 {
     sf::Vector2u size = window.getSize();
-    input_text_bool = true;
-    score_text.setString("Enter your name");
+    score_text.setString("Enter your name:");
     unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
     score_text.setCharacterSize(size.y / 6);
     unsigned int height = score_text.getLocalBounds().height / 2;
     score_text.setPosition(width, height);
- 
-        window.draw(score_text);
-        std::cout << input_text << std::endl;
-        score_text.setString(input_text);
-        height += score_text.getLocalBounds().height / 2;
-        window.draw(score_text);
-    /*if (sf::Event::TextEntered)
-    {
-        sf::Event event {};
-        if (event.text.unicode == 128)
-        {
-            char inputChar = static_cast<char>(event.text.unicode);
-            std::cout << inputChar << std::endl;
-            input_text += inputChar;
-        }
-    }
-    */
+    score_text.setFillColor(sf::Color::White);
+    window.draw(score_text); 
+    
+    score_text.setString(input_text);
+    height += score_text.getLocalBounds().height;
+    width = size.x / 2 - score_text.getLocalBounds().width / 2;
+    score_text.setPosition(width, height);
+    score_text.setColor(sf::Color::Red);
+    window.draw(score_text);
+
+    score_text.setString("Press Enter to save");
+    height += score_text.getLocalBounds().height;
+    width = size.x / 2 - score_text.getLocalBounds().width / 2;
+    score_text.setPosition(width, height);
+    score_text.setFillColor(sf::Color::White);
+    window.draw(score_text);
     
 }
 
 void New_hajscore::get_next_state(std::stack<State*>& states)
 {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
+    if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Return)) || (std::get<1>(hajscores[4]) > incoming_score))
     {
         states.pop();
-        states.push(new Hajscore {new_name, incoming_score});
+        states.push(new Hajscore {input_text, incoming_score});
+    }
+    else if (std::get<1>(hajscores[4]) > incoming_score)
+    {
+        states.pop();
+        states.push(new Hajscore {});
     }
 }
 
@@ -96,7 +98,7 @@ void New_hajscore::load_data()
     {
         getline(ip, name, ',');
         getline(ip, score, '\n');
-        hajscores.push_back(std::make_tuple(name, score));
+        hajscores.push_back(std::make_tuple(name, stoi(score)));
     }
 }
 void New_hajscore::load_text()
