@@ -53,9 +53,8 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     }
 
     // Movement
-    position_vec += get_next_movement(t_delta);
+    get_next_movement(t_delta);
     sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec);
 
     // Weapon
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
@@ -86,14 +85,26 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
 
 void Player::map_collision(Map& map)
 {   
-    if( map.has_collided(get_position(), get_radius() ) == true)
+    
+    if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)
     {   
-        position_vec -= next_movement;
+        position_vec += next_movement;
         sprite.sf::Sprite::setPosition(position_vec);
     }
+    else if( map.has_collided(position_vec.x + next_movement.x, position_vec.y, get_radius() ) == false)
+    {   
+        position_vec.x += next_movement.x;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+    else if( map.has_collided(position_vec.x, position_vec.y + next_movement.y, get_radius() ) == false)
+    {   
+        position_vec.y += next_movement.y;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+
 }
 
-sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)
+void Player::get_next_movement(sf::Time const& t_delta)
 {   
     int speed{300};
     next_movement.x = 0.f;
@@ -118,7 +129,7 @@ sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)
         next_movement.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
         next_movement.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
     }
-    return next_movement;
+    return;
 }
 
 bool Player::has_won() const
