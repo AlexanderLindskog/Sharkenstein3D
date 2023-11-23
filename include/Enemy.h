@@ -17,7 +17,9 @@ public:
 
     virtual void handle_collision(Game_Object*) = 0;
     virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
-    
+    virtual int search(sf::Time const&, std::vector<Game_Object*> & object_vector);
+    virtual bool n_terms(int const) = 0;
+    virtual void get_next_movement(sf::Time const&, std::vector<Game_Object*> &, sf::Vector2f const, float const, int const) = 0;
 protected:
     Player* player_ptr;
     Map map;

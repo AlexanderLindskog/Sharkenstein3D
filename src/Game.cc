@@ -72,7 +72,6 @@ void Game::handle(sf::Event const& event)
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
     std::vector<Game_Object*> new_game_objects {};
-
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
     {

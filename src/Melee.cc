@@ -33,50 +33,16 @@ void Melee::handle_collision(Game_Object* game_object)
 
 void Melee::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
-    sf::Vector2f distance_vec {player_ptr->get_position() - position_vec};
-    float distance_vec_lenght {static_cast<float>(sqrt(pow(distance_vec.x, 2) + pow(distance_vec.y, 2)))};
-    
-    
-    int player_row { static_cast<int>(std::floor(player_ptr->get_position().x / (64*4)))};
-    int player_col { static_cast<int>(std::floor(player_ptr->get_position().y / (64*4)))};
-
-    int shark_row { static_cast<int>(std::floor(position_vec.x / (64*4)))};
-    int shark_col { static_cast<int>(std::floor(position_vec.y / (64*4)))};
-
-    sf::Vector2f copy_vec {position_vec};
-
-    int difference_col {std::abs(player_col - shark_col)};
-    int difference_row {std::abs(player_row - shark_row)};
-    int n;
-
-    if (difference_col < difference_row)
-    {
-        n = difference_row;
-    }
-    else
-    {
-        n = difference_col;
-    }
-    if(n == 0)
-    {
-        position_vec += 200 * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
-    }
-    else
-    {
-        for(int i {1}; i <= n; ++i)
-        {
-            copy_vec += distance_vec / (static_cast<float>(n));
-            int new_row { static_cast<int>(std::floor(copy_vec.y / (64*4)))};
-            int new_col { static_cast<int>(std::floor(copy_vec.x / (64*4)))};
-            if(map.map_tiles.at(new_col + map.col_nr * new_row)->description == '1')
-            {
-                break;
-            }
-            if(i == n)
-            {
-                position_vec += 200 * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
-            }
-        }
-    }
+    search(t_delta, object_vector);
 } 
 
+void Melee::get_next_movement(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector,
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
+{
+    position_vec += 200 * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
+}
+
+bool Melee::n_terms(int const n)
+{
+    return n == 0;
+}
