@@ -25,32 +25,6 @@ Map::Map(std::map<std::string,sf::Texture>& textures) : map_tiles{}, col_nr{}, r
     map_file.close();
 }
 
-/*
-bool Map::has_collided(sf::Vector2f position_vector, double radius)
-{   
-    int player_row { static_cast<int>(std::floor(position_vector.x / (64*4)))};
-    int player_col { static_cast<int>(std::floor(position_vector.y / (64*4)))};
-
-    for (int i = -1; i <= 1; i++)
-    {
-        for (int j = -1; j <= 1; j++)
-        {   
-            if( i + player_row >=0 && j + player_col >= 0 && j + player_col < row_nr && i + player_row < col_nr)
-            {
-                int new_row { static_cast<int>(floor( (position_vector.x + i * radius) / (64 * 4))) };
-                int new_col { static_cast<int>(floor( (position_vector.y + j * radius) / (64 * 4))) };
-
-                if ( new_row == i + player_row && new_col == j + player_col && map_tiles.at(new_row + col_nr * new_col)->description == '1')
-                {
-                    return true;
-                }
-            }
-        }
-    }
-    return false;
-}
-*/
-
 bool Map::has_collided(float x, float y, double radius)
 {   
     int player_row { static_cast<int>(std::floor(x / (64*4)))};
