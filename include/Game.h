@@ -31,7 +31,7 @@ private:
     Player* player;
     std::vector<Game_Object*> game_objects;
     sf::View view;
-    float score;
+    int score;
     sf::Clock clock;
 };
 

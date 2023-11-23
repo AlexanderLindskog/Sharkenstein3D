@@ -29,7 +29,7 @@ void New_hajscore::handle(sf::Event const& event)
 {
     //if (event.type == sf::Event::KeyPressed)
       //  {
-            if (event.type == sf::Event::TextEntered)
+            if (event.type == sf::Event::TextEntered && input_text.size() < 10)
             {
                 if (event.text.unicode < 128)
                 {
@@ -37,7 +37,7 @@ void New_hajscore::handle(sf::Event const& event)
                 }
             }
         //}
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Backspace))
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Backspace) && input_text.size() > 0)
         {
             input_text.pop_back();
         }
@@ -84,25 +84,13 @@ void New_hajscore::render(sf::RenderWindow& window)
 }
 
 void New_hajscore::get_next_state(std::stack<State*>& states)
-{   if (!sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
-        {
-            return;
-        }
-    if (hajscores.empty())
-    { 
-        states.pop();
-        states.push(new Hajscore {input_text, incoming_score});
-    }
-    else if (std::get<1>(hajscores.back()) >= incoming_score)
+{   
+    if (!sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
     {
-        states.pop();
-        states.push(new Hajscore {input_text, incoming_score});
-    }
-    else if (std::get<1>(hajscores.back()) < incoming_score)
-    {
-        states.pop();
-        states.push(new Hajscore {});
-    }
+        return;
+    }        
+    states.pop();
+    states.push(new Hajscore {input_text, incoming_score});
 }
 
 void New_hajscore::load_data()

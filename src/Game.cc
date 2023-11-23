@@ -18,6 +18,9 @@
 #include "Melee.h"
 #include "Hajscore.h"
 #include "New_hajscore.h"
+#include "Boss.h"
+#include "Range.h"
+#include <typeinfo>
 
 
 
@@ -27,6 +30,8 @@ unsigned const screenh {720};
 
 Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
 {
+    clock;
+    score = 0;
     this->load_textures();
     view.zoom(1.f);
 
@@ -96,6 +101,22 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         if (game_objects.at(i)->is_expired())
         { 
+            if (typeid(*game_objects.at(i)) == typeid(Melee))
+            {
+                score += 100.0;
+            }
+            /*else if (typeid(*game_objects.at(i)) == typeid(Range))
+            {
+                score += 200.0;
+            }
+            else if (typeid(*game_objects.at(i)) == typeid(Boss))
+            {
+                score += 500.0;
+            }*/
+            else if (typeid(*game_objects.at(i)) == typeid(Star))
+            {
+                score += 25.0;
+            }
             std::swap(game_objects.at(i), game_objects.back());
             delete game_objects.back();
             game_objects.pop_back();
@@ -142,8 +163,9 @@ void Game::get_next_state(std::stack<State*>& states)
     }
     if (player->has_won())
     {
+        sf::Time time1 = clock.getElapsedTime();
         states.pop();
-        states.push(new New_hajscore {600});
+        states.push(new New_hajscore {score - (int) time1.asSeconds()});
     }
     if (player->is_dead())
     {
