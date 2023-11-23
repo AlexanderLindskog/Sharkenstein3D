@@ -111,23 +111,30 @@ void Player::get_next_movement(sf::Time const& t_delta)
     next_movement.y = 0.f;
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))//W
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
+        next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))//D
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360 + M_PI_2);
+        next_movement.y += sin(2 * M_PI * angle / 360 + M_PI_2);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))//A
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360  + M_PI);
+        next_movement.y += sin(2 * M_PI * angle / 360  + M_PI);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))//D
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360);
+        next_movement.y += sin(2 * M_PI * angle / 360);
+    }
+    if (next_movement.x != 0.f && next_movement.y != 0.f)
+    {
+        next_movement.x = next_movement.x / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
+        next_movement.y = next_movement.y / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
+        next_movement.x *= speed * t_delta.asSeconds();;
+        next_movement.y *= speed * t_delta.asSeconds();;
     }
     return;
 }
