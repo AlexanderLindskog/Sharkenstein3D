@@ -5,6 +5,7 @@
 #include <typeinfo>
 #include "Projectile.h"
 #include "Player.h"
+#include "Chainpowerup.h"
 
 #include <iostream>
 
@@ -16,6 +17,18 @@ void Melee::handle_collision(Game_Object* game_object)
 {
     
     if(typeid(*game_object) == typeid(Projectile))
+    {
+        if (hp != 1)
+        {
+            hp -= 1;
+        }
+        else
+        {
+            expired = true;
+        }
+    }
+
+    if(typeid(*game_object) == typeid(Chainpowerup)) //Damaged by Chainsaw, might slam togheter with getting hit by proctile.
     {
         if (hp != 1)
         {

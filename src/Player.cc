@@ -41,10 +41,17 @@ void Player::handle_collision(Game_Object* game_object)
         }
     }
 
-    if (typeid(*game_object) == typeid(Power_Up))
+    if (typeid(*game_object) == typeid(Power_Up) && typeid(*weapon) == typeid(Rocket_Launcher))
     {
         std::cout << "weapon ska bli satt till expired i handle_collition hos player" << std::endl;
         weapon->set_expired();
+
+        /*
+        std::cout << "En rocket launcer is expired" << std::endl;
+        weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
+        game_objects.push_back(weapon);
+        */
+
     }
 
 }
