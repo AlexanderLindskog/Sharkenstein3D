@@ -113,6 +113,7 @@ void Player::get_next_movement(sf::Time const& t_delta)
     {
         next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
+        //std::cout << next_movement.x << ' ' << next_movement.y << ' ' << t_delta.asMilliseconds() << std::endl;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))//D
     {
@@ -129,13 +130,23 @@ void Player::get_next_movement(sf::Time const& t_delta)
         next_movement.x += cos(2 * M_PI * angle / 360);
         next_movement.y += sin(2 * M_PI * angle / 360);
     }
+    
+    if (next_movement.x < 0.000001 && next_movement.x > -0.000001)
+    {
+        next_movement.x = 0;
+    }
+    if (next_movement.y < 0.000001 && next_movement.y > -0.000001)
+    {
+        next_movement.y = 0;
+    }
+    
     if (next_movement.x != 0.f && next_movement.y != 0.f)
     {
         next_movement.x = next_movement.x / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
         next_movement.y = next_movement.y / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
-        next_movement.x *= speed * t_delta.asSeconds();;
-        next_movement.y *= speed * t_delta.asSeconds();;
     }
+    next_movement.x *= speed * t_delta.asSeconds();
+    next_movement.y *= speed * t_delta.asSeconds();
     return;
 }
 

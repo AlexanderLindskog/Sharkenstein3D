@@ -24,10 +24,13 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
+Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, map_texture{}
 {
-    this->load_textures();
-    view.zoom(1.f);
+    load_textures();
+    view.zoom(10.f);
+
+    int map_size_x {};
+    int map_size_y {};
 
     // en ruta 64*4 = 256
     for (Map_Tile* & map_tile : map.map_tiles)
@@ -53,7 +56,25 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         default:
             break;
         }
+        if (map_tile->x > map_size_x)
+        { 
+            map_size_x = map_tile->x;
+        }
+        if (map_tile->y > map_size_y)
+        { 
+            map_size_y = map_tile->y;
+        }
     }
+    std::cout << map_size_x << ' ' << map_size_y << std::endl;
+
+    map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
+    for (Map_Tile* & map_tile : map.map_tiles)
+    {
+        map_texture.draw(map_tile->sprite);
+    }
+    map_texture.display();
+    map_sprite.setTexture(map_texture.getTexture());
+    
 }
 
 void Game::handle(sf::Event const& event)
@@ -64,6 +85,9 @@ void Game::handle(sf::Event const& event)
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
     std::vector<Game_Object*> new_game_objects {};
+
+    //FPS-counter
+    std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -118,11 +142,16 @@ void Game::render(sf::RenderWindow& window)
 {   
     view.setCenter(player->get_position());
     window.setView(view);
+
     
+    /*
     for (Map_Tile* & thing : map.map_tiles)
     {   
         window.draw(thing->sprite);
     }
+    */
+
+    window.draw(map_sprite);
 
     for (auto game_object : game_objects)
     {
