@@ -1,6 +1,7 @@
 #include <vector>
 #include <string>
 #include <cmath>
+#include <iostream>
 
 #include "Rocket_Launcher.h"
 #include "Weapon.h"
@@ -20,6 +21,12 @@ void Rocket_Launcher::render(sf::RenderWindow & window)
     sprite.setPosition(position_vec);
     sprite.setRotation(angle);
     window.draw(sprite); 
+}
+
+void Rocket_Launcher::set_expired()
+{
+    std::cout << "Rocket_launcher ska bli expired med set_expired" << std::endl;
+    expired = true;
 }
 
 void Rocket_Launcher::update(sf::Time const& t_delta,

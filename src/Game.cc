@@ -69,6 +69,34 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
+    /*
+    std::cout << "Before updating game objects in Game::update" << std::endl;
+
+    for (auto it = game_objects.begin(); it != game_objects.end();)
+    {
+        Game_Object* game_object = *it;
+
+        // Check if the game object is valid
+        if (game_object)
+        {
+            // Debug output specific to the type of the game object
+            std::cout << "Updating game object of type: " << typeid(*game_object).name() << std::endl;
+
+            // Your existing code for updating game objects
+
+            // Increment the iterator only if the object is not deleted
+            ++it;
+        }
+        else
+        {
+            // Remove invalidated pointers from the vector
+            it = game_objects.erase(it);
+        }
+    }
+
+    std::cout << "After updating game objects in Game::update" << std::endl;
+    */
+
     std::vector<Game_Object*> new_game_objects {};
 
     // Check and handle collisions

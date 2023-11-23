@@ -19,6 +19,7 @@ Player::Player(double const x, double const y, std::string const& filename, doub
 {
     weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
     game_objects.push_back(weapon);
+    //const std::type_info& old_weapon_type = typeid(*weapon);
 }
 
 void Player::handle_collision(Game_Object* game_object)
@@ -42,7 +43,7 @@ void Player::handle_collision(Game_Object* game_object)
 
     if (typeid(*game_object) == typeid(Power_Up))
     {
-        std::cout << "weapon ska bli expired" << std::endl;
+        std::cout << "weapon ska bli satt till expired i handle_collition hos player" << std::endl;
         weapon->set_expired();
     }
 
@@ -79,27 +80,93 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         stars_left = -1;
     } 
 
-    if (weapon ->is_expired())
+     if (weapon && weapon ->is_expired())
     {
-        std::cout << "weapon ->is_expired()" << std::endl;
-
-        weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
-        object_vector.push_back(weapon);
-        /*
-        if (typeid(weapon) == typeid(Rocket_Launcher))
+        // Assuming you want to delete the old weapon when creating a new one
+        //delete weapon; ?????????
+        std::cout << "weapon ->is_expired() i update hos player" << std::endl;
+    
+        if (typeid(*weapon) == typeid(Rocket_Launcher))
         {
             std::cout << "En rocket launcer is expired" << std::endl;
             weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
             object_vector.push_back(weapon);
         }
-        else if (typeid(weapon) == typeid(Chainpowerup))
+        else //if (typeid(*weapon) == typeid(Chainpowerup))
         {
+            std::cout << "En chainsaw is expired" << std::endl;
             weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
             object_vector.push_back(weapon);
         }
-        */
+        
         
     }
+
+    //std::cout << "Nu är vi precis innan man kolllar om weapond -> expired" << std::endl;
+
+    /*
+    Använda old_weapond type istället?????????!!!!! BLÄÄÄÄÄÄÄÄÄÄÄÄ HAAAATARRRR SEGFAULT!!!!!!!!!!
+    if (weapon && weapon->is_expired())
+    {
+        std::cout << "weapon ->is_expired() i update hos player" << std::endl;
+        const std::type_info& old_weapon_type = typeid(*weapon);
+        delete weapon;
+    
+        if (old_weapon_type == typeid(Rocket_Launcher))
+        {
+            std::cout << "En rocket launcer is expired" << std::endl;
+            weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
+            object_vector.push_back(weapon);
+        }
+        else if (old_weapon_type == typeid(Chainpowerup))
+        {
+            std::cout << "En chainsaw is expired" << std::endl;
+            weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+            object_vector.push_back(weapon);
+        }
+        else
+        {
+            std::cerr << "Unknown weapon type after deletion" << std::endl;
+            // Handle the case when the type is unknown or unexpected
+        }
+        
+        
+    }
+    */
+
+   /*
+   std::cout << "Before checking weapon expiration in Player::update" << std::endl;
+
+    if (weapon && weapon->is_expired())
+    {
+        std::cout << "Weapon is expired in Player::update" << std::endl;
+
+        const std::type_info& oldWeaponType = typeid(*weapon);
+
+        delete weapon;
+        weapon = nullptr;
+
+        if (oldWeaponType == typeid(Rocket_Launcher))
+        {
+            std::cout << "Creating a Chainpowerup" << std::endl;
+            weapon = new Chainpowerup{this, "resources/images/chainsaw.png"};
+            object_vector.push_back(weapon);
+        }
+        else if (oldWeaponType == typeid(Chainpowerup))
+        {
+            std::cout << "Creating a Rocket Launcher" << std::endl;
+            weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+            object_vector.push_back(weapon);
+        }
+        else
+        {
+            std::cerr << "Unknown weapon type after expiration" << std::endl;
+        }
+    }
+
+    std::cout << "After checking weapon expiration in Player::update" << std::endl;
+    */
+    //std::cout << "Nu är vi precis efter man kollar om weapond -> expired" << std::endl;
 
 }
 
