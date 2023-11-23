@@ -9,7 +9,6 @@ class Chainpowerup : public Weapon
 {
 public:
     Chainpowerup(Game_Object* const, std::string const&);
-    //virtual ~Chainpowerup();
 
     void handle_collision(Game_Object*) override;
     void update(sf::Time const&,

@@ -11,7 +11,6 @@ class Weapon : public Dynamic
 {
 public:
     Weapon(Game_Object* const, std::string const&, float);
-    //virtual ~Weapon() = default;
     virtual void set_expired() = 0;
     
 protected:

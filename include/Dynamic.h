@@ -13,7 +13,6 @@ public:
     virtual ~Dynamic();
 
     virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
-    //virtual void render(sf::RenderWindow &) = 0;
 protected:
     
 };
