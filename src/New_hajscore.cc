@@ -9,6 +9,7 @@
 #include <iostream>
 #include <tuple>
 #include <vector>
+#include <sstream>
 
 New_hajscore::New_hajscore(int init_incomingscore)
 : State {}, incoming_score {init_incomingscore}, new_name {""}, new_name_bool {false}, saved {false}, next_state {false}
@@ -48,12 +49,22 @@ void New_hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 void New_hajscore::render(sf::RenderWindow& window)
 {
     sf::Vector2u size = window.getSize();
-    score_text.setString("Enter your name:");
+    std::stringstream ss;
+    ss << "Your score: " << incoming_score;
+    score_text.setString(ss.str());
     unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
     score_text.setCharacterSize(size.y / 6);
     unsigned int height = score_text.getLocalBounds().height / 2;
     score_text.setPosition(width, height);
     score_text.setFillColor(sf::Color::White);
+    window.draw(score_text); 
+
+    score_text.setString("Enter your name:");
+    
+    height += score_text.getLocalBounds().height;
+    score_text.setCharacterSize(size.y / 6);
+    width = size.x / 2 - score_text.getLocalBounds().width / 2;
+    score_text.setPosition(width, height);
     window.draw(score_text); 
     
     score_text.setString(input_text);
