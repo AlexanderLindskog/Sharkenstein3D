@@ -1,6 +1,6 @@
 #include "Chainpowerup.h"
 #include <SFML/Graphics.hpp>
-#include "Player.h"
+//#include "Player.h"
 //#include "Rocket_Launcher.h"
 #include "Weapon.h"
 #include <string>
@@ -42,7 +42,7 @@ void Chainpowerup::update(sf::Time const& t_delta,
 
     angle = player->get_angle();
 
-    if (weapon_time > 0)
+    if (weapon_time - t_delta.asSeconds() >= 0)
     {
         weapon_time -= t_delta.asSeconds();
     }
