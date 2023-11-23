@@ -81,6 +81,10 @@ void Hajscore::render(sf::RenderWindow& window)
 
         score_text.setPosition(width, height);
         window.draw(score_text);
+        if (i==4)
+        {
+            break;
+        }
     }
     /*
     if (new_name_bool && !saved)
@@ -149,7 +153,7 @@ void Hajscore::save_data()
         return;
     }
     std::ofstream HajscoreFile("resources/hajscore.csv");
-    if (hajscores.size() < 5 && hajscores.size() > 0)
+    if (hajscores.size() > 0)
     {
         for (int i = 0; i < hajscores.size(); i++)
         {
