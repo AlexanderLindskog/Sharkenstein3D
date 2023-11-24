@@ -21,15 +21,11 @@ void Enemy::handle_collision(Game_Object* game_object)
     {
         if (hp != 1)
         {
-            std::cout << "innan" << hp << std::endl;
             hp -= 1;
-            std::cout << "efter" << hp << std::endl;
         }
         else
         {
-            std::cout << "expired" << expired << std::endl;
             expired = true;
-            std::cout << "expired" << expired << std::endl;
         }
     }
 }
