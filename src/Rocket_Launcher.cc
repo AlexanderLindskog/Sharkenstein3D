@@ -12,9 +12,6 @@ Rocket_Launcher::Rocket_Launcher(Game_Object* const player, std::string const& f
     sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
-void Rocket_Launcher::handle_collision(Game_Object* const, std::vector<Game_Object*> & object_vector)
-{}
-
 void Rocket_Launcher::set_expired()
 {
     expired = true;
