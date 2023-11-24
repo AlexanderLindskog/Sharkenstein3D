@@ -19,19 +19,26 @@
 #include "Hajscore.h"
 #include "Power_Up.h"
 #include "Chainpowerup.h"
-
-
+#include "Range.h"
+#include "Boss.h"
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}
+Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, map_texture{}
 {
-    this->load_textures();
-    view.zoom(1.f);
+    load_textures();
+    view.zoom(2.f);
+
+    int map_size_x {};
+    int map_size_y {};
 
     // en ruta 64*4 = 256
+    //Skapar en spelare, sätter position senare
+    player = new Player{0, 0, "resources/images/shooter.png", 0, game_objects};
+    game_objects.push_back(player);
+
     for (Map_Tile* & map_tile : map.map_tiles)
     {   
         int current_x = (map_tile -> x)*4*64 + 2*64;
@@ -41,25 +48,50 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         {
         case '2':
             // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(new Star{current_x, current_y, "resources/images/star.png", 0});
+            game_objects.push_back(new Star{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0});
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(new Melee{current_x, current_y, "resources/images/shark.png", 0});
+            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map});
+            break;
+        case '5':
+            // lägg in range på platser där det står 5
+            game_objects.push_back(new Range{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
+            break;
+        case '6':
+            // lägg in range på platser där det står 5
+            game_objects.push_back(new Boss{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{current_x, current_y, "resources/images/shooter.png", 0, game_objects};
-            game_objects.push_back(player);
+            player->set_position(static_cast<double>(current_x), static_cast<double>(current_y));
             break;
-        case '5':
-            // lägg in powerup på plater där det står 5
+        case 'C':
+            // lägg in powerup på plater där det står C
             game_objects.push_back(new Power_Up{current_x, current_y, "resources/images/insta_kill.png", 0});
             break;
         default:
             break;
         }
+        if (map_tile->x > map_size_x)
+        { 
+            map_size_x = map_tile->x;
+        }
+        if (map_tile->y > map_size_y)
+        { 
+            map_size_y = map_tile->y;
+        }
     }
+    std::cout << map_size_x << ' ' << map_size_y << std::endl;
+
+    map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
+    for (Map_Tile* & map_tile : map.map_tiles)
+    {
+        map_texture.draw(map_tile->sprite);
+    }
+    map_texture.display();
+    map_sprite.setTexture(map_texture.getTexture());
+    
 }
 
 void Game::handle(sf::Event const& event)
@@ -70,6 +102,9 @@ void Game::handle(sf::Event const& event)
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
     std::vector<Game_Object*> new_game_objects {};
+
+    //FPS-counter
+    std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -83,7 +118,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
             }
         }
     }
-
+   
     // Update time related and create new objects
     for (Game_Object* game_object : game_objects)
     {
@@ -93,7 +128,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     // Check and handle collision with walls
     for (auto game_object : game_objects)
     {
-        game_object->map_collision(map);
+        game_object->map_collision(map,new_game_objects);
     }
 
     // Delete game objects
@@ -123,12 +158,9 @@ void Game::render(sf::RenderWindow& window)
 {   
     view.setCenter(player->get_position());
     window.setView(view);
-    
+
     // Map
-    for (Map_Tile* & thing : map.map_tiles)
-    {   
-        window.draw(thing->sprite);
-    }
+    window.draw(map_sprite);
 
     // Game_Object
     for (auto game_object : game_objects)

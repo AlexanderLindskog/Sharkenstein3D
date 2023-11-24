@@ -1,6 +1,7 @@
 #include "Game_Object.h"
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <vector>
 #include <cmath>
 
 Game_Object::Game_Object(double const x, double const y, std::string const& filename, double const& theta)
@@ -15,6 +16,9 @@ Game_Object::Game_Object(double const x, double const y, std::string const& file
     sprite.setScale((radius * 2) / texture.getSize().x, (radius * 2) / texture.getSize().y);
     sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
+
+void Game_Object::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & game_objects)
+{}
 
 void Game_Object::render(sf::RenderWindow & window)
 {
@@ -51,7 +55,7 @@ bool Game_Object::is_expired() const
     return expired;
 }
 
-void Game_Object::map_collision(Map& map)
+void Game_Object::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
 {
     return;
 }
