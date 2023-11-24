@@ -7,33 +7,41 @@
 #include "Projectile.h"
 
 Rocket_Launcher::Rocket_Launcher(Game_Object* const player, std::string const& filename)
-: Weapon{player, filename}, cooldown{.5}
-{}
+: Weapon{player, filename, 0.5}
+{
+    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+}
 
-void Rocket_Launcher::handle_collision(Game_Object* const)
-{}
+void Rocket_Launcher::set_expired()
+{
+    expired = true;
+}
 
 void Rocket_Launcher::update(sf::Time const& t_delta,
                      std::vector<Game_Object*>& game_objects)
 {
-    if (cooldown > 0)
+    // Update position
+    sf::Vector2f offset {};
+    offset.x = radius * cos(player->get_angle() * M_PI / 180 + M_PI / 2);
+    offset.y = radius * sin(player->get_angle() * M_PI / 180 + M_PI / 2); 
+    position_vec = player->get_position() + offset;
+
+    // Angle
+    angle = player->get_angle();
+
+    // Fire away!
+    if (weapon_time > 0)
     {
-        cooldown -= t_delta.asSeconds();
+        weapon_time -= t_delta.asSeconds();
     }
-}
-
-void Rocket_Launcher::use(Game_Object* const player, std::vector<Game_Object*>& game_objects)
-{
-    if (cooldown <= 0)
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
     {
-        sf::Vector2f offset {};
-        offset.x = 2 * player->get_radius() * cos(player->get_angle() * M_PI / 180);
-        offset.y = 2 * player->get_radius() * sin(player->get_angle() * M_PI / 180);
-        offset += player->get_position();
-
-        Game_Object* projectile = new Projectile{offset.x, offset.y, "resources/images/missile.png", player->get_angle()};
+        sf::Vector2f projectile_offset {position_vec};
+        projectile_offset.x += 2 * radius * cos(angle * M_PI / 180);
+        projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
+        Game_Object* projectile = new Projectile{projectile_offset.x, projectile_offset.y, "resources/images/missile.png", angle};
         game_objects.push_back(projectile);
         
-        cooldown = 0.5;
+        weapon_time = 0.5;
     }
 }

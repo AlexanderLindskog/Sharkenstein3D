@@ -13,9 +13,9 @@ class Enemy : public Mortal
 {
 public:
     Enemy(double const, double const, std::string const&, double const&, int, double, Player*, Map const &);
-    //virtual ~Enemy() = default;
+    virtual ~Enemy() = default;
 
-    virtual void handle_collision(Game_Object*);
+    virtual void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
     virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
     virtual int search(sf::Time const&, std::vector<Game_Object*> & object_vector);
     virtual bool n_terms(int const) = 0;

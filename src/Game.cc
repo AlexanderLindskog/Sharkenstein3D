@@ -17,6 +17,8 @@
 #include "Enemy.h"
 #include "Melee.h"
 #include "Hajscore.h"
+#include "Power_Up.h"
+#include "Chainpowerup.h"
 #include "Range.h"
 #include "Boss.h"
 
@@ -34,7 +36,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = new Player{0, 0, "resources/images/shooter.png", 0};
+    player = new Player{0, 0, "resources/images/shooter.png", 0, game_objects};
     game_objects.push_back(player);
 
     for (Map_Tile* & map_tile : map.map_tiles)
@@ -63,6 +65,10 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         case '4':
             // lägg till spelare på platser där det står 4
             player->set_position(static_cast<double>(current_x), static_cast<double>(current_y));
+            break;
+        case 'C':
+            // lägg in powerup på plater där det står C
+            game_objects.push_back(new Power_Up{current_x, current_y, "resources/images/insta_kill.png", 0});
             break;
         default:
             break;
@@ -107,12 +113,11 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         {
             if (game_objects.at(i)->has_collided(game_objects.at(j)))
             {
-                game_objects.at(i)->handle_collision(game_objects.at(j));
-                game_objects.at(j)->handle_collision(game_objects.at(i));
+                game_objects.at(i)->handle_collision(game_objects.at(j), new_game_objects);
+                game_objects.at(j)->handle_collision(game_objects.at(i), new_game_objects);
             }
         }
     }
-
    
     // Update time related and create new objects
     for (Game_Object* game_object : game_objects)
@@ -126,8 +131,6 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         game_object->map_collision(map,new_game_objects);
     }
 
-
-
     // Delete game objects
     for (unsigned i { 0 }; i < game_objects.size();)
     {
@@ -136,7 +139,6 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
             std::swap(game_objects.at(i), game_objects.back());
             delete game_objects.back();
             game_objects.pop_back();
-
         }
         else
         {
@@ -157,12 +159,17 @@ void Game::render(sf::RenderWindow& window)
     view.setCenter(player->get_position());
     window.setView(view);
 
+    // Map
     window.draw(map_sprite);
 
+    // Game_Object
     for (auto game_object : game_objects)
     {
         game_object->render(window);
     }
+
+    // HUD
+    player->render_hud(window);
 
     window.setView(window.getDefaultView());
     return;

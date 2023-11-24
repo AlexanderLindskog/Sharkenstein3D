@@ -6,7 +6,10 @@
 class Power_Up : public Static
 {
 public:
-    virtual void handle_collision() = 0;
+    Power_Up(double const, double const, std::string const&, double const&);
+    ~Power_Up() = default;
+
+    virtual void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
 protected:
 
 };

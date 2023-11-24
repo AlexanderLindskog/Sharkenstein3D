@@ -12,7 +12,6 @@ public:
     Explosion(double const, double const, std::string const&, double const&);
     ~Explosion() = default;
 
-    void handle_collision(Game_Object*) override;
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
 private:
     float time_alive{0.f};

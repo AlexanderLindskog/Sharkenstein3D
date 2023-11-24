@@ -5,22 +5,24 @@
 #include <cmath>
 #include <vector>
 #include <typeinfo>
-#include "Projectile.h"
+
 #include "Melee.h"
 #include "Star.h"
 #include "Player.h"
-
 #include "Boss.h"
 #include "Projectile.h"
 #include "Rocket_Launcher.h"
+#include "Power_Up.h"
+#include "Chainpowerup.h"
 
-Player::Player(double const x, double const y, std::string const& filename, double const& theta)
+Player::Player(double const x, double const y, std::string const& filename, double const& theta, std::vector<Game_Object*>& game_objects)
 : Mortal{x, y, filename, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
 {
-    weapon.push(new Rocket_Launcher{this, "resources/images/rocket_launcher.png"});
+    weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+    game_objects.push_back(weapon);
 }
 
-void Player::handle_collision(Game_Object* game_object)
+void Player::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
     {
@@ -38,6 +40,12 @@ void Player::handle_collision(Game_Object* game_object)
             won_game = true;
         }
     }
+    if (typeid(*game_object) == typeid(Power_Up))
+    {
+        weapon->set_expired();
+        weapon = new Chainpowerup{this, "resources/images/chainsaw.png"};
+        object_vector.push_back(weapon);
+    }
 }
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
@@ -54,19 +62,6 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
 
     // Movement
     get_next_movement(t_delta);
-    sprite.sf::Sprite::setRotation(angle);
-
-    // Weapon
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
-    {
-        weapon.top()->use(this, object_vector);
-    }
-    weapon.top()->update(t_delta, object_vector);
-    if (weapon.top()->is_expired())
-    {
-        delete weapon.top();
-        weapon.pop();
-    }
 
     // Invincibillity
     if (invincibility_frame > 0)
@@ -81,6 +76,13 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         object_vector.push_back(final_star);
         stars_left = -1;
     } 
+
+    // Return to default weapon if current is expired
+    if (weapon == nullptr || weapon->is_expired())
+    {
+        weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+        object_vector.push_back(weapon);
+    }
 }
 
 void Player::set_position(double const x, double const y)
@@ -164,4 +166,9 @@ bool Player::has_won() const
 bool Player::is_dead() const
 {
     return hp <= 0;
+}
+
+void Player::render_hud(sf::RenderWindow& window)
+{
+    weapon->render(window);
 }

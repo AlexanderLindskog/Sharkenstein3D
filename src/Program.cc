@@ -12,6 +12,8 @@ Program::Program(unsigned const screenw, unsigned const screenh) :
     states{},
     clock{}
 {
+    sf::Vector2i origin {0, 0};
+    window.setPosition(origin);
     states.push(new Main_Menu{});
 }
 

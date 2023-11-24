@@ -15,7 +15,7 @@ public:
     virtual double get_angle();
     virtual sf::Vector2f get_position();
     virtual bool has_collided(Game_Object* const) const;
-    virtual void handle_collision(Game_Object*) = 0;
+    virtual void handle_collision(Game_Object*, std::vector<Game_Object*> &);
     virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
     virtual void render(sf::RenderWindow &);
     virtual double get_radius();
@@ -26,9 +26,8 @@ protected:
     sf::Sprite sprite;
     sf::Texture texture;
     sf::Vector2f position_vec;
-    sf::Vector2u size;
-    double angle;
-    double radius;
+    float angle;
+    float radius;
     bool expired;
 };
 
