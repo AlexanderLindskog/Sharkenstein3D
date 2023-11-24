@@ -27,7 +27,7 @@ unsigned const screenh {720};
 Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, map_texture{}
 {
     load_textures();
-    view.zoom(10.f);
+    view.zoom(2.f);
 
     int map_size_x {};
     int map_size_y {};
@@ -142,14 +142,6 @@ void Game::render(sf::RenderWindow& window)
 {   
     view.setCenter(player->get_position());
     window.setView(view);
-
-    
-    /*
-    for (Map_Tile* & thing : map.map_tiles)
-    {   
-        window.draw(thing->sprite);
-    }
-    */
 
     window.draw(map_sprite);
 
