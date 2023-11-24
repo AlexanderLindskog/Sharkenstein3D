@@ -64,6 +64,10 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             // lägg till spelare på platser där det står 4
             player->set_position(static_cast<double>(current_x), static_cast<double>(current_y));
             break;
+        case 'C':
+            // lägg in powerup på plater där det står C
+            game_objects.push_back(new Power_Up{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/insta_kill.png", 0});
+            break;
         default:
             break;
         }

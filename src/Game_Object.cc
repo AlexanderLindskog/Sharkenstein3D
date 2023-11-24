@@ -5,7 +5,7 @@
 #include <cmath>
 
 Game_Object::Game_Object(double const x, double const y, std::string const& filename, double const& theta)
-: position_vec{sf::Vector2f(x,y)}, angle{theta}, expired{false}, size{}
+: position_vec{sf::Vector2f(x,y)}, angle{static_cast<float>(theta)}, radius{50}, expired{false}
 {
     if (!texture.sf::Texture::loadFromFile(filename))
     {
