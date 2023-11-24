@@ -5,29 +5,83 @@
 #include <typeinfo>
 #include "Projectile.h"
 #include "Player.h"
-
+#include "Map.h"
+#include <cmath>
 #include <iostream>
 
-Boss::Boss(double const x, double const y, std::string const& filename, double const& theta)
-: Enemy{x, y, filename, theta}
+Boss::Boss(double const x, double const y, std::string const& filename,
+           double const& theta, Player* p_ptr, Map const& map)
+: Enemy{x, y, filename, theta, 10, 0, p_ptr, map}, speed{200}
 {}
-
-void Boss::handle_collision(Game_Object* game_object)
-{
-    
-    if(typeid(*game_object) == typeid(Projectile))
-    {
-        expired = true;
-    }
-}
-
 
 void Boss::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
-    //sf::Vector2f move_enemy;
+    if (hp <= 5)
+    {
+        if (hp <= 3)
+        {
+            weapon_cooldown -= 2 * t_delta.asSeconds();
+        }
+        weapon_cooldown -= t_delta.asSeconds();
+    }
+    search(t_delta, object_vector);
+}
 
-    //position_vec += move_enemy;
-    //sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec); 
+void Boss::get_next_movement(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector,
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
+{
+    if (hp == 8 || hp == 3)
+    {
+        std::cout << "innan" << speed << std::endl;
+        speed = 300;
+        std::cout << "efter" << speed << std::endl;
+    }
+    set_angle(distance_vec);
+    if (hp >=  6)
+    {
+        position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
+    }
+    else
+    {
+        if (hp == 5)
+        {
+            speed = 200;
+        }
+        if (!n_terms(n))
+        {
+            position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
+        }
+        use_weapon(object_vector);
+    }
+}    
 
+bool Boss::n_terms(int const n)
+{
+    if (hp >= 6)
+    {
+        return n == 0;
+    }
+    else
+    {
+        return n >= 1;
+    }
+}
+
+void Boss::use_weapon(std::vector<Game_Object*> & object_vector)
+{
+    if (weapon_cooldown <= 0)
+    {
+        for (int i {-1}; i <= 1; ++i)
+        {
+            sf::Vector2f offset {};
+            offset.x = 2 * radius * cos((angle + i * 30) * M_PI / 180 + M_PI_2);
+            offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180 + M_PI_2);
+            offset += position_vec;
+
+            Game_Object* projectile = new Projectile{offset.x, offset.y, "resources/images/missile.png", angle + 90 + i * 15};
+            object_vector.push_back(projectile);
+        }
+        
+        weapon_cooldown = 1;
+    }
 }

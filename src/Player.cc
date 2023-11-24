@@ -10,19 +10,19 @@
 #include "Star.h"
 #include "Player.h"
 
-#include "Player.h"
+#include "Boss.h"
 #include "Projectile.h"
 #include "Rocket_Launcher.h"
 
 Player::Player(double const x, double const y, std::string const& filename, double const& theta)
-: Mortal{x, y, filename, theta, 3, 1}, stars_left{2}, weapon{}, next_movement{}, won_game{false}
+: Mortal{x, y, filename, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
 {
     weapon.push(new Rocket_Launcher{this, "resources/images/rocket_launcher.png"});
 }
 
 void Player::handle_collision(Game_Object* game_object)
 {
-    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
+    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
     {
         hp -= 1;
         invincibility_frame = 1;
@@ -45,11 +45,11 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     // Rotation
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
     {
-        angle -= 100 * t_delta.asSeconds();
+        angle -= 300 * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
     {
-        angle += 100 * t_delta.asSeconds();
+        angle += 300 * t_delta.asSeconds();
     }
 
     // Movement
@@ -83,7 +83,13 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     } 
 }
 
-void Player::map_collision(Map& map)
+void Player::set_position(double const x, double const y)
+{
+    position_vec.x = x;
+    position_vec.y = y;
+}
+
+void Player::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
 {   
     
     if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)

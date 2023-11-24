@@ -1,6 +1,7 @@
 #include "Game_Object.h"
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <vector>
 #include <cmath>
 
 Game_Object::Game_Object(double const x, double const y, std::string const& filename, double const& theta)
@@ -52,7 +53,7 @@ bool Game_Object::is_expired() const
     return expired;
 }
 
-void Game_Object::map_collision(Map& map)
+void Game_Object::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
 {
     return;
 }

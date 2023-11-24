@@ -17,8 +17,8 @@
 #include "Enemy.h"
 #include "Melee.h"
 #include "Hajscore.h"
-
-
+#include "Range.h"
+#include "Boss.h"
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
@@ -33,6 +33,10 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
     int map_size_y {};
 
     // en ruta 64*4 = 256
+    //Skapar en spelare, sätter position senare
+    player = new Player{0, 0, "resources/images/shooter.png", 0};
+    game_objects.push_back(player);
+
     for (Map_Tile* & map_tile : map.map_tiles)
     {   
         int current_x = (map_tile -> x)*4*64 + 2*64;
@@ -42,16 +46,23 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         {
         case '2':
             // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(new Star{current_x, current_y, "resources/images/star.png", 0});
+            game_objects.push_back(new Star{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0});
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(new Melee{current_x, current_y, "resources/images/shark.png", 0});
+            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map});
+            break;
+        case '5':
+            // lägg in range på platser där det står 5
+            game_objects.push_back(new Range{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
+            break;
+        case '6':
+            // lägg in range på platser där det står 5
+            game_objects.push_back(new Boss{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player = new Player{current_x, current_y, "resources/images/shooter.png", 0};
-            game_objects.push_back(player);
+            player->set_position(static_cast<double>(current_x), static_cast<double>(current_y));
             break;
         default:
             break;
@@ -102,6 +113,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         }
     }
 
+   
     // Update time related and create new objects
     for (Game_Object* game_object : game_objects)
     {
@@ -111,8 +123,10 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     // Check and handle collision with walls
     for (auto game_object : game_objects)
     {
-        game_object->map_collision(map);
+        game_object->map_collision(map,new_game_objects);
     }
+
+
 
     // Delete game objects
     for (unsigned i { 0 }; i < game_objects.size();)
