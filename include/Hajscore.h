@@ -23,15 +23,11 @@ public:
     void load_text();
     void save_data();
 private:
-    bool input_text_bool;
-    std::string input_text;
     std::vector<std::tuple<std::string, int>> hajscores;
     sf::Font font;
     sf::Text score_text;
     int incoming_score;
-    bool new_name_bool;
     std::string new_name;
-    bool saved;
 };
 
 #endif // HAJSCORE

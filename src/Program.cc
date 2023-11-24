@@ -9,9 +9,7 @@ Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true},
     window{sf::VideoMode(screenw, screenh), "Hajar ibland oss"},
     states{},
-    clock{},
-    input_text_bool {false},
-    input_text {""}
+    clock{}
 {
     states.push(new Main_Menu{});
 }

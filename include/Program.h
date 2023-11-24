@@ -19,9 +19,6 @@ public:
     ~Program();
     void start();
 
-protected:
-    bool input_text_bool;
-    std::string input_text;
 private:
     bool prog_is_running;
     sf::RenderWindow window;

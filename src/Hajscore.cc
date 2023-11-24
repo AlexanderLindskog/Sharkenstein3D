@@ -11,9 +11,8 @@
 #include <sstream>
 
 Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
-: State {}, incoming_score {init_incomingscore}, new_name {init_new_name}, new_name_bool {true}, saved {false}
+: State {}, incoming_score {init_incomingscore}, new_name {init_new_name}
 {
-    std::cout << incoming_score << std::endl;
     Hajscore::load_data();
     Hajscore::load_text();
 
@@ -41,7 +40,7 @@ Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
         }
         }
     }
-    else if (hajscores.size() == 0 && new_name_bool == false)
+    else if (hajscores.size() == 0)
     {
         temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
     }
@@ -51,7 +50,7 @@ Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
 }
 
 Hajscore::Hajscore()
-: State {}, incoming_score {-1}, new_name {""}, new_name_bool {false}, saved {false}
+: State {}, incoming_score {-1}, new_name {""}
 {
     Hajscore::load_data();
     Hajscore::load_text();
