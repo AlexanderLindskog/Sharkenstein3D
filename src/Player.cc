@@ -172,3 +172,8 @@ void Player::render_hud(sf::RenderWindow& window)
 {
     weapon->render(window);
 }
+
+int Player::get_hp()
+{
+    return hp;
+}

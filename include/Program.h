@@ -7,6 +7,7 @@
 #include <iostream>
 #include <stack>
 #include <memory>
+#include <string>
 
 #include "State.h"
 
