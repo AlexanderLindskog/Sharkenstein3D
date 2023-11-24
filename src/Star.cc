@@ -8,7 +8,7 @@ Star::Star(double const x, double const y, std::string const& filename, double c
 : Static{x, y, filename, theta}
 {}
 
-void Star::handle_collision(Game_Object* game_object)
+void Star::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     if (typeid(*game_object) == typeid(Player))
     {

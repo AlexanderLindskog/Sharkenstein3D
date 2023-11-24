@@ -7,6 +7,7 @@
 #include <vector>
 #include <string>
 #include <iostream>
+#include "Chainpowerup.h"
 
 
 Enemy::Enemy(double const x, double const y, std::string const& filename,double const& theta,
@@ -14,10 +15,10 @@ Enemy::Enemy(double const x, double const y, std::string const& filename,double 
 : Mortal{x, y, filename, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
 {}
 
-void Enemy::handle_collision(Game_Object* game_object)
+void Enemy::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & game_objects)
 {
     
-    if(typeid(*game_object) == typeid(Projectile))
+    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
     {
         if (hp != 1)
         {
