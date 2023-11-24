@@ -1,6 +1,8 @@
 #include <SFML/Graphics.hpp>
 #include "Program.h"
 #include "Main_Menu.h"
+#include <string>
+#include <iostream>
 #include <typeinfo>
 #include <SFML/Audio.hpp>
 #include "Game.h"

@@ -21,6 +21,7 @@ public:
     bool is_dead() const;
     void set_position(double const, double const);
     void render_hud(sf::RenderWindow&);
+    int get_hp();
 protected:
     int stars_left;
     Weapon* weapon;
