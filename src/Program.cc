@@ -7,6 +7,7 @@
 #include <SFML/Audio.hpp>
 #include "Game.h"
 #include <unordered_map>
+#include <stack>
 
 Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true},
@@ -44,6 +45,11 @@ void Program::start()
     music.setLoop(true);
     bool change_state {false};
     std::string state_now = "Main_Menu";
+    std::stack<State*> state_now_stack;
+    state_now_stack.push(states.top());
+
+
+    
 
     while (prog_is_running)
     {
@@ -64,12 +70,15 @@ void Program::start()
         // update delen
         active_state ->update(window, clock.restart());
 
-        auto typeName = typeid(*active_state).name();
-        std::string typeStr(typeName);
-        typeStr.erase(0, 1);
+        
 
-        if (typeStr != state_now)
+        if (typeid(*state_now_stack.top()) != typeid(*active_state))
         {
+            state_now_stack.pop();
+            state_now_stack.push(active_state);
+            auto typeName = typeid(*active_state).name();
+            std::string typeStr(typeName);
+            typeStr.erase(0, 1);
             music.stop();
             state_now = typeStr;
             std::cout << "Changing state to: " << state_now << std::endl;
