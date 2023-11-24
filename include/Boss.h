@@ -12,7 +12,7 @@ public:
     Boss(double const, double const, std::string const&, double const&);
     //virtual ~Boss() = default;
 
-    void handle_collision(Game_Object*) override;
+    void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
     
 private:

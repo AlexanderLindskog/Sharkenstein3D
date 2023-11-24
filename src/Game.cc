@@ -78,8 +78,8 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         {
             if (game_objects.at(i)->has_collided(game_objects.at(j)))
             {
-                game_objects.at(i)->handle_collision(game_objects.at(j));
-                game_objects.at(j)->handle_collision(game_objects.at(i));
+                game_objects.at(i)->handle_collision(game_objects.at(j), new_game_objects);
+                game_objects.at(j)->handle_collision(game_objects.at(i), new_game_objects);
             }
         }
     }

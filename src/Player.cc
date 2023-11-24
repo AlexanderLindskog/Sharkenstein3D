@@ -21,7 +21,7 @@ Player::Player(double const x, double const y, std::string const& filename, doub
     game_objects.push_back(weapon);
 }
 
-void Player::handle_collision(Game_Object* game_object)
+void Player::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
     {
@@ -39,10 +39,11 @@ void Player::handle_collision(Game_Object* game_object)
             won_game = true;
         }
     }
-
-    if (typeid(*game_object) == typeid(Power_Up) && typeid(*weapon) == typeid(Rocket_Launcher))
+    if (typeid(*game_object) == typeid(Power_Up))
     {
         weapon->set_expired();
+        weapon = new Chainpowerup{this, "resources/images/chainsaw.png"};
+        object_vector.push_back(weapon);
     }
 }
 
@@ -75,18 +76,11 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         stars_left = -1;
     } 
 
+    // Return to default weapon if current is expired
     if (weapon ->is_expired())
     {
-        if (typeid(*weapon) == typeid(Rocket_Launcher))
-        {
-            weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
-            object_vector.push_back(weapon);
-        }
-        else  // Return to default weapon
-        {
-            weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
-            object_vector.push_back(weapon);
-        }
+        weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+        object_vector.push_back(weapon);
     }
 }
 

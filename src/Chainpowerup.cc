@@ -13,7 +13,7 @@ Chainpowerup::Chainpowerup(Game_Object* const player, std::string const& filenam
     sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
-void Chainpowerup::handle_collision(Game_Object* game_object)
+void Chainpowerup::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {}
 
 void Chainpowerup::update(sf::Time const& t_delta,

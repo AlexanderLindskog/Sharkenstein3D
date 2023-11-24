@@ -19,7 +19,7 @@ void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & obj
     position_vec.y += 500 * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
 }
 
-void Projectile::handle_collision(Game_Object* game_object)
+void Projectile::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     if(typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Player))
     {

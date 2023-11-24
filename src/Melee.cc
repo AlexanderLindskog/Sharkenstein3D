@@ -13,7 +13,7 @@ Melee::Melee(double const x, double const y, std::string const& filename, double
 : Enemy{x, y, filename, theta, 2, 0}
 {}
 
-void Melee::handle_collision(Game_Object* game_object)
+void Melee::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     
     if(typeid(*game_object) == typeid(Projectile))

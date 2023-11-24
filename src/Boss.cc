@@ -12,7 +12,7 @@ Boss::Boss(double const x, double const y, std::string const& filename, double c
 : Enemy{x, y, filename, theta}
 {}
 
-void Boss::handle_collision(Game_Object* game_object)
+void Boss::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     
     if(typeid(*game_object) == typeid(Projectile))

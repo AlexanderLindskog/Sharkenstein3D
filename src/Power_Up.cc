@@ -8,7 +8,7 @@ Power_Up::Power_Up(double const x, double const y, std::string const& filename, 
 : Static{x, y, filename, theta}
 {}
 
-void Power_Up::handle_collision(Game_Object* game_object)
+void Power_Up::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     if (typeid(*game_object) == typeid(Player))
     {

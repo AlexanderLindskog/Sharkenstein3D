@@ -11,7 +11,7 @@ class Melee : public Enemy
 public:
     Melee(double const, double const, std::string const&, double const&);
 
-    void handle_collision(Game_Object*) override;
+    void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
 
 private:
