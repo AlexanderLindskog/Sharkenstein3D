@@ -14,23 +14,6 @@ Melee::Melee(double const x, double const y, std::string const& filename,
 : Enemy{x, y, filename, theta, 2, 0, p_ptr, map}
 {}
 
-void Melee::handle_collision(Game_Object* game_object)
-{
-    
-    if(typeid(*game_object) == typeid(Projectile))
-    {
-        if (hp != 1)
-        {
-            hp -= 1;
-        }
-        else
-        {
-            expired = true;
-        }
-    }
-}
-
-
 void Melee::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {
     search(t_delta, object_vector);
@@ -46,3 +29,6 @@ bool Melee::n_terms(int const n)
 {
     return n == 0;
 }
+
+void Melee::use_weapon(std::vector<Game_Object*> & object_vector)
+{}

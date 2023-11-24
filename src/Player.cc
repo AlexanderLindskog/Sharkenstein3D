@@ -10,7 +10,7 @@
 #include "Star.h"
 #include "Player.h"
 
-#include "Player.h"
+#include "Boss.h"
 #include "Projectile.h"
 #include "Rocket_Launcher.h"
 
@@ -22,7 +22,7 @@ Player::Player(double const x, double const y, std::string const& filename, doub
 
 void Player::handle_collision(Game_Object* game_object)
 {
-    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
+    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
     {
         hp -= 1;
         invincibility_frame = 1;

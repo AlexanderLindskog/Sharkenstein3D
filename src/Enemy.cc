@@ -2,14 +2,51 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
 #include "Map.h"
+#include "Projectile.h"
 #include <cmath>
 #include <vector>
 #include <string>
+#include <iostream>
+
 
 Enemy::Enemy(double const x, double const y, std::string const& filename,double const& theta,
              int init_hp, double invincibility, Player* p_ptr, Map const& map)
 : Mortal{x, y, filename, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
 {}
+
+void Enemy::handle_collision(Game_Object* game_object)
+{
+    
+    if(typeid(*game_object) == typeid(Projectile))
+    {
+        if (hp != 1)
+        {
+            std::cout << "innan" << hp << std::endl;
+            hp -= 1;
+            std::cout << "efter" << hp << std::endl;
+        }
+        else
+        {
+            std::cout << "expired" << expired << std::endl;
+            expired = true;
+            std::cout << "expired" << expired << std::endl;
+        }
+    }
+}
+
+
+
+void Enemy::set_angle(sf::Vector2f const& vec)
+{
+    if (vec.x < 0)
+    {
+        angle = 180 * std::atan(vec.y/ vec.x) / M_PI + 90;
+    }
+    else
+    {
+        angle = 180 * std::atan(vec.y/ vec.x) / M_PI - 90;
+    }
+}
 
 int Enemy::search(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {

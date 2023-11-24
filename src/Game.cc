@@ -18,8 +18,7 @@
 #include "Melee.h"
 #include "Hajscore.h"
 #include "Range.h"
-
-
+#include "Boss.h"
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
@@ -53,6 +52,10 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         case '5':
             // lägg in range på platser där det står 5
             game_objects.push_back(new Range{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
+            break;
+        case '6':
+            // lägg in range på platser där det står 5
+            game_objects.push_back(new Boss{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
             break;
         case '4':
             // lägg till spelare på platser där det står 4
