@@ -10,13 +10,12 @@ class Rocket_Launcher : public Weapon
 {
 public:
     Rocket_Launcher(Game_Object* const, std::string const&);
-    
-    void handle_collision(Game_Object*) override;
+
     void update(sf::Time const&,
                 std::vector<Game_Object*>&) override;
-    void use(Game_Object* const, std::vector<Game_Object*>&) override;
+    void set_expired() override;
+
 protected:
-    float cooldown;
 };
 
 #endif

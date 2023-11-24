@@ -71,7 +71,7 @@ void New_hajscore::get_next_state(std::stack<State*>& states)
     }
     if (new_name == "")
     {
-        new_name = "Player0";
+        new_name = "Finn";
     }
     states.pop();
     states.push(new Hajscore {new_name, incoming_score});

@@ -1,21 +1,25 @@
+#if !defined(BOSS)
+#define BOSS
+
 #include "Enemy.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
-
-#if !defined(BOSS)
-#define BOSS
+#include "Map.h"
+#include "Player.h"
 
 class Boss : public Enemy
 {
 public:
-    Boss(double const, double const, std::string const&, double const&);
+    Boss(double const, double const, std::string const&, double const&, Player*, Map const&);
     //virtual ~Boss() = default;
 
-    void handle_collision(Game_Object*) override;
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
-    
+    bool n_terms(int const) override;
+    void get_next_movement(sf::Time const&, std::vector<Game_Object*> &, sf::Vector2f const, float const, int const) override;
+    void use_weapon(std::vector<Game_Object*> & object_vector) override;
 private:
+    float speed;
 };
 
 #endif

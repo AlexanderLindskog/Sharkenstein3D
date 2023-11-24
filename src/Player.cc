@@ -5,24 +5,26 @@
 #include <cmath>
 #include <vector>
 #include <typeinfo>
-#include "Projectile.h"
+
 #include "Melee.h"
 #include "Star.h"
 #include "Player.h"
-
-#include "Player.h"
+#include "Boss.h"
 #include "Projectile.h"
 #include "Rocket_Launcher.h"
+#include "Power_Up.h"
+#include "Chainpowerup.h"
 
-Player::Player(double const x, double const y, std::string const& filename, double const& theta)
-: Mortal{x, y, filename, theta, 3, 1}, stars_left{2}, weapon{}, next_movement{}, won_game{false}
+Player::Player(double const x, double const y, std::string const& filename, double const& theta, std::vector<Game_Object*>& game_objects)
+: Mortal{x, y, filename, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
 {
-    weapon.push(new Rocket_Launcher{this, "resources/images/rocket_launcher.png"});
+    weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+    game_objects.push_back(weapon);
 }
 
-void Player::handle_collision(Game_Object* game_object)
+void Player::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
-    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
+    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
     {
         hp -= 1;
         invincibility_frame = 1;
@@ -38,6 +40,12 @@ void Player::handle_collision(Game_Object* game_object)
             won_game = true;
         }
     }
+    if (typeid(*game_object) == typeid(Power_Up))
+    {
+        weapon->set_expired();
+        weapon = new Chainpowerup{this, "resources/images/chainsaw.png"};
+        object_vector.push_back(weapon);
+    }
 }
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
@@ -45,29 +53,15 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     // Rotation
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
     {
-        angle -= 100 * t_delta.asSeconds();
+        angle -= 300 * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
     {
-        angle += 100 * t_delta.asSeconds();
+        angle += 300 * t_delta.asSeconds();
     }
 
     // Movement
-    position_vec += get_next_movement(t_delta);
-    sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec);
-
-    // Weapon
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
-    {
-        weapon.top()->use(this, object_vector);
-    }
-    weapon.top()->update(t_delta, object_vector);
-    if (weapon.top()->is_expired())
-    {
-        delete weapon.top();
-        weapon.pop();
-    }
+    get_next_movement(t_delta);
 
     // Invincibillity
     if (invincibility_frame > 0)
@@ -82,43 +76,86 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         object_vector.push_back(final_star);
         stars_left = -1;
     } 
-}
 
-void Player::map_collision(Map& map)
-{   
-    if( map.has_collided(get_position(), get_radius() ) == true)
-    {   
-        position_vec -= next_movement;
-        sprite.sf::Sprite::setPosition(position_vec);
+    // Return to default weapon if current is expired
+    if (weapon == nullptr || weapon->is_expired())
+    {
+        weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+        object_vector.push_back(weapon);
     }
 }
 
-sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)
+void Player::set_position(double const x, double const y)
+{
+    position_vec.x = x;
+    position_vec.y = y;
+}
+
+void Player::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
+{   
+    
+    if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)
+    {   
+        position_vec += next_movement;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+    else if( map.has_collided(position_vec.x + next_movement.x, position_vec.y, get_radius() ) == false)
+    {   
+        position_vec.x += next_movement.x;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+    else if( map.has_collided(position_vec.x, position_vec.y + next_movement.y, get_radius() ) == false)
+    {   
+        position_vec.y += next_movement.y;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+
+}
+
+void Player::get_next_movement(sf::Time const& t_delta)
 {   
     int speed{300};
     next_movement.x = 0.f;
     next_movement.y = 0.f;
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))//W
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
+        next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
+        //std::cout << next_movement.x << ' ' << next_movement.y << ' ' << t_delta.asMilliseconds() << std::endl;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))//D
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360 + M_PI_2);
+        next_movement.y += sin(2 * M_PI * angle / 360 + M_PI_2);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))//A
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360  + M_PI);
+        next_movement.y += sin(2 * M_PI * angle / 360  + M_PI);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))//D
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360);
+        next_movement.y += sin(2 * M_PI * angle / 360);
     }
-    return next_movement;
+    
+    if (next_movement.x < 0.000001 && next_movement.x > -0.000001)
+    {
+        next_movement.x = 0;
+    }
+    if (next_movement.y < 0.000001 && next_movement.y > -0.000001)
+    {
+        next_movement.y = 0;
+    }
+    
+    if (next_movement.x != 0.f && next_movement.y != 0.f)
+    {
+        next_movement.x = next_movement.x / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
+        next_movement.y = next_movement.y / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
+    }
+    next_movement.x *= speed * t_delta.asSeconds();
+    next_movement.y *= speed * t_delta.asSeconds();
+    return;
 }
 
 bool Player::has_won() const
@@ -129,4 +166,14 @@ bool Player::has_won() const
 bool Player::is_dead() const
 {
     return hp <= 0;
+}
+
+void Player::render_hud(sf::RenderWindow& window)
+{
+    weapon->render(window);
+}
+
+int Player::get_hp()
+{
+    return hp;
 }

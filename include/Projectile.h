@@ -11,8 +11,8 @@ public:
     Projectile(double const, double const, std::string const&, double const&);
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
-    void handle_collision(Game_Object*) override;
-    void map_collision(Map& map) override; 
+    void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
+    void map_collision(Map& map, std::vector<Game_Object*> & game_objects) override; 
 private:
     
 };
