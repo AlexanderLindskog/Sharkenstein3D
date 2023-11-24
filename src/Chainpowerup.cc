@@ -10,7 +10,7 @@
 Chainpowerup::Chainpowerup(Game_Object* const player, std::string const& filename)
 : Weapon{player, filename, 20}
 {
-    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2 + 10, texture.getSize().y / 2 - 20);
+    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
 void Chainpowerup::handle_collision(Game_Object* game_object)
@@ -19,8 +19,7 @@ void Chainpowerup::handle_collision(Game_Object* game_object)
 void Chainpowerup::update(sf::Time const& t_delta,
                      std::vector<Game_Object*>& game_objects)
 {
-
-    // Update position
+    // Position
     sf::Vector2f offset {};
     offset.x = player->get_radius() * cos(player->get_angle() * M_PI / 180);
     offset.y = player->get_radius() * sin(player->get_angle() * M_PI / 180); 
@@ -28,6 +27,7 @@ void Chainpowerup::update(sf::Time const& t_delta,
 
     angle = player->get_angle();
 
+    // Duration
     if (weapon_time - t_delta.asSeconds() >= 0)
     {
         weapon_time -= t_delta.asSeconds();

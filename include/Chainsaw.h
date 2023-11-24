@@ -14,7 +14,6 @@ public:
     void handle_collision(Game_Object*) override;
     void update(sf::Time const&,
                 std::vector<Game_Object*>&) override;
-    void use(Game_Object* const, std::vector<Game_Object*>&) override;
 protected:
     float duration;
 };

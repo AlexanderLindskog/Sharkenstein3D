@@ -44,7 +44,6 @@ void Player::handle_collision(Game_Object* game_object)
     {
         weapon->set_expired();
     }
-
 }
 
 void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
@@ -61,8 +60,6 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
 
     // Movement
     position_vec += get_next_movement(t_delta);
-    sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec);
 
     // Invincibillity
     if (invincibility_frame > 0)
@@ -78,19 +75,18 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
         stars_left = -1;
     } 
 
-     if (weapon && weapon ->is_expired())
+    if (weapon ->is_expired())
     {
-    
         if (typeid(*weapon) == typeid(Rocket_Launcher))
         {
             weapon = new Chainpowerup{this,"resources/images/chainsaw.png"};
             object_vector.push_back(weapon);
         }
-        else //assume if (typeid(*weapon) == typeid(Chainpowerup))
+        else  // Return to default weapon
         {
             weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
             object_vector.push_back(weapon);
-        }     
+        }
     }
 }
 
