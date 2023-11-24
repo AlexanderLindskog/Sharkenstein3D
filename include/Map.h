@@ -13,7 +13,7 @@ public:
 
     void move_map();
     void render_map();
-    bool has_collided(sf::Vector2f, double);
+    bool has_collided(float, float, double);
 
     std::vector< Map_Tile* > map_tiles;
 

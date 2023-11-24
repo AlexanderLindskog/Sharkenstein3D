@@ -36,7 +36,7 @@ void Projectile::handle_collision(Game_Object* game_object)
 
 void Projectile::map_collision(Map& map,std::vector<Game_Object*> & object_vector)
 {   
-    if( map.has_collided(get_position(), get_radius() ) == true)
+    if( map.has_collided(get_position().x, get_position().y, get_radius() ) == true)
     {   
         expired = true;
         Game_Object* explosion = new Explosion{position_vec.x, position_vec.y, "resources/images/explosion.png", 0};

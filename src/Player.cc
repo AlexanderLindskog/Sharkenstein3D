@@ -53,9 +53,8 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     }
 
     // Movement
-    position_vec += get_next_movement(t_delta);
+    get_next_movement(t_delta);
     sprite.sf::Sprite::setRotation(angle);
-    sprite.sf::Sprite::setPosition(position_vec);
 
     // Weapon
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
@@ -92,39 +91,69 @@ void Player::set_position(double const x, double const y)
 
 void Player::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
 {   
-    if( map.has_collided(get_position(), get_radius() ) == true)
+    
+    if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)
     {   
-        position_vec -= next_movement;
+        position_vec += next_movement;
         sprite.sf::Sprite::setPosition(position_vec);
     }
+    else if( map.has_collided(position_vec.x + next_movement.x, position_vec.y, get_radius() ) == false)
+    {   
+        position_vec.x += next_movement.x;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+    else if( map.has_collided(position_vec.x, position_vec.y + next_movement.y, get_radius() ) == false)
+    {   
+        position_vec.y += next_movement.y;
+        sprite.sf::Sprite::setPosition(position_vec);
+    }
+
 }
 
-sf::Vector2f Player::get_next_movement(sf::Time const& t_delta)
+void Player::get_next_movement(sf::Time const& t_delta)
 {   
     int speed{300};
     next_movement.x = 0.f;
     next_movement.y = 0.f;
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))//W
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360 - M_PI_2) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
+        next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
+        //std::cout << next_movement.x << ' ' << next_movement.y << ' ' << t_delta.asMilliseconds() << std::endl;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))//D
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360 + M_PI_2) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360 + M_PI_2);
+        next_movement.y += sin(2 * M_PI * angle / 360 + M_PI_2);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))//A
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360  + M_PI) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360  + M_PI);
+        next_movement.y += sin(2 * M_PI * angle / 360  + M_PI);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))//D
     {
-        next_movement.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
-        next_movement.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
+        next_movement.x += cos(2 * M_PI * angle / 360);
+        next_movement.y += sin(2 * M_PI * angle / 360);
     }
-    return next_movement;
+    
+    if (next_movement.x < 0.000001 && next_movement.x > -0.000001)
+    {
+        next_movement.x = 0;
+    }
+    if (next_movement.y < 0.000001 && next_movement.y > -0.000001)
+    {
+        next_movement.y = 0;
+    }
+    
+    if (next_movement.x != 0.f && next_movement.y != 0.f)
+    {
+        next_movement.x = next_movement.x / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
+        next_movement.y = next_movement.y / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
+    }
+    next_movement.x *= speed * t_delta.asSeconds();
+    next_movement.y *= speed * t_delta.asSeconds();
+    return;
 }
 
 bool Player::has_won() const
