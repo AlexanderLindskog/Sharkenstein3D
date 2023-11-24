@@ -31,6 +31,8 @@ private:
     Player* player;
     std::vector<Game_Object*> game_objects;
     sf::View view;
+    int score;
+    sf::Clock clock;
     sf::RenderTexture map_texture;
     sf::Sprite map_sprite;
 };

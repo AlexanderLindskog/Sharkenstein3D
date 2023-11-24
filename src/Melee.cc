@@ -5,6 +5,7 @@
 #include <typeinfo>
 #include "Projectile.h"
 #include "Player.h"
+#include "Chainpowerup.h"
 #include <cmath>
 #include "Map.h"
 #include <iostream>

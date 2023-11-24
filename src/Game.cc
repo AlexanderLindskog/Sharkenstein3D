@@ -2,6 +2,7 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include <typeinfo>
 
 #include "Game_Object.h"
 #include "Star.h"
@@ -17,6 +18,9 @@
 #include "Enemy.h"
 #include "Melee.h"
 #include "Hajscore.h"
+#include "New_hajscore.h"
+#include "Power_Up.h"
+#include "Chainpowerup.h"
 #include "Range.h"
 #include "Boss.h"
 
@@ -24,7 +28,7 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, map_texture{}
+Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, score{}, clock{}, map_texture{}
 {
     load_textures();
     view.zoom(2.f);
@@ -34,7 +38,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = new Player{0, 0, "resources/images/shooter.png", 0};
+    player = new Player{0, 0, "resources/images/shooter.png", 0, game_objects};
     game_objects.push_back(player);
 
     for (Map_Tile* & map_tile : map.map_tiles)
@@ -63,6 +67,10 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         case '4':
             // lägg till spelare på platser där det står 4
             player->set_position(static_cast<double>(current_x), static_cast<double>(current_y));
+            break;
+        case 'C':
+            // lägg in powerup på plater där det står C
+            game_objects.push_back(new Power_Up{current_x, current_y, "resources/images/insta_kill.png", 0});
             break;
         default:
             break;
@@ -107,12 +115,11 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         {
             if (game_objects.at(i)->has_collided(game_objects.at(j)))
             {
-                game_objects.at(i)->handle_collision(game_objects.at(j));
-                game_objects.at(j)->handle_collision(game_objects.at(i));
+                game_objects.at(i)->handle_collision(game_objects.at(j), new_game_objects);
+                game_objects.at(j)->handle_collision(game_objects.at(i), new_game_objects);
             }
         }
     }
-
    
     // Update time related and create new objects
     for (Game_Object* game_object : game_objects)
@@ -126,17 +133,30 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         game_object->map_collision(map,new_game_objects);
     }
 
-
-
     // Delete game objects
     for (unsigned i { 0 }; i < game_objects.size();)
     {
         if (game_objects.at(i)->is_expired())
         { 
+            if (typeid(*game_objects.at(i)) == typeid(Melee))
+            {
+                score += 100.0;
+            }
+            else if (typeid(*game_objects.at(i)) == typeid(Range))
+            {
+                score += 200.0;
+            }
+            else if (typeid(*game_objects.at(i)) == typeid(Boss))
+            {
+                score += 500.0;
+            }
+            else if (typeid(*game_objects.at(i)) == typeid(Star))
+            {
+                score += 25.0;
+            }
             std::swap(game_objects.at(i), game_objects.back());
             delete game_objects.back();
             game_objects.pop_back();
-
         }
         else
         {
@@ -157,12 +177,17 @@ void Game::render(sf::RenderWindow& window)
     view.setCenter(player->get_position());
     window.setView(view);
 
+    // Map
     window.draw(map_sprite);
 
+    // Game_Object
     for (auto game_object : game_objects)
     {
         game_object->render(window);
     }
+
+    // HUD
+    player->render_hud(window);
 
     window.setView(window.getDefaultView());
     return;
@@ -176,8 +201,9 @@ void Game::get_next_state(std::stack<State*>& states)
     }
     if (player->has_won())
     {
+        sf::Time time1 = clock.getElapsedTime();
         states.pop();
-        states.push(new Hajscore {});
+        states.push(new New_hajscore {score - (int) time1.asSeconds() + 100*player->get_hp()});
     }
     if (player->is_dead())
     {

@@ -12,6 +12,7 @@ Projectile::Projectile(double const x, double const y, std::string const& filena
 : Dynamic(x, y, filename, angle)
 {
     radius = 20;
+    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
 void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
@@ -26,7 +27,7 @@ void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & obj
     }
 }
 
-void Projectile::handle_collision(Game_Object* game_object)
+void Projectile::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {
     if(typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Range) || typeid(*game_object) == typeid(Boss) ||typeid(*game_object) == typeid(Player))
     {
