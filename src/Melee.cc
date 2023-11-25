@@ -9,11 +9,14 @@
 #include <cmath>
 #include "Map.h"
 #include <iostream>
+#include "Data.h"
 
-Melee::Melee(double const x, double const y, std::string const& filename, 
+Melee::Melee(double const x, double const y, Data& game_data, 
              double const& theta, Player* p_ptr, Map const& map)
-: Enemy{x, y, filename, theta, 2, 0, p_ptr, map}
-{}
+: Enemy{x, y, game_data, theta, 2, 0, p_ptr, map}
+{
+    set_up_sprite(game_data.textures["melee"], sprite);
+}
 
 void Melee::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
 {

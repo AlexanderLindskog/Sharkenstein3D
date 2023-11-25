@@ -7,11 +7,12 @@
 
 #include "Mortal.h"
 #include "Weapon.h"
+#include "Data.h"
 
 class Player : public Mortal
 {
 public:
-    Player(double const, double const, std::string const&, double const&, std::vector<Game_Object*> &);
+    Player(double const, double const, Data&, double const&, std::vector<Game_Object*> &);
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;
     void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;

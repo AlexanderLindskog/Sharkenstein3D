@@ -4,6 +4,7 @@
 #include "Map.h"
 #include <string>
 #include <vector>
+#include "Data.h"
 
 #if !defined(RANGE)
 #define RANGE
@@ -11,7 +12,7 @@
 class Range : public Enemy
 {
 public:
-    Range(double const, double const, std::string const&, double const&, Player*, Map const&);
+    Range(double const, double const, Data&, double const&, Player*, Map const&);
     //virtual ~Range() = default;
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;

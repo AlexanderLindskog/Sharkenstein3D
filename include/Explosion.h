@@ -5,11 +5,12 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <vector>
+#include "Data.h"
 
 class Explosion : public Static
 {
 public:
-    Explosion(double const, double const, std::string const&, double const&);
+    Explosion(double const, double const, Data&, double const&);
     ~Explosion() = default;
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;

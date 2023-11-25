@@ -5,11 +5,12 @@
 #include <stack>
 
 #include "Weapon.h"
+#include "Data.h"
 
 class Rocket_Launcher : public Weapon
 {
 public:
-    Rocket_Launcher(Game_Object* const, std::string const&);
+    Rocket_Launcher(Game_Object* const, Data&);
 
     void update(sf::Time const&,
                 std::vector<Game_Object*>&) override;

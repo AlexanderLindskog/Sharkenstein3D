@@ -7,11 +7,12 @@
 #include "Map.h"
 #include <string>
 #include <vector>
+#include "Data.h"
 
 class Melee : public Enemy
 {
 public:
-    Melee(double const, double const, std::string const&, double const&, Player*, Map const&);
+    Melee(double const, double const, Data&, double const&, Player*, Map const&);
     //virtual ~Melee() = default;
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;

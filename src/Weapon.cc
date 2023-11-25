@@ -1,7 +1,7 @@
 #include "Weapon.h"
 #include "Game_Object.h"
+#include "Data.h"
 
-
-Weapon::Weapon(Game_Object* const init_player, std::string const& filename, float init_weapon_time)
-: Dynamic{init_player->get_position().x, init_player->get_position().y, filename, init_player->get_angle()}, player{init_player}, weapon_time{init_weapon_time}
+Weapon::Weapon(Game_Object* const init_player, Data& game_data, float init_weapon_time)
+: Dynamic{init_player->get_position().x, init_player->get_position().y, game_data, init_player->get_angle()}, player{init_player}, weapon_time{init_weapon_time}
 {}

@@ -3,10 +3,13 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include <iostream>
 
-Star::Star(double const x, double const y, std::string const& filename, double const& theta)
-: Static{x, y, filename, theta}
-{}
+Star::Star(double const x, double const y, Data& game_data, double const& theta)
+: Static{x, y, game_data, theta}
+{   
+    set_up_sprite(game_data.textures["star"], sprite);
+}
 
 void Star::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
 {

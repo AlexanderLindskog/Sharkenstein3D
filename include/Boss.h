@@ -7,11 +7,12 @@
 #include <vector>
 #include "Map.h"
 #include "Player.h"
+#include "Data.h"
 
 class Boss : public Enemy
 {
 public:
-    Boss(double const, double const, std::string const&, double const&, Player*, Map const&);
+    Boss(double const, double const, Data&, double const&, Player*, Map const&);
     //virtual ~Boss() = default;
 
     void update(sf::Time const&, std::vector<Game_Object*> &) override;

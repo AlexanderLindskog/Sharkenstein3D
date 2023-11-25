@@ -8,7 +8,7 @@
 class Star : public Static
 {
 public:
-    Star(double const, double const, std::string const&, double const&);
+    Star(double const, double const, Data&, double const&);
     ~Star() = default;
 
     void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;

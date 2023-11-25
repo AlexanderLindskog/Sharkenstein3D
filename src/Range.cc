@@ -6,11 +6,14 @@
 #include "Projectile.h"
 #include <cmath>
 #include <vector>
+#include "Data.h"
 
-Range::Range(double const x, double const y, std::string const& filename,
+Range::Range(double const x, double const y, Data& game_data,
             double const& theta, Player* p_ptr, Map const& map)
-: Enemy{x, y, filename, theta, 2, 0, p_ptr, map}
-{}
+: Enemy{x, y, game_data, theta, 2, 0, p_ptr, map}
+{
+    set_up_sprite(game_data.textures["range"], sprite);
+}
 
 
 void Range::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
@@ -44,7 +47,7 @@ void Range::use_weapon(std::vector<Game_Object*> & object_vector)
         offset.y = 2 * radius * sin(angle * M_PI / 180 + M_PI_2);
         offset += position_vec;
 
-        Game_Object* projectile = new Projectile{offset.x, offset.y, "resources/images/missile.png", angle + 90};
+        Game_Object* projectile = new Projectile{offset.x, offset.y, game_data, angle + 90};
         object_vector.push_back(projectile);
         
         weapon_cooldown = 1;

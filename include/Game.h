@@ -11,6 +11,7 @@
 #include "Map.h"
 #include "State.h"
 #include "Player.h"
+#include "Data.h"
 
 class Game : public State
 {
@@ -25,8 +26,9 @@ public:
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<State*>&) override;
     void load_textures();
+
 private:
-    std::map<std::string,sf::Texture> textures;
+    Data game_data;
     Map map;
     Player* player;
     std::vector<Game_Object*> game_objects;

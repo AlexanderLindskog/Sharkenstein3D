@@ -8,11 +8,12 @@
 #include <string>
 #include <iostream>
 #include "Chainpowerup.h"
+#include "Data.h"
 
 
-Enemy::Enemy(double const x, double const y, std::string const& filename,double const& theta,
+Enemy::Enemy(double const x, double const y, Data& game_data, double const& theta,
              int init_hp, double invincibility, Player* p_ptr, Map const& map)
-: Mortal{x, y, filename, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
+: Mortal{x, y, game_data, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
 {}
 
 void Enemy::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & game_objects)

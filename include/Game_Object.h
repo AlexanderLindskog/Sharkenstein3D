@@ -5,11 +5,12 @@
 #include <string>
 #include <vector>
 #include "Map.h"
+#include "Data.h"
 
 class Game_Object
 {
 public:
-    Game_Object(double const, double const, std::string const&, double const&);
+    Game_Object(double const, double const, Data&, double const&);
     virtual ~Game_Object() = default;
 
     virtual double get_angle();
@@ -21,6 +22,7 @@ public:
     virtual double get_radius();
     virtual bool is_expired() const;
     virtual void map_collision(Map& map, std::vector<Game_Object*> &);
+    virtual void set_up_sprite(sf::Texture&, sf::Sprite&, float = 1);
 
 protected:
     sf::Sprite sprite;
@@ -29,6 +31,7 @@ protected:
     float angle;
     float radius;
     bool expired;
+    Data game_data;
 };
 
 #endif

@@ -1,7 +1,7 @@
 #include "Chainsaw.h"
 
-Chainsaw::Chainsaw(Game_Object* const player, std::string const& filename)
-: Weapon{player, filename}, duration{20}
+Chainsaw::Chainsaw(Game_Object* const player, Data& game_data)
+: Weapon{player, game_data}, duration{20}
 {}
 
 void Chainsaw::handle_collision(Game_Object* const)

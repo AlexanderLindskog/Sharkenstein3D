@@ -14,11 +14,13 @@
 #include "Rocket_Launcher.h"
 #include "Power_Up.h"
 #include "Chainpowerup.h"
+#include "Data.h"
 
-Player::Player(double const x, double const y, std::string const& filename, double const& theta, std::vector<Game_Object*>& game_objects)
-: Mortal{x, y, filename, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
+Player::Player(double const x, double const y, Data& game_data, double const& theta, std::vector<Game_Object*>& game_objects)
+: Mortal{x, y, game_data, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
 {
-    weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+    set_up_sprite(game_data.textures["player"], sprite);
+    weapon = new Rocket_Launcher{this, game_data};
     game_objects.push_back(weapon);
 }
 
@@ -43,7 +45,7 @@ void Player::handle_collision(Game_Object* game_object, std::vector<Game_Object*
     if (typeid(*game_object) == typeid(Power_Up))
     {
         weapon->set_expired();
-        weapon = new Chainpowerup{this, "resources/images/chainsaw.png"};
+        weapon = new Chainpowerup{this, game_data};
         object_vector.push_back(weapon);
     }
 }
@@ -72,15 +74,16 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     // Creates something when all stars is collected?
     if (stars_left == 0)
     {
-        Star* final_star = new Star{6656, 1536, "resources/images/grand_star.png", 0};
+        Star* final_star = new Star{6656, 1536, game_data, 0};
         object_vector.push_back(final_star);
         stars_left = -1;
     } 
 
     // Return to default weapon if current is expired
     if (weapon == nullptr || weapon->is_expired())
-    {
-        weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+    {   
+        std::cout << "nytt vapen" << std::endl;
+        weapon = new Rocket_Launcher{this, game_data};
         object_vector.push_back(weapon);
     }
 }

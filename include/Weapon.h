@@ -6,11 +6,12 @@
 
 #include "Game_Object.h"
 #include "Dynamic.h"
+#include "Data.h"
 
 class Weapon : public Dynamic
 {
 public:
-    Weapon(Game_Object* const, std::string const&, float);
+    Weapon(Game_Object* const, Data&, float);
     virtual void set_expired() = 0;
     
 protected:

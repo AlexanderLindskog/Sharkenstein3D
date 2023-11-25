@@ -23,13 +23,15 @@
 #include "Chainpowerup.h"
 #include "Range.h"
 #include "Boss.h"
+#include "Data.h"
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
 
-
-Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, score{}, clock{}, map_texture{}
-{
+Game::Game() :  State{}, map{game_data.textures}, player{}, game_objects{}, 
+                view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
+                score{}, clock{}, map_texture{}, game_data{}
+{   
     load_textures();
     view.zoom(2.f);
 
@@ -38,7 +40,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = new Player{0, 0, "resources/images/shooter.png", 0, game_objects};
+    player = new Player{0, 0, game_data, 0, game_objects};
     game_objects.push_back(player);
 
     for (Map_Tile* & map_tile : map.map_tiles)
@@ -50,19 +52,19 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         {
         case '2':
             // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(new Star{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0});
+            game_objects.push_back(new Star{static_cast<double>(current_x), static_cast<double>(current_y), game_data, 0});
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map});
+            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), game_data, 0, player, map});
             break;
         case '5':
             // lägg in range på platser där det står 5
-            game_objects.push_back(new Range{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
+            game_objects.push_back(new Range{static_cast<double>(current_x), static_cast<double>(current_y), game_data, 0, player, map});
             break;
         case '6':
             // lägg in range på platser där det står 5
-            game_objects.push_back(new Boss{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
+            game_objects.push_back(new Boss{static_cast<double>(current_x), static_cast<double>(current_y), game_data, 0, player, map});
             break;
         case '4':
             // lägg till spelare på platser där det står 4
@@ -70,7 +72,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case 'C':
             // lägg in powerup på plater där det står C
-            game_objects.push_back(new Power_Up{current_x, current_y, "resources/images/insta_kill.png", 0});
+            game_objects.push_back(new Power_Up{current_x, current_y, game_data, 0});
             break;
         default:
             break;
@@ -106,7 +108,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     std::vector<Game_Object*> new_game_objects {};
 
     //FPS-counter
-    std::cout << 1 / t_delta.asSeconds() << std::endl;
+    //std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -214,6 +216,15 @@ void Game::get_next_state(std::stack<State*>& states)
 
 void Game::load_textures()
 {
-    textures["cobble"].loadFromFile("resources/images/cobblestone.png");
-    textures["brick"].loadFromFile("resources/images/bricks.png");
+    game_data.textures["cobble"].loadFromFile("resources/images/cobblestone.png");
+    game_data.textures["brick"].loadFromFile("resources/images/bricks.png");
+    game_data.textures["player"].loadFromFile("resources/images/shooter.png");
+    game_data.textures["explosion"].loadFromFile("resources/images/explosion.png");
+    game_data.textures["star"].loadFromFile("resources/images/star.png");
+    game_data.textures["melee"].loadFromFile("resources/images/shark.png");
+    game_data.textures["range"].loadFromFile("resources/images/range.png");
+    game_data.textures["boss"].loadFromFile("resources/images/stifler_square.png");
+    game_data.textures["projectile"].loadFromFile("resources/images/missile.png");
+    game_data.textures["rocket_launcher"].loadFromFile("resources/images/rocket_launcher.png");
+
 }
