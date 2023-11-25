@@ -38,7 +38,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = new Player{0, 0, "resources/images/shooter.png", 0, game_objects};
+    player = std::make_shared(Player{0, 0, "resources/images/shooter.png", 0, game_objects});
     game_objects.push_back(player);
 
     for (Map_Tile* & map_tile : map.map_tiles)

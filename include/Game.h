@@ -29,7 +29,7 @@ private:
     std::map<std::string,sf::Texture> textures;
     Map map;
     Player* player;
-    std::vector<Game_Object*> game_objects;
+    std::vector<std::shared_ptr<Game_Object>> game_objects;
     sf::View view;
     int score;
     sf::Clock clock;
