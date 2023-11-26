@@ -8,14 +8,15 @@
 #include <string>
 #include <iostream>
 #include "Chainpowerup.h"
+#include <memory>
 
 
 Enemy::Enemy(double const x, double const y, std::string const& filename,double const& theta,
-             int init_hp, double invincibility, Player* p_ptr, Map const& map)
+             int init_hp, double invincibility, std::shared_ptr<Player> const& p_ptr, Map const& map)
 : Mortal{x, y, filename, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
 {}
 
-void Enemy::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & game_objects)
+void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
     
     if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
@@ -45,14 +46,15 @@ void Enemy::set_angle(sf::Vector2f const& vec)
     }
 }
 
-int Enemy::search(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
+int Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
-    sf::Vector2f distance_vec {player_ptr->get_position() - position_vec};
+    std::shared_ptr<Player> player = player_ptr.lock();
+    sf::Vector2f distance_vec {player->get_position() - position_vec};
     float distance_vec_lenght {static_cast<float>(sqrt(pow(distance_vec.x, 2) + pow(distance_vec.y, 2)))};
     
     
-    int player_row { static_cast<int>(std::floor(player_ptr->get_position().x / (64*4)))};
-    int player_col { static_cast<int>(std::floor(player_ptr->get_position().y / (64*4)))};
+    int player_row { static_cast<int>(std::floor(player->get_position().x / (64*4)))};
+    int player_col { static_cast<int>(std::floor(player->get_position().y / (64*4)))};
 
     int shark_row { static_cast<int>(std::floor(position_vec.x / (64*4)))};
     int shark_col { static_cast<int>(std::floor(position_vec.y / (64*4)))};

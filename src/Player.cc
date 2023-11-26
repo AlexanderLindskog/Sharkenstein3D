@@ -5,6 +5,7 @@
 #include <cmath>
 #include <vector>
 #include <typeinfo>
+#include <memory>
 
 #include "Melee.h"
 #include "Star.h"
@@ -15,14 +16,24 @@
 #include "Power_Up.h"
 #include "Chainpowerup.h"
 
-Player::Player(double const x, double const y, std::string const& filename, double const& theta, std::vector<Game_Object*>& game_objects)
+Player::Player(double const x, double const y, std::string const& filename, double const theta)
 : Mortal{x, y, filename, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
+{}
+
+void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
-    weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+    std::shared_ptr<Game_Object> player_shared = shared_from_this();
+    
+    if (!player_shared)
+    {
+        throw std::runtime_error("Attempted to use a null shared_ptr.");
+    }
+    
+    weapon = std::make_shared<Rocket_Launcher>(player_shared, "resources/images/rocket_launcher.png");
     game_objects.push_back(weapon);
 }
 
-void Player::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
+void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
     {
@@ -43,12 +54,12 @@ void Player::handle_collision(Game_Object* game_object, std::vector<Game_Object*
     if (typeid(*game_object) == typeid(Power_Up))
     {
         weapon->set_expired();
-        weapon = new Chainpowerup{this, "resources/images/chainsaw.png"};
+        weapon = std::make_shared<Chainpowerup>(shared_from_this(), "resources/images/chainsaw.png");
         object_vector.push_back(weapon);
     }
 }
 
-void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
+void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     // Rotation
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
@@ -72,15 +83,14 @@ void Player::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_
     // Creates something when all stars is collected?
     if (stars_left == 0)
     {
-        Star* final_star = new Star{6656, 1536, "resources/images/grand_star.png", 0};
-        object_vector.push_back(final_star);
+        object_vector.push_back(std::make_shared<Star>(6656, 1536, "resources/images/grand_star.png", 0));
         stars_left = -1;
     } 
 
     // Return to default weapon if current is expired
-    if (weapon == nullptr || weapon->is_expired())
+    if (weapon->is_expired())
     {
-        weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+        weapon = std::make_shared<Rocket_Launcher>(shared_from_this(), "resources/images/rocket_launcher.png");
         object_vector.push_back(weapon);
     }
 }
@@ -91,7 +101,7 @@ void Player::set_position(double const x, double const y)
     position_vec.y = y;
 }
 
-void Player::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
+void Player::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {   
     
     if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)

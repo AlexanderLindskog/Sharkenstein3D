@@ -38,10 +38,12 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = new Player{0, 0, "resources/images/shooter.png", 0, game_objects};
+    player = std::make_shared<Player>(0, 0, "resources/images/shooter.png", 0);
     game_objects.push_back(player);
+    player->init_weapon(game_objects);
 
-    for (Map_Tile* & map_tile : map.map_tiles)
+    // Spawn Game_Objects from Map
+    for (auto const& map_tile : map.map_tiles)
     {   
         int current_x = (map_tile -> x)*4*64 + 2*64;
         int current_y = (map_tile -> y)*4*64 + 2*64;
@@ -50,19 +52,19 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         {
         case '2':
             // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(new Star{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0});
+            game_objects.push_back(std::make_shared<Star>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0));
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(new Melee{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map});
+            game_objects.push_back(std::make_shared<Melee>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map));
             break;
         case '5':
             // lägg in range på platser där det står 5
-            game_objects.push_back(new Range{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
+            game_objects.push_back(std::make_shared<Range>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map));
             break;
         case '6':
             // lägg in range på platser där det står 5
-            game_objects.push_back(new Boss{static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map});
+            game_objects.push_back(std::make_shared<Boss>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map));
             break;
         case '4':
             // lägg till spelare på platser där det står 4
@@ -70,7 +72,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case 'C':
             // lägg in powerup på plater där det står C
-            game_objects.push_back(new Power_Up{current_x, current_y, "resources/images/insta_kill.png", 0});
+            game_objects.push_back(std::make_shared<Power_Up>(current_x, current_y, "resources/images/insta_kill.png", 0));
             break;
         default:
             break;
@@ -86,14 +88,14 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
     }
     std::cout << map_size_x << ' ' << map_size_y << std::endl;
 
+    // Make Map_Tiles a single sprite
     map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
-    for (Map_Tile* & map_tile : map.map_tiles)
+    for (auto const& map_tile : map.map_tiles)
     {
         map_texture.draw(map_tile->sprite);
     }
     map_texture.display();
     map_sprite.setTexture(map_texture.getTexture());
-    
 }
 
 void Game::handle(sf::Event const& event)
@@ -103,7 +105,7 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
-    std::vector<Game_Object*> new_game_objects {};
+    std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
 
     //FPS-counter
     std::cout << 1 / t_delta.asSeconds() << std::endl;
@@ -113,16 +115,16 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         for (unsigned j { i + 1 }; j < game_objects.size(); ++j)
         {
-            if (game_objects.at(i)->has_collided(game_objects.at(j)))
+            if (game_objects.at(i)->has_collided(game_objects.at(j).get()))
             {
-                game_objects.at(i)->handle_collision(game_objects.at(j), new_game_objects);
-                game_objects.at(j)->handle_collision(game_objects.at(i), new_game_objects);
+                game_objects.at(i)->handle_collision(game_objects.at(j).get(), new_game_objects);
+                game_objects.at(j)->handle_collision(game_objects.at(i).get(), new_game_objects);
             }
         }
     }
    
     // Update time related and create new objects
-    for (Game_Object* game_object : game_objects)
+    for (auto game_object : game_objects)
     {
         game_object->update(t_delta, new_game_objects);
     }
@@ -130,7 +132,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     // Check and handle collision with walls
     for (auto game_object : game_objects)
     {
-        game_object->map_collision(map,new_game_objects);
+        game_object->map_collision(map, new_game_objects);
     }
 
     // Delete game objects
@@ -155,7 +157,6 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
                 score += 25.0;
             }
             std::swap(game_objects.at(i), game_objects.back());
-            delete game_objects.back();
             game_objects.pop_back();
         }
         else
@@ -193,7 +194,7 @@ void Game::render(sf::RenderWindow& window)
     return;
 }
 
-void Game::get_next_state(std::stack<State*>& states)
+void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
@@ -203,12 +204,12 @@ void Game::get_next_state(std::stack<State*>& states)
     {
         sf::Time time1 = clock.getElapsedTime();
         states.pop();
-        states.push(new New_hajscore {score - (int) time1.asSeconds() + 100*player->get_hp()});
+        states.push(std::make_shared<New_hajscore>(score - (int) time1.asSeconds() + 100*player->get_hp()));
     }
     if (player->is_dead())
     {
         states.pop();
-        states.push(new Hajscore {});
+        states.push(std::make_shared<Hajscore>());
     }
 }
 

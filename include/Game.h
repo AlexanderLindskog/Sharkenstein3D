@@ -23,13 +23,13 @@ public:
     void handle(sf::Event const&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
-    void get_next_state(std::stack<State*>&) override;
+    void get_next_state(std::stack<std::shared_ptr<State>>&) override;
     void load_textures();
 private:
     std::map<std::string,sf::Texture> textures;
     Map map;
-    Player* player;
-    std::vector<Game_Object*> game_objects;
+    std::shared_ptr<Player> player;
+    std::vector<std::shared_ptr<Game_Object>> game_objects;
     sf::View view;
     int score;
     sf::Clock clock;
