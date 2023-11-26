@@ -8,6 +8,7 @@
 #include "Game.h"
 #include <unordered_map>
 #include <stack>
+#include <memory>
 
 Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true},
@@ -17,16 +18,7 @@ Program::Program(unsigned const screenw, unsigned const screenh) :
 {
     sf::Vector2i origin {0, 0};
     window.setPosition(origin);
-    states.push(new Main_Menu{});
-}
-
-Program::~Program()
-{
-    while ( !states.empty() )
-    {
-        delete states.top();
-        states.pop();
-    }
+    states.push(std::make_shared<Main_Menu>());
 }
 
 void Program::start()
@@ -45,17 +37,14 @@ void Program::start()
     music.setLoop(true);
     bool change_state {false};
     std::string state_now = "Main_Menu";
-    std::stack<State*> state_now_stack;
+    std::stack<std::shared_ptr<State>> state_now_stack;
     state_now_stack.push(states.top());
-
-
-    
 
     while (prog_is_running)
     {
         // handle delen
         sf::Event event {};
-        State* active_state = states.top();
+        std::shared_ptr<State> active_state = states.top();
 
         while ( window.pollEvent(event) )
         {
@@ -109,5 +98,3 @@ void Program::start()
         active_state ->get_next_state(states);
     }
 }
-
-

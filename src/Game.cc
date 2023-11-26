@@ -192,7 +192,7 @@ void Game::render(sf::RenderWindow& window)
     return;
 }
 
-void Game::get_next_state(std::stack<State*>& states)
+void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
@@ -202,12 +202,12 @@ void Game::get_next_state(std::stack<State*>& states)
     {
         sf::Time time1 = clock.getElapsedTime();
         states.pop();
-        states.push(new New_hajscore {score - (int) time1.asSeconds() + 100*player->get_hp()});
+        states.push(std::make_shared<New_hajscore>(score - (int) time1.asSeconds() + 100*player->get_hp()));
     }
     if (player->is_dead())
     {
         states.pop();
-        states.push(new Hajscore {});
+        states.push(std::make_shared<Hajscore>());
     }
 }
 
