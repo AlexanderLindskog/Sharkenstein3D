@@ -12,7 +12,7 @@
 class Enemy : public Mortal
 {
 public:
-    Enemy(double const, double const, std::string const&, double const&, int, double, Player*, Map const &);
+    Enemy(double const, double const, std::string const&, double const&, int, double, std::shared_ptr<Player> const&, Map const &);
     virtual ~Enemy() = default;
 
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
@@ -23,7 +23,7 @@ public:
     virtual void set_angle(sf::Vector2f const&);
     virtual void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) = 0;
 protected:
-    Player* player_ptr;
+    std::weak_ptr<Player> player_ptr;
     Map map;
     double weapon_cooldown = 1;
 };

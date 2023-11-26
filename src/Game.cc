@@ -55,15 +55,15 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(std::make_shared<Melee>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player.get(), map));
+            game_objects.push_back(std::make_shared<Melee>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map));
             break;
         case '5':
             // lägg in range på platser där det står 5
-            game_objects.push_back(std::make_shared<Range>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player.get(), map));
+            game_objects.push_back(std::make_shared<Range>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map));
             break;
         case '6':
             // lägg in range på platser där det står 5
-            game_objects.push_back(std::make_shared<Boss>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player.get(), map));
+            game_objects.push_back(std::make_shared<Boss>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map));
             break;
         case '4':
             // lägg till spelare på platser där det står 4

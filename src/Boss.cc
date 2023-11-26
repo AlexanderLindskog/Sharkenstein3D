@@ -10,7 +10,7 @@
 #include <iostream>
 
 Boss::Boss(double const x, double const y, std::string const& filename,
-           double const& theta, Player* p_ptr, Map const& map)
+           double const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
 : Enemy{x, y, filename, theta, 10, 0, p_ptr, map}, speed{200}
 {}
 
