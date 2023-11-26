@@ -8,6 +8,7 @@
 #include <string>
 #include <iostream>
 #include "Chainpowerup.h"
+#include <memory>
 
 
 Enemy::Enemy(double const x, double const y, std::string const& filename,double const& theta,
@@ -15,7 +16,7 @@ Enemy::Enemy(double const x, double const y, std::string const& filename,double 
 : Mortal{x, y, filename, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
 {}
 
-void Enemy::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & game_objects)
+void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
     
     if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
@@ -45,7 +46,7 @@ void Enemy::set_angle(sf::Vector2f const& vec)
     }
 }
 
-int Enemy::search(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
+int Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     sf::Vector2f distance_vec {player_ptr->get_position() - position_vec};
     float distance_vec_lenght {static_cast<float>(sqrt(pow(distance_vec.x, 2) + pow(distance_vec.y, 2)))};

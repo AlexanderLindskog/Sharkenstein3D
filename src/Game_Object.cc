@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <memory>
 
 Game_Object::Game_Object(double const x, double const y, std::string const& filename, double const& theta)
 : position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}
@@ -17,7 +18,7 @@ Game_Object::Game_Object(double const x, double const y, std::string const& file
     sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
-void Game_Object::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & game_objects)
+void Game_Object::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {}
 
 void Game_Object::render(sf::RenderWindow & window)
@@ -55,7 +56,7 @@ bool Game_Object::is_expired() const
     return expired;
 }
 
-void Game_Object::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
+void Game_Object::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
     return;
 }
