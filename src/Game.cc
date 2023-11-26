@@ -42,7 +42,8 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
     game_objects.push_back(player);
     player->init_weapon(game_objects);
 
-    for (Map_Tile* & map_tile : map.map_tiles)
+    // Spawn Game_Objects from Map
+    for (auto const& map_tile : map.map_tiles)
     {   
         int current_x = (map_tile -> x)*4*64 + 2*64;
         int current_y = (map_tile -> y)*4*64 + 2*64;
@@ -87,8 +88,9 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
     }
     std::cout << map_size_x << ' ' << map_size_y << std::endl;
 
+    // Make Map_Tiles a single sprite
     map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
-    for (Map_Tile* & map_tile : map.map_tiles)
+    for (auto const& map_tile : map.map_tiles)
     {
         map_texture.draw(map_tile->sprite);
     }

@@ -17,7 +17,7 @@ Map::Map(std::map<std::string,sf::Texture>& textures) : map_tiles{}, col_nr{}, r
         col_nr = 0;
         for (char& c : line)
         {   
-            map_tiles.push_back(new Map_Tile {col_nr, row_nr, c, textures});
+            map_tiles.push_back(std::make_shared<Map_Tile>(col_nr, row_nr, c, textures));
             ++col_nr;
         } 
         ++row_nr;
