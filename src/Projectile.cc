@@ -8,12 +8,13 @@
 #include "Player.h"
 #include "Boss.h"
 #include "Range.h"
+#include "Data.h"
 
-Projectile::Projectile(float const x, float const y, std::string const& filename, float const& angle)
-: Dynamic(x, y, filename, angle)
+Projectile::Projectile(float const x, float const y, Data& game_data, float const& angle)
+: Dynamic(x, y, game_data, angle)
 {
+    set_up_sprite(game_data.textures["projectile"]);
     radius = 20;
-    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
 void Projectile::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
@@ -27,7 +28,7 @@ void Projectile::handle_collision(Game_Object* game_object, std::vector<std::sha
     if(typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Range) || typeid(*game_object) == typeid(Boss) ||typeid(*game_object) == typeid(Player))
     {
         expired = true;
-        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, "resources/images/explosion.png", 0));
+        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, game_data, 0));
     }
 }
 
@@ -36,6 +37,6 @@ void Projectile::map_collision(Map& map, std::vector<std::shared_ptr<Game_Object
     if( map.has_collided(get_position().x, get_position().y, get_radius() ) == true)
     {   
         expired = true;
-        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, "resources/images/explosion.png", 0));
+        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, game_data, 0));
     }
 }

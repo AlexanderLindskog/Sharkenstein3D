@@ -5,11 +5,13 @@
 #include "Rocket_Launcher.h"
 #include "Weapon.h"
 #include "Projectile.h"
+#include "Data.h"
+#include <iostream>
 
-Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, std::string const& filename)
-: Weapon{init_player, filename, 0.5}
+Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, Data& game_data)
+: Weapon{init_player, game_data, 0.5}
 {
-    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    set_up_sprite(game_data.textures["rocket_launcher"]);
 }
 
 void Rocket_Launcher::set_expired()
@@ -40,7 +42,7 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
         sf::Vector2f projectile_offset {position_vec};
         projectile_offset.x += 2 * radius * cos(angle * M_PI / 180);
         projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
-        game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, "resources/images/missile.png", angle));
+        game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, angle));
         
         weapon_time = 0.5;
     }

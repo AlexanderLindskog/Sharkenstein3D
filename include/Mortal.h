@@ -5,11 +5,12 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include "Data.h"
 
 class Mortal : public Dynamic
 {
 public:
-    Mortal(float const, float const, std::string const&, float const&, int, float);
+    Mortal(float const, float const, Data&, float const&, int, float);
     virtual ~Mortal() = default;
 
 protected:

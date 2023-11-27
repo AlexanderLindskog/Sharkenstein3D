@@ -3,19 +3,21 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include "Data.h"
+#include <iostream>
 #include <memory>
 
-Game_Object::Game_Object(float const x, float const y, std::string const& filename, float const& theta)
-: position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}
+Game_Object::Game_Object(float const x, float const y, Data& game_data, float const& theta)
+: position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}, game_data{game_data}
+{}
+
+void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
 {
-    if (!texture.sf::Texture::loadFromFile(filename))
-    {
-        throw std::logic_error("Could not load texture");
-    }   
-    sprite.sf::Sprite::setTexture(texture);
-    sprite.sf::Sprite::setPosition(position_vec);
-    sprite.setScale((radius * 2) / texture.getSize().x, (radius * 2) / texture.getSize().y);
-    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    sprite.setTexture(texture);
+    sprite.setPosition(position_vec);
+    sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
+    sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    return;
 }
 
 void Game_Object::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)

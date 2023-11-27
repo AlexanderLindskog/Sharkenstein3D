@@ -7,11 +7,12 @@
 #include <vector>
 #include "Map.h"
 #include "Player.h"
+#include "Data.h"
 
 class Boss : public Enemy
 {
 public:
-    Boss(float const, float const, std::string const&, float const&, std::shared_ptr<Player> const&, Map const&);
+    Boss(float const, float const, Data&, float const&, std::shared_ptr<Player> const&, Map const&);
     ~Boss() = default;
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;

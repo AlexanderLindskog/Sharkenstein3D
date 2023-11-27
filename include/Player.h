@@ -8,11 +8,12 @@
 
 #include "Mortal.h"
 #include "Weapon.h"
+#include "Data.h"
 
 class Player : public Mortal, public std::enable_shared_from_this<Player>
 {
 public:
-    Player(float const, float const, std::string const&, float const);
+    Player(float const, float const, Data&, float const);
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
     void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;

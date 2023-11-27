@@ -7,12 +7,13 @@
 #include "Mortal.h"
 #include "Player.h"
 #include "Map.h"
+#include "Data.h"
 
 
 class Enemy : public Mortal
 {
 public:
-    Enemy(float const, float const, std::string const&, float const&, int, float, std::shared_ptr<Player> const&, Map const &);
+    Enemy(float const, float const, Data&, float const&, int, float, std::shared_ptr<Player> const&, Map const &);
     virtual ~Enemy() = default;
 
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;

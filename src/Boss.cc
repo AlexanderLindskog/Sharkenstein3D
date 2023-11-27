@@ -8,11 +8,14 @@
 #include "Map.h"
 #include <cmath>
 #include <iostream>
+#include "Data.h"
 
-Boss::Boss(float const x, float const y, std::string const& filename,
+Boss::Boss(float const x, float const y, Data& game_data,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
-: Enemy{x, y, filename, theta, 10, 0, p_ptr, map}, speed{200}
-{}
+: Enemy{x, y, game_data, theta, 10, 0, p_ptr, map}, speed{200}
+{
+    set_up_sprite(game_data.textures["boss"]);
+}
 
 void Boss::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
@@ -76,7 +79,7 @@ void Boss::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)
             offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180 + M_PI_2);
             offset += position_vec;
 
-            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, "resources/images/missile.png", angle + 90 + i * 15));
+            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, angle + 90 + i * 15));
         }
         
         weapon_cooldown = 1;

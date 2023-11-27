@@ -5,7 +5,7 @@
 #include <string>
 #include <cmath>
 
-Map::Map(std::map<std::string,sf::Texture>& textures) : map_tiles{}, col_nr{}, row_nr{0}
+Map::Map(std::map<std::string,sf::Texture>& textures) : map_tiles{}, col_nr{}, row_nr{}
 {
     std::fstream map_file {};
     std::string line {};

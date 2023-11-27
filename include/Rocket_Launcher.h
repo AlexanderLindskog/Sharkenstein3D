@@ -6,11 +6,12 @@
 #include <memory>
 
 #include "Weapon.h"
+#include "Data.h"
 
 class Rocket_Launcher : public Weapon
 {
 public:
-    Rocket_Launcher(std::shared_ptr<Game_Object> const&, std::string const&);
+    Rocket_Launcher(std::shared_ptr<Game_Object> const&, Data&);
     ~Rocket_Launcher() = default;
 
     void update(sf::Time const&,

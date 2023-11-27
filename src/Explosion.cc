@@ -3,10 +3,12 @@
 #include <SFML/Audio.hpp>
 #include <string>
 #include <vector>
+#include "Data.h"
 
-Explosion::Explosion(float const x, float const y, std::string const& filename, float const& theta)
-: Static{x, y, filename, theta}
+Explosion::Explosion(float const x, float const y, Data& game_data, float const& theta)
+: Static{x, y, game_data, theta}
 {
+    set_up_sprite(game_data.textures["explosion"]);
     if (!explosion_buffer.loadFromFile("resources/explosion2.ogg"))
     {
         throw std::logic_error("Could not load exlposion.ogg");

@@ -8,10 +8,10 @@
 #include <iostream>
 #include <memory>
 
-Chainpowerup::Chainpowerup(std::shared_ptr<Game_Object> const& init_player, std::string const& filename)
-: Weapon{init_player, filename, 20}
+Chainpowerup::Chainpowerup(std::shared_ptr<Game_Object> const& init_player, Data& game_data)
+: Weapon{init_player, game_data, 20}
 {
-    sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    //sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
 void Chainpowerup::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)

@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include "Data.h"
 
 #ifndef DYNAMIC_H
 #define DYNAMIC_H
@@ -9,7 +10,7 @@
 class Dynamic : public Game_Object
 {
 public:
-    Dynamic(float const, float const, std::string const&, float const&);
+    Dynamic(float const, float const, Data&, float const&);
     virtual ~Dynamic() = default;
 
 protected:
