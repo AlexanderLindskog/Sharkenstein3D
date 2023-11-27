@@ -6,3 +6,4 @@ objdir/*
 .vscode/*
 *.ghc
 *.d
+resources/hajscore.csv

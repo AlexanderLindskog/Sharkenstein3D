@@ -99,7 +99,7 @@ void Hajscore::render(sf::RenderWindow& window)
     */
 }
 
-void Hajscore::get_next_state(std::stack<State*>& states)
+void Hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
