@@ -15,6 +15,7 @@ public:
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
 private:
+    Button you_died;
     Button restart_game;
     Button main_menu;
 };
