@@ -9,8 +9,7 @@ public:
     Button(sf::Vector2f, sf::Vector2f, std::string);
     
     void render(sf::RenderWindow&) const;
-    bool check_click(sf::Vector2f const&) const;
-    void press();
+    void handle_click(sf::Vector2f const&);
     bool is_pressed();
 private:
     sf::Texture texture;

@@ -11,7 +11,8 @@
 #include <sstream>
 
 Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
-: State {"offspring.ogg"}, incoming_score {init_incomingscore}, new_name {init_new_name}
+: State {"offspring.ogg"}, hajscores{}, font{}, score_text{},
+  incoming_score {init_incomingscore}, new_name {init_new_name}
 {
     Hajscore::load_data();
     Hajscore::load_text();
@@ -50,7 +51,8 @@ Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
 }
 
 Hajscore::Hajscore()
-: State {"offspring.ogg"}, incoming_score {-1}, new_name {""}
+: State {"offspring.ogg"}, hajscores{}, font{}, score_text{},
+  incoming_score {-1}, new_name {""}
 {
     Hajscore::load_data();
     Hajscore::load_text();

@@ -11,6 +11,9 @@
 #include "Weapon.h"
 #include "Data.h"
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wnon-virtual-dtor"  // Remove warning from enable_shared_from_this
+
 class Player : public Mortal, public std::enable_shared_from_this<Player>
 {
 public:
@@ -33,5 +36,7 @@ protected:
     bool won_game;
     Map map;
 };
+
+#pragma GCC diagnostic pop
 
 #endif

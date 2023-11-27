@@ -24,7 +24,7 @@ GAME_OBJECTS = Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Pla
 
 MAP = Map.o Map_Tile.o
 
-STATES = Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o New_hajscore.o
+STATES = Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o New_hajscore.o Game_Over.o
 
 MAIN = $(addprefix $(OBJDIR)/, main.o  $(GAME_OBJECTS) $(MAP) $(STATES))
 

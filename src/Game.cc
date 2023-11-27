@@ -24,14 +24,15 @@
 #include "Range.h"
 #include "Boss.h"
 #include "Data.h"
-
+#include "Game_Over.h"
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
 
-Game::Game() :  State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
-                view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
-                score{}, clock{}, map_texture{}
+Game::Game()
+: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
+  view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
+  score{}, clock{}, map_texture{}, map_sprite{}
 {   
     load_textures();
     view.zoom(2.f);
@@ -214,7 +215,7 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
     if (player->is_dead())
     {
         states.pop();
-        states.push(std::make_shared<Hajscore>());
+        states.push(std::make_shared<Game_Over>());
     }
 }
 
