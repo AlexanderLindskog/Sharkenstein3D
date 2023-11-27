@@ -9,7 +9,7 @@
 #include <iostream>
 
 Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, Data& game_data)
-: Weapon{player, game_data, 0.5}
+: Weapon{init_player, game_data, 0.5}
 {
     set_up_sprite(game_data.textures["rocket_launcher"]);
 }

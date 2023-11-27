@@ -9,7 +9,7 @@
 #include <memory>
 
 Chainpowerup::Chainpowerup(std::shared_ptr<Game_Object> const& init_player, Data& game_data)
-: Weapon{player, game_data, 20}
+: Weapon{init_player, game_data, 20}
 {
     //sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
