@@ -22,16 +22,15 @@ public:
     virtual double get_radius();
     virtual bool is_expired() const;
     virtual void map_collision(Map& map, std::vector<Game_Object*> &);
-    virtual void set_up_sprite(sf::Texture&, sf::Sprite&, float = 1);
+    virtual void set_up_sprite(sf::Texture&, float = 1);
 
 protected:
     sf::Sprite sprite;
-    sf::Texture texture;
     sf::Vector2f position_vec;
     float angle;
     float radius;
     bool expired;
-    Data game_data;
+    Data& game_data;
 };
 
 #endif

@@ -12,7 +12,7 @@ Range::Range(double const x, double const y, Data& game_data,
             double const& theta, Player* p_ptr, Map const& map)
 : Enemy{x, y, game_data, theta, 2, 0, p_ptr, map}
 {
-    set_up_sprite(game_data.textures["range"], sprite);
+    set_up_sprite(game_data.textures["range"]);
 }
 
 

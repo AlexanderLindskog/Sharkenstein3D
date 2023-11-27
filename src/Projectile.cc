@@ -12,10 +12,8 @@
 Projectile::Projectile(double const x, double const y, Data& game_data, double const& angle)
 : Dynamic(x, y, game_data, angle)
 {
-    set_up_sprite(game_data.textures["star"], sprite);
-    
-    //radius = 20;
-    //sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    set_up_sprite(game_data.textures["star"]);
+    radius = 20;
 }
 
 void Projectile::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)

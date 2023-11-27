@@ -11,8 +11,7 @@
 Rocket_Launcher::Rocket_Launcher(Game_Object* const player, Data& game_data)
 : Weapon{player, game_data, 0.5}
 {
-    set_up_sprite(game_data.textures["rocket_launcher"], sprite);
-    //sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    set_up_sprite(game_data.textures["rocket_launcher"]);
 }
 
 void Rocket_Launcher::set_expired()

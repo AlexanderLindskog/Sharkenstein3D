@@ -14,7 +14,7 @@ Boss::Boss(double const x, double const y, Data& game_data,
            double const& theta, Player* p_ptr, Map const& map)
 : Enemy{x, y, game_data, theta, 10, 0, p_ptr, map}, speed{200}
 {
-    set_up_sprite(game_data.textures["boss"], sprite);
+    set_up_sprite(game_data.textures["boss"]);
 }
 
 void Boss::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)

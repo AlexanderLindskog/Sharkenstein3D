@@ -8,7 +8,7 @@
 Star::Star(double const x, double const y, Data& game_data, double const& theta)
 : Static{x, y, game_data, theta}
 {   
-    set_up_sprite(game_data.textures["star"], sprite);
+    set_up_sprite(game_data.textures["star"]);
 }
 
 void Star::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)

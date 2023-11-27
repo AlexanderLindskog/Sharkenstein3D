@@ -19,7 +19,7 @@
 Player::Player(double const x, double const y, Data& game_data, double const& theta, std::vector<Game_Object*>& game_objects)
 : Mortal{x, y, game_data, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
 {
-    set_up_sprite(game_data.textures["player"], sprite);
+    set_up_sprite(game_data.textures["player"]);
     weapon = new Rocket_Launcher{this, game_data};
     game_objects.push_back(weapon);
 }
