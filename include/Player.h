@@ -6,6 +6,7 @@
 #include <vector>
 #include <memory>
 
+#include "Map.h"
 #include "Mortal.h"
 #include "Weapon.h"
 #include "Data.h"
@@ -13,7 +14,7 @@
 class Player : public Mortal, public std::enable_shared_from_this<Player>
 {
 public:
-    Player(float const, float const, Data&, float const);
+    Player(float const, float const, Data&, float const, Map const&);
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
     void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
@@ -30,6 +31,7 @@ protected:
     std::shared_ptr<Weapon> weapon;
     sf::Vector2f next_movement;
     bool won_game;
+    Map map;
 };
 
 #endif
