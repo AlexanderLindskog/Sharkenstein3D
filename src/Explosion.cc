@@ -6,7 +6,7 @@
 #include "Data.h"
 
 Explosion::Explosion(float const x, float const y, Data& game_data, float const& theta)
-: Static{x, y, game_data, theta}
+: Static{x, y, game_data, theta}, time_alive{0.f}, explosion_buffer{}, explosion_sound{}
 {
     set_up_sprite(game_data.textures["explosion"]);
     if (!explosion_buffer.loadFromFile("resources/explosion2.ogg"))

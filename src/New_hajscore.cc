@@ -9,7 +9,7 @@
 #include <sstream>
 
 New_hajscore::New_hajscore(int init_incomingscore)
-: State {"offspring.ogg"}, incoming_score {init_incomingscore}, new_name {""}
+: State {"offspring.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, new_name {""}
 {
     New_hajscore::load_text();
 }

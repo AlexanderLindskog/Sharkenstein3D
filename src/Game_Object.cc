@@ -8,7 +8,7 @@
 #include <memory>
 
 Game_Object::Game_Object(float const x, float const y, Data& game_data, float const& theta)
-: position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}, game_data{game_data}
+: sprite{}, position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}, game_data{game_data}
 {}
 
 void Game_Object::set_up_sprite(sf::Texture& texture, float scale)

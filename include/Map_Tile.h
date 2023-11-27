@@ -15,7 +15,6 @@ public:
     char description;
 
     sf::Sprite sprite;
-    sf::Vector2f get_pos;
 private:
 };
 

@@ -26,13 +26,13 @@
 #include "Data.h"
 #include "Game_Over.h"
 
-
 unsigned const screenw {1280};
 unsigned const screenh {720};
 
-Game::Game() :  State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
-                view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
-                score{}, clock{}, map_texture{}
+Game::Game()
+: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
+  view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
+  score{}, clock{}, map_texture{}, map_sprite{}
 {   
     load_textures();
     view.zoom(2.f);
