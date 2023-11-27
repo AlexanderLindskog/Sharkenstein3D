@@ -1,0 +1,48 @@
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+#include "Game.h"
+#include "Main_Menu.h"
+#include "Game_Over.h"
+#include "Button.h"
+
+#include <iostream>
+
+Game_Over::Game_Over()
+: State {"game_over.ogg"},
+  restart_game {sf::Vector2f{500, 120}, sf::Vector2f{640, 350}, "resources/images/restart_button.png"},
+  main_menu    {sf::Vector2f{500, 120}, sf::Vector2f{640, 500}, "resources/images/main_menu_button.png"}
+{}
+
+void Game_Over::handle(sf::Event const& event)
+{}
+
+void Game_Over::update(sf::RenderWindow& window, sf::Time const& t_delta)
+{
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+    {
+        sf::Vector2f click {sf::Mouse::getPosition(window)};
+        
+        restart_game.handle_click(click);        
+        main_menu.handle_click(click);
+    }
+}
+
+void Game_Over::render(sf::RenderWindow& window)
+{   
+    restart_game.render(window);
+    main_menu.render(window);
+    return;
+}
+
+void Game_Over::get_next_state(std::stack<std::shared_ptr<State>>& states)
+{
+    if (restart_game.is_pressed())
+    {
+        states.pop();
+        states.push(std::make_shared<Game>());
+    }
+    else if (main_menu.is_pressed())
+    {
+        states.pop();
+    }
+}

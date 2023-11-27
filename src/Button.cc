@@ -19,14 +19,12 @@ void Button::render(sf::RenderWindow& target) const
     target.draw(sprite);
 }
 
-bool Button::check_click(sf::Vector2f const& click) const
+void Button::handle_click(sf::Vector2f const& click)
 {
-    return sprite.getGlobalBounds().contains(click);
-}
-
-void Button::press()
-{
-    pressed = true;
+    if (sprite.getGlobalBounds().contains(click))
+    {
+        pressed = true;
+    }
 }
 
 bool Button::is_pressed()

@@ -24,6 +24,7 @@
 #include "Range.h"
 #include "Boss.h"
 #include "Data.h"
+#include "Game_Over.h"
 
 
 unsigned const screenw {1280};
@@ -212,7 +213,7 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
     if (player->is_dead())
     {
         states.pop();
-        states.push(std::make_shared<Hajscore>());
+        states.push(std::make_shared<Game_Over>());
     }
 }
 
