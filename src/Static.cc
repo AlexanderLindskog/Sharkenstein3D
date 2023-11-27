@@ -3,7 +3,7 @@
 #include <string>
 #include <memory>
 
-Static::Static(double const x, double const y, std::string const& filename, double const& theta)
+Static::Static(float const x, float const y, std::string const& filename, float const& theta)
 : Game_Object{x, y, filename, theta}
 {}
 

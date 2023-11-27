@@ -5,7 +5,7 @@
 #include <vector>
 #include <memory>
 
-Star::Star(double const x, double const y, std::string const& filename, double const& theta)
+Star::Star(float const x, float const y, std::string const& filename, float const& theta)
 : Static{x, y, filename, theta}
 {}
 

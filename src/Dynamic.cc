@@ -2,6 +2,6 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 
-Dynamic::Dynamic(double const x, double const y, std::string const& filename, double const& theta)
+Dynamic::Dynamic(float const x, float const y, std::string const& filename, float const& theta)
 : Game_Object{x, y, filename, theta}
 {}

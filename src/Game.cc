@@ -24,11 +24,12 @@
 #include "Range.h"
 #include "Boss.h"
 
+
 unsigned const screenw {1280};
 unsigned const screenh {720};
 
 
-Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, score{}, clock{}, map_texture{}
+Game::Game() : State{"atdoomsgate.ogg"}, textures{}, map{textures}, player{}, game_objects{}, view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, score{}, clock{}, map_texture{}
 {
     load_textures();
     view.zoom(2.f);
@@ -52,15 +53,15 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
         {
         case '2':
             // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(std::make_shared<Star>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/star.png", 0));
+            game_objects.push_back(std::make_shared<Star>(static_cast<float>(current_x), static_cast<float>(current_y), "resources/images/star.png", 0));
             break;
         case '3':
             // lägg in hajar på platser där det står 3
-            game_objects.push_back(std::make_shared<Melee>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/shark.png", 0, player, map));
+            game_objects.push_back(std::make_shared<Melee>(static_cast<float>(current_x), static_cast<float>(current_y), "resources/images/shark.png", 0, player, map));
             break;
         case '5':
             // lägg in range på platser där det står 5
-            game_objects.push_back(std::make_shared<Range>(static_cast<double>(current_x), static_cast<double>(current_y), "resources/images/range.png", 0, player, map));
+            game_objects.push_back(std::make_shared<Range>(static_cast<float>(current_x), static_cast<float>(current_y), "resources/images/range.png", 0, player, map));
             break;
         case '6':
             // lägg in range på platser där det står 5
@@ -68,7 +69,7 @@ Game::Game() : State{}, textures{}, map{textures}, player{}, game_objects{}, vie
             break;
         case '4':
             // lägg till spelare på platser där det står 4
-            player->set_position(static_cast<double>(current_x), static_cast<double>(current_y));
+            player->set_position(static_cast<float>(current_x), static_cast<float>(current_y));
             break;
         case 'C':
             // lägg in powerup på plater där det står C
@@ -140,19 +141,19 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         if (game_objects.at(i)->is_expired())
         { 
-            if (typeid(*game_objects.at(i)) == typeid(Melee))
+            if (typeid(game_objects.at(i)) == typeid(Melee))
             {
                 score += 100.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Range))
+            else if (typeid(game_objects.at(i)) == typeid(Range))
             {
                 score += 200.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Boss))
+            else if (typeid(game_objects.at(i)) == typeid(Boss))
             {
                 score += 500.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Star))
+            else if (typeid(game_objects.at(i)) == typeid(Star))
             {
                 score += 25.0;
             }

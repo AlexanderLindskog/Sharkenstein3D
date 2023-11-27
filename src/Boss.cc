@@ -9,8 +9,8 @@
 #include <cmath>
 #include <iostream>
 
-Boss::Boss(double const x, double const y, std::string const& filename,
-           double const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
+Boss::Boss(float const x, float const y, std::string const& filename,
+           float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
 : Enemy{x, y, filename, theta, 10, 0, p_ptr, map}, speed{200}
 {}
 
@@ -32,9 +32,7 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
 {
     if (hp == 8 || hp == 3)
     {
-        std::cout << "innan" << speed << std::endl;
         speed = 300;
-        std::cout << "efter" << speed << std::endl;
     }
     set_angle(distance_vec);
     if (hp >=  6)

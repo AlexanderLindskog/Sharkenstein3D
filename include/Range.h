@@ -11,7 +11,7 @@
 class Range : public Enemy
 {
 public:
-    Range(double const, double const, std::string const&, double const&, std::shared_ptr<Player> const&, Map const&);
+    Range(float const, float const, std::string const&, float const&, std::shared_ptr<Player> const&, Map const&);
     ~Range() = default;
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;

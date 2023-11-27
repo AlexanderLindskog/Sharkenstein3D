@@ -9,7 +9,7 @@
 #include "Boss.h"
 #include "Range.h"
 
-Projectile::Projectile(double const x, double const y, std::string const& filename, double const& angle)
+Projectile::Projectile(float const x, float const y, std::string const& filename, float const& angle)
 : Dynamic(x, y, filename, angle)
 {
     radius = 20;

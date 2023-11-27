@@ -3,12 +3,13 @@
 #include "Game.h"
 #include "Hajscore.h"
 #include "Main_Menu.h"
+#include <iostream>
 
 using namespace std;
 
 
 Main_Menu::Main_Menu()
-: State {},
+: State {"menu_music.ogg"},
   game      {sf::Vector2f{500, 120}, sf::Vector2f{640, 100}, "resources/images/game_button.png"},
   haj_score {sf::Vector2f{500, 120}, sf::Vector2f{640, 250}, "resources/images/haj_score_button.png"}
 {}

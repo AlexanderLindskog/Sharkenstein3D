@@ -11,8 +11,8 @@
 #include <iostream>
 #include <memory>
 
-Melee::Melee(double const x, double const y, std::string const& filename, 
-             double const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
+Melee::Melee(float const x, float const y, std::string const& filename, 
+             float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
 : Enemy{x, y, filename, theta, 2, 0, p_ptr, map}
 {}
 

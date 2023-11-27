@@ -5,7 +5,7 @@
 #include <vector>
 #include <memory>
 
-Power_Up::Power_Up(double const x, double const y, std::string const& filename, double const& theta)
+Power_Up::Power_Up(float const x, float const y, std::string const& filename, float const& theta)
 : Static{x, y, filename, theta}
 {}
 

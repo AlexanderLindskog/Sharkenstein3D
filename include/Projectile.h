@@ -8,7 +8,7 @@
 class Projectile : public Dynamic
 {
 public:
-    Projectile(double const, double const, std::string const&, double const&);
+    Projectile(float const, float const, std::string const&, float const&);
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
     void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;

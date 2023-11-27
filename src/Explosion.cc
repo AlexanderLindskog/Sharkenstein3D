@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-Explosion::Explosion(double const x, double const y, std::string const& filename, double const& theta)
+Explosion::Explosion(float const x, float const y, std::string const& filename, float const& theta)
 : Static{x, y, filename, theta}
 {
     if (!explosion_buffer.loadFromFile("resources/explosion2.ogg"))

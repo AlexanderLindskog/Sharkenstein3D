@@ -9,7 +9,7 @@
 class Mortal : public Dynamic
 {
 public:
-    Mortal(double const, double const, std::string const&, double const&, int, double);
+    Mortal(float const, float const, std::string const&, float const&, int, float);
     virtual ~Mortal() = default;
 
 protected:

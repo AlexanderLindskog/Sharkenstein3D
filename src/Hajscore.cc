@@ -11,7 +11,7 @@
 #include <sstream>
 
 Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
-: State {}, incoming_score {init_incomingscore}, new_name {init_new_name}
+: State {"offspring.ogg"}, incoming_score {init_incomingscore}, new_name {init_new_name}
 {
     Hajscore::load_data();
     Hajscore::load_text();
@@ -19,7 +19,7 @@ Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
     std::vector<std::tuple<std::string, int>> temp_hajscores;
     if (hajscores.size() > 0)
     {
-        for (int i = 0;i < hajscores.size(); i++)
+        for (unsigned long int i = 0;i < hajscores.size(); i++)
         {
             if (std::get<1>(hajscores[i]) > init_incomingscore)
             {
@@ -28,7 +28,7 @@ Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
             else
             {
                 temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
-                for (int j {i}; j < hajscores.size(); j++)
+                for (unsigned long int j {i}; j < hajscores.size(); j++)
                 {
                     temp_hajscores.push_back(hajscores[j]);
                 }
@@ -50,7 +50,7 @@ Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
 }
 
 Hajscore::Hajscore()
-: State {}, incoming_score {-1}, new_name {""}
+: State {"offspring.ogg"}, incoming_score {-1}, new_name {""}
 {
     Hajscore::load_data();
     Hajscore::load_text();
@@ -117,7 +117,6 @@ void Hajscore::load_data()
     }
     std::string name {};
     std::string score {};
-    std::tuple hajscore {};
     
     while(ip.good())
     {
@@ -159,7 +158,7 @@ void Hajscore::save_data()
     std::ofstream HajscoreFile("resources/hajscore.csv");
     if (hajscores.size() > 0)
     {
-        for (int i = 0; i < hajscores.size(); i++)
+        for (unsigned long int i = 0; i < hajscores.size(); i++)
         {
             HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
         }

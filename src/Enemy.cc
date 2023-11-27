@@ -11,8 +11,8 @@
 #include <memory>
 
 
-Enemy::Enemy(double const x, double const y, std::string const& filename,double const& theta,
-             int init_hp, double invincibility, std::shared_ptr<Player> const& p_ptr, Map const& map)
+Enemy::Enemy(float const x, float const y, std::string const& filename, float const& theta,
+             int init_hp, float invincibility, std::shared_ptr<Player> const& p_ptr, Map const& map)
 : Mortal{x, y, filename, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
 {}
 
@@ -32,8 +32,6 @@ void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_p
     }
 }
 
-
-
 void Enemy::set_angle(sf::Vector2f const& vec)
 {
     if (vec.x < 0)
@@ -46,7 +44,7 @@ void Enemy::set_angle(sf::Vector2f const& vec)
     }
 }
 
-int Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     std::shared_ptr<Player> player = player_ptr.lock();
     sf::Vector2f distance_vec {player->get_position() - position_vec};

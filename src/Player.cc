@@ -16,7 +16,7 @@
 #include "Power_Up.h"
 #include "Chainpowerup.h"
 
-Player::Player(double const x, double const y, std::string const& filename, double const theta)
+Player::Player(float const x, float const y, std::string const& filename, float const theta)
 : Mortal{x, y, filename, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
 {}
 
@@ -95,7 +95,7 @@ void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Ob
     }
 }
 
-void Player::set_position(double const x, double const y)
+void Player::set_position(float const x, float const y)
 {
     position_vec.x = x;
     position_vec.y = y;
@@ -131,7 +131,6 @@ void Player::get_next_movement(sf::Time const& t_delta)
     {
         next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
-        //std::cout << next_movement.x << ' ' << next_movement.y << ' ' << t_delta.asMilliseconds() << std::endl;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))//D
     {

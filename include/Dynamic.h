@@ -9,7 +9,7 @@
 class Dynamic : public Game_Object
 {
 public:
-    Dynamic(double const, double const, std::string const&, double const&);
+    Dynamic(float const, float const, std::string const&, float const&);
     virtual ~Dynamic() = default;
 
 protected:
