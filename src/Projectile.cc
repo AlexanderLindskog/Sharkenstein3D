@@ -12,7 +12,7 @@
 Projectile::Projectile(double const x, double const y, Data& game_data, double const& angle)
 : Dynamic(x, y, game_data, angle)
 {
-    set_up_sprite(game_data.textures["star"]);
+    set_up_sprite(game_data.textures["projectile"]);
     radius = 20;
 }
 

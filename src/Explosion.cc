@@ -8,7 +8,7 @@
 Explosion::Explosion(double const x, double const y, Data& game_data, double const& theta)
 : Static{x, y, game_data, theta}
 {
-    set_up_sprite(game_data.textures["star"]);
+    set_up_sprite(game_data.textures["explosion"]);
     if (!explosion_buffer.loadFromFile("resources/explosion2.ogg"))
     {
         throw std::logic_error("Could not load exlposion.ogg");

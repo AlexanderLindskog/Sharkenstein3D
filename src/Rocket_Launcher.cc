@@ -42,9 +42,6 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
         projectile_offset.x += 2 * radius * cos(angle * M_PI / 180);
         projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
         Game_Object* projectile = new Projectile{projectile_offset.x, projectile_offset.y, game_data, angle};
-
-        std::cout << position_vec.x << ' ' << position_vec.y << ' '
-        << projectile_offset.x << ' ' << projectile_offset.y << std::endl;
         
         game_objects.push_back(projectile);
         
