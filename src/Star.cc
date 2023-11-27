@@ -6,7 +6,7 @@
 #include <iostream>
 #include <memory>
 
-Star::Star(double const x, double const y, Data& game_data, double const& theta)
+Star::Star(float const x, float const y, Data& game_data, float const& theta)
 : Static{x, y, game_data, theta}
 {   
     set_up_sprite(game_data.textures["star"]);

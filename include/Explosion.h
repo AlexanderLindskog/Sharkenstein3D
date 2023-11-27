@@ -10,7 +10,7 @@
 class Explosion : public Static
 {
 public:
-    Explosion(double const, double const, Data&, double const&);
+    Explosion(float const, float const, Data&, float const&);
     ~Explosion() = default;
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;

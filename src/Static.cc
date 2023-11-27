@@ -4,7 +4,7 @@
 #include "Data.h"
 #include <memory>
 
-Static::Static(double const x, double const y, Data& game_data, double const& theta)
+Static::Static(float const x, float const y, Data& game_data, float const& theta)
 : Game_Object{x, y, game_data, theta}
 {}
 

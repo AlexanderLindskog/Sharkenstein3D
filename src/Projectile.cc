@@ -10,7 +10,7 @@
 #include "Range.h"
 #include "Data.h"
 
-Projectile::Projectile(double const x, double const y, Data& game_data, double const& angle)
+Projectile::Projectile(float const x, float const y, Data& game_data, float const& angle)
 : Dynamic(x, y, game_data, angle)
 {
     set_up_sprite(game_data.textures["projectile"]);

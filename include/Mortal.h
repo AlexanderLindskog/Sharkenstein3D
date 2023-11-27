@@ -10,7 +10,7 @@
 class Mortal : public Dynamic
 {
 public:
-    Mortal(double const, double const, Data&, double const&, int, double);
+    Mortal(float const, float const, Data&, float const&, int, float);
     virtual ~Mortal() = default;
 
 protected:

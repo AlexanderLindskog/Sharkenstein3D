@@ -6,7 +6,7 @@
 #include "Data.h"
 #include <memory>
 
-Power_Up::Power_Up(double const x, double const y, Data& game_data, double const& theta)
+Power_Up::Power_Up(float const x, float const y, Data& game_data, float const& theta)
 : Static{x, y, game_data, theta}
 {}
 

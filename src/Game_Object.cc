@@ -7,7 +7,7 @@
 #include <iostream>
 #include <memory>
 
-Game_Object::Game_Object(double const x, double const y, Data& game_data, double const& theta)
+Game_Object::Game_Object(float const x, float const y, Data& game_data, float const& theta)
 : position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}, game_data{game_data}
 {}
 
@@ -35,12 +35,12 @@ sf::Vector2f Game_Object::get_position()
     return position_vec;
 }
 
-double Game_Object::get_angle()
+float Game_Object::get_angle()
 {
     return angle;
 }
 
-double Game_Object::get_radius()
+float Game_Object::get_radius()
 {
     return radius;
 }

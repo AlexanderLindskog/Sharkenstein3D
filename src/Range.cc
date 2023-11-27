@@ -9,8 +9,8 @@
 #include "Data.h"
 #include <memory>
 
-Range::Range(double const x, double const y, Data& game_data,
-            double const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
+Range::Range(float const x, float const y, Data& game_data,
+             float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
 : Enemy{x, y, game_data, theta, 2, 0, p_ptr, map}
 {
     set_up_sprite(game_data.textures["range"]);
