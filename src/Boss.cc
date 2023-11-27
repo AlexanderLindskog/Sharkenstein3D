@@ -9,12 +9,31 @@
 #include <cmath>
 #include <iostream>
 #include "Data.h"
+#include "Star.h"
+#include "Chainpowerup.h"
 
-Boss::Boss(float const x, float const y, Data& game_data,
+Boss::Boss(Data& game_data,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
-: Enemy{x, y, game_data, theta, 10, 0, p_ptr, map}, speed{200}
+: Enemy{26 * 4 * 64, 6 * 4 * 64, game_data, theta, 10, 0, p_ptr, map}, speed{200}
 {
     set_up_sprite(game_data.textures["boss"]);
+}
+
+void Boss::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
+{
+    
+    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
+    {
+        if (hp != 1)
+        {
+            hp -= 1;
+        }
+        else
+        {
+            game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, 0));
+            expired = true;
+        }
+    }
 }
 
 void Boss::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
@@ -35,18 +54,18 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
 {
     if (hp == 8 || hp == 3)
     {
-        speed = 300;
+        speed = 50;
     }
     set_angle(distance_vec);
     if (hp >=  6)
     {
         position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
     }
-    else
+    else if (hp >= 1)
     {
         if (hp == 5)
         {
-            speed = 200;
+            speed = 50;
         }
         if (!n_terms(n))
         {

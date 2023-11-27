@@ -6,7 +6,7 @@
 #include <vector>
 #include <typeinfo>
 #include <memory>
-
+#include "Map.h"
 #include "Melee.h"
 #include "Star.h"
 #include "Player.h"
@@ -17,8 +17,8 @@
 #include "Chainpowerup.h"
 #include "Data.h"
 
-Player::Player(float const x, float const y, Data& game_data, float const theta)
-: Mortal{x, y, game_data, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
+Player::Player(float const x, float const y, Data& game_data, float const theta, Map const& map)
+: Mortal{x, y, game_data, theta, 3, 1}, stars_left{8}, weapon{}, next_movement{}, won_game{false}, map{map}
 {}
 
 void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
@@ -47,7 +47,12 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
         {
             --stars_left;
         }
-        else
+        if (stars_left == 1)
+        {
+            //won_game = true;
+            object_vector.push_back(std::make_shared<Boss>(game_data, 0, shared_from_this(), map));
+        }
+        else if (stars_left == 0)
         {
             won_game = true;
         }

@@ -41,7 +41,7 @@ Game::Game() :  State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, 
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = std::make_shared<Player>(0, 0, game_data, 0);
+    player = std::make_shared<Player>(0, 0, game_data, 0, map);
     game_objects.push_back(player);
     player->init_weapon(game_objects);
 
@@ -65,10 +65,12 @@ Game::Game() :  State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, 
             // lägg in range på platser där det står 5
             game_objects.push_back(std::make_shared<Range>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, 0, player, map));
             break;
+        /*
         case '6':
             // lägg in range på platser där det står 5
             game_objects.push_back(std::make_shared<Boss>(static_cast<double>(current_x), static_cast<double>(current_y), game_data, 0, player, map));
             break;
+        */
         case '4':
             // lägg till spelare på platser där det står 4
             player->set_position(static_cast<float>(current_x), static_cast<float>(current_y));
