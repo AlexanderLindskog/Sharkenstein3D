@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <stack>
+#include <memory>
 
 #include "Weapon.h"
 #include "Data.h"
@@ -10,10 +11,11 @@
 class Rocket_Launcher : public Weapon
 {
 public:
-    Rocket_Launcher(Game_Object* const, Data&);
+    Rocket_Launcher(std::shared_ptr<Game_Object> const&, Data&);
+    ~Rocket_Launcher() = default;
 
     void update(sf::Time const&,
-                std::vector<Game_Object*>&) override;
+                std::vector<std::shared_ptr<Game_Object>>&) override;
     void set_expired() override;
 
 protected:

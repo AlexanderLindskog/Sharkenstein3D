@@ -8,7 +8,7 @@
 #include "Data.h"
 #include <iostream>
 
-Rocket_Launcher::Rocket_Launcher(Game_Object* const player, Data& game_data)
+Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, Data& game_data)
 : Weapon{player, game_data, 0.5}
 {
     set_up_sprite(game_data.textures["rocket_launcher"]);
@@ -20,8 +20,9 @@ void Rocket_Launcher::set_expired()
 }
 
 void Rocket_Launcher::update(sf::Time const& t_delta,
-                     std::vector<Game_Object*>& game_objects)
+                     std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
+    std::shared_ptr<Game_Object> player = player_ptr.lock();
     // Update position
     sf::Vector2f offset {};
     offset.x = radius * cos(player->get_angle() * M_PI / 180 + M_PI / 2);
@@ -41,9 +42,7 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
         sf::Vector2f projectile_offset {position_vec};
         projectile_offset.x += 2 * radius * cos(angle * M_PI / 180);
         projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
-        Game_Object* projectile = new Projectile{projectile_offset.x, projectile_offset.y, game_data, angle};
-        
-        game_objects.push_back(projectile);
+        game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, angle));
         
         weapon_time = 0.5;
     }

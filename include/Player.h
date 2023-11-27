@@ -4,20 +4,22 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include <memory>
 
 #include "Mortal.h"
 #include "Weapon.h"
 #include "Data.h"
 
-class Player : public Mortal
+class Player : public Mortal, public std::enable_shared_from_this<Player>
 {
 public:
-    Player(double const, double const, Data&, double const&, std::vector<Game_Object*> &);
+    Player(double const, double const, Data&, double const);
 
-    void update(sf::Time const&, std::vector<Game_Object*> &) override;
-    void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
-    void map_collision(Map& map, std::vector<Game_Object*> & game_objects) override;
+    void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
+    void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
+    void map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> & game_objects) override;
     void get_next_movement(sf::Time const&);
+    void init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects);
     bool has_won() const;
     bool is_dead() const;
     void set_position(double const, double const);
@@ -25,7 +27,7 @@ public:
     int get_hp();
 protected:
     int stars_left;
-    Weapon* weapon;
+    std::shared_ptr<Weapon> weapon;
     sf::Vector2f next_movement;
     bool won_game;
 };

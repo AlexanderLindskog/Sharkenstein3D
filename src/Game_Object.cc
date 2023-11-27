@@ -5,6 +5,7 @@
 #include <cmath>
 #include "Data.h"
 #include <iostream>
+#include <memory>
 
 Game_Object::Game_Object(double const x, double const y, Data& game_data, double const& theta)
 : position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}, game_data{game_data}
@@ -19,7 +20,7 @@ void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
     return;
 }
 
-void Game_Object::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & game_objects)
+void Game_Object::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {}
 
 void Game_Object::render(sf::RenderWindow & window)
@@ -57,7 +58,7 @@ bool Game_Object::is_expired() const
     return expired;
 }
 
-void Game_Object::map_collision(Map& map,std::vector<Game_Object*> & game_objects)
+void Game_Object::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
     return;
 }

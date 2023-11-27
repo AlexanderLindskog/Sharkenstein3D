@@ -6,19 +6,21 @@
 #include <cmath>
 #include <typeinfo>
 #include <iostream>
+#include <memory>
 
-Chainpowerup::Chainpowerup(Game_Object* const player, Data& game_data)
+Chainpowerup::Chainpowerup(std::shared_ptr<Game_Object> const& init_player, Data& game_data)
 : Weapon{player, game_data, 20}
 {
     //sprite.sf::Sprite::setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
 }
 
-void Chainpowerup::handle_collision(Game_Object* game_object, std::vector<Game_Object*> & object_vector)
+void Chainpowerup::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {}
 
 void Chainpowerup::update(sf::Time const& t_delta,
-                     std::vector<Game_Object*>& game_objects)
+                     std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
+    std::shared_ptr<Game_Object> player = player_ptr.lock();
     // Position
     sf::Vector2f offset {};
     offset.x = player->get_radius() * cos(player->get_angle() * M_PI / 180);

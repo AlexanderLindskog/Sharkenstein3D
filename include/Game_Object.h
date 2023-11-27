@@ -4,6 +4,8 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include <memory>
+
 #include "Map.h"
 #include "Data.h"
 
@@ -16,12 +18,12 @@ public:
     virtual double get_angle();
     virtual sf::Vector2f get_position();
     virtual bool has_collided(Game_Object* const) const;
-    virtual void handle_collision(Game_Object*, std::vector<Game_Object*> &);
-    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
+    virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &);
+    virtual void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) = 0;
     virtual void render(sf::RenderWindow &);
     virtual double get_radius();
     virtual bool is_expired() const;
-    virtual void map_collision(Map& map, std::vector<Game_Object*> &);
+    virtual void map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> &);
     virtual void set_up_sprite(sf::Texture&, float = 1);
 
 protected:

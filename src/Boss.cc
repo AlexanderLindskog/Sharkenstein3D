@@ -11,13 +11,13 @@
 #include "Data.h"
 
 Boss::Boss(double const x, double const y, Data& game_data,
-           double const& theta, Player* p_ptr, Map const& map)
+           double const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
 : Enemy{x, y, game_data, theta, 10, 0, p_ptr, map}, speed{200}
 {
     set_up_sprite(game_data.textures["boss"]);
 }
 
-void Boss::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
+void Boss::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     if (hp <= 5)
     {
@@ -30,7 +30,7 @@ void Boss::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_ve
     search(t_delta, object_vector);
 }
 
-void Boss::get_next_movement(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector,
+void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
 {
     if (hp == 8 || hp == 3)
@@ -68,7 +68,7 @@ bool Boss::n_terms(int const n)
     }
 }
 
-void Boss::use_weapon(std::vector<Game_Object*> & object_vector)
+void Boss::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     if (weapon_cooldown <= 0)
     {
@@ -79,8 +79,7 @@ void Boss::use_weapon(std::vector<Game_Object*> & object_vector)
             offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180 + M_PI_2);
             offset += position_vec;
 
-            Game_Object* projectile = new Projectile{offset.x, offset.y, game_data, angle + 90 + i * 15};
-            object_vector.push_back(projectile);
+            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, angle + 90 + i * 15));
         }
         
         weapon_cooldown = 1;

@@ -11,7 +11,7 @@ public:
     Star(double const, double const, Data&, double const&);
     ~Star() = default;
 
-    void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
+    void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
 private:
 
 };

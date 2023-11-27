@@ -13,8 +13,6 @@ public:
     Mortal(double const, double const, Data&, double const&, int, double);
     virtual ~Mortal() = default;
 
-    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
-
 protected:
    int hp;
    double invincibility_frame; 

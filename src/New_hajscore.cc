@@ -63,7 +63,7 @@ void New_hajscore::render(sf::RenderWindow& window)
     
 }
 
-void New_hajscore::get_next_state(std::stack<State*>& states)
+void New_hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {   
     if (!sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
     {
@@ -74,7 +74,7 @@ void New_hajscore::get_next_state(std::stack<State*>& states)
         new_name = "Finn";
     }
     states.pop();
-    states.push(new Hajscore {new_name, incoming_score});
+    states.push(std::make_shared<Hajscore>(new_name, incoming_score));
 }
 
 void New_hajscore::load_text()

@@ -12,7 +12,7 @@ public:
     Static(double const, double const, Data&, double const&);
     virtual ~Static() = default;
 
-    virtual void update(sf::Time const&, std::vector<Game_Object*> &) override;
+    virtual void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
 protected:
     
 };

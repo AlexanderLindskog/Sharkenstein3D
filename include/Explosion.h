@@ -13,7 +13,7 @@ public:
     Explosion(double const, double const, Data&, double const&);
     ~Explosion() = default;
 
-    void update(sf::Time const&, std::vector<Game_Object*> &) override;
+    void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
 private:
     float time_alive{0.f};
     sf::SoundBuffer explosion_buffer;

@@ -17,7 +17,7 @@ Explosion::Explosion(double const x, double const y, Data& game_data, double con
     explosion_sound.play();
 }
 
-void Explosion::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
+void Explosion::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     time_alive += t_delta.asSeconds();
 

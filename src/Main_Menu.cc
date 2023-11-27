@@ -41,14 +41,14 @@ void Main_Menu::render(sf::RenderWindow& window)
     return;
 }
 
-void Main_Menu::get_next_state(std::stack<State*>& states)
+void Main_Menu::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {
     if (haj_score.is_pressed())
     {
-        states.push(new Hajscore {});
+        states.push(std::make_shared<Hajscore>());
     }
     else if (game.is_pressed())
     {
-        states.push(new Game {});
+        states.push(std::make_shared<Game>());
     }
 }
