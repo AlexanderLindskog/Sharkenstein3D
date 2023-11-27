@@ -17,10 +17,20 @@
 #include "Chainpowerup.h"
 #include "Data.h"
 
-Player::Player(double const x, double const y, std::string const& filename, double const& theta, std::vector<Game_Object*>& game_objects)
-: Mortal{x, y, filename, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
+Player::Player(double const x, double const y, Data& game_data, double const theta)
+: Mortal{x, y, game_data, theta, 3, 1}, stars_left{6}, weapon{}, next_movement{}, won_game{false}
+{}
+
+void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
-    weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+    std::shared_ptr<Game_Object> player_shared = shared_from_this();
+    
+    if (!player_shared)
+    {
+        throw std::runtime_error("Attempted to use a null shared_ptr.");
+    }
+    set_up_sprite(game_data.textures["player"]);
+    weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data);
     game_objects.push_back(weapon);
 }
 
@@ -45,7 +55,11 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
     if (typeid(*game_object) == typeid(Power_Up))
     {
         weapon->set_expired();
-        weapon = new Chainpowerup{this, "resources/images/chainsaw.png"};
+<<<<<<< HEAD
+        weapon = new Chainpowerup{this, game_data};
+=======
+        weapon = std::make_shared<Chainpowerup>(shared_from_this(), "resources/images/chainsaw.png");
+>>>>>>> develop
         object_vector.push_back(weapon);
     }
 }
@@ -74,15 +88,26 @@ void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Ob
     // Creates something when all stars is collected?
     if (stars_left == 0)
     {
-        Star* final_star = new Star{6656, 1536, "resources/images/grand_star.png", 0};
+<<<<<<< HEAD
+        Star* final_star = new Star{6656, 1536, game_data, 0};
         object_vector.push_back(final_star);
+=======
+        object_vector.push_back(std::make_shared<Star>(6656, 1536, "resources/images/grand_star.png", 0));
+>>>>>>> develop
         stars_left = -1;
     } 
 
     // Return to default weapon if current is expired
+<<<<<<< HEAD
     if (weapon == nullptr || weapon->is_expired())
+    {   
+        std::cout << "nytt vapen" << std::endl;
+        weapon = new Rocket_Launcher{this, game_data};
+=======
+    if (weapon->is_expired())
     {
-        weapon = new Rocket_Launcher{this, "resources/images/rocket_launcher.png"};
+        weapon = std::make_shared<Rocket_Launcher>(shared_from_this(), "resources/images/rocket_launcher.png");
+>>>>>>> develop
         object_vector.push_back(weapon);
     }
 }
