@@ -1,7 +1,8 @@
 #include "Map_Tile.h"
 #include <iostream>
 
-Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Texture>& textures) : x{x}, y{y}, description{description}, sprite{}
+Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Texture>& textures)
+: x{x}, y{y}, description{description}, sprite{}
 {   
     if (description == '1')
     {

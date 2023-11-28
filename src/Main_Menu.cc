@@ -23,14 +23,8 @@ void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
     {
         sf::Vector2f click {sf::Mouse::getPosition(window)};
         
-        if (haj_score.check_click(click))
-        {
-            haj_score.press();
-        }
-        else if (game.check_click(click))
-        {
-            game.press();
-        }
+        haj_score.handle_click(click);
+        game.handle_click(click);
     }
 }
 

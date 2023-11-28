@@ -24,14 +24,15 @@
 #include "Range.h"
 #include "Boss.h"
 #include "Data.h"
-
+#include "Game_Over.h"
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
 
-Game::Game() :  State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
-                view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
-                score{}, clock{}, map_texture{}
+Game::Game()
+: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
+  view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
+  score{}, clock{}, map_texture{}, map_sprite{}
 {   
     load_textures();
     view.zoom(2.f);
@@ -65,12 +66,6 @@ Game::Game() :  State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, 
             // lägg in range på platser där det står 5
             game_objects.push_back(std::make_shared<Range>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, 0, player, map));
             break;
-        /*
-        case '6':
-            // lägg in range på platser där det står 5
-            game_objects.push_back(std::make_shared<Boss>(static_cast<double>(current_x), static_cast<double>(current_y), game_data, 0, player, map));
-            break;
-        */
         case '4':
             // lägg till spelare på platser där det står 4
             player->set_position(static_cast<float>(current_x), static_cast<float>(current_y));
@@ -214,12 +209,13 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
     if (player->is_dead())
     {
         states.pop();
-        states.push(std::make_shared<Hajscore>());
+        states.push(std::make_shared<Game_Over>());
     }
 }
 
 void Game::load_textures()
 {
+    game_data.textures["no_texture"].loadFromFile("resources/images/no_texture.png");
     game_data.textures["cobble"].loadFromFile("resources/images/cobblestone.png");
     game_data.textures["brick"].loadFromFile("resources/images/bricks.png");
     game_data.textures["player"].loadFromFile("resources/images/shooter.png");
@@ -230,5 +226,6 @@ void Game::load_textures()
     game_data.textures["boss"].loadFromFile("resources/images/stifler_square.png");
     game_data.textures["projectile"].loadFromFile("resources/images/missile.png");
     game_data.textures["rocket_launcher"].loadFromFile("resources/images/rocket_launcher.png");
-
+    game_data.textures["chainsaw"].loadFromFile("resources/images/chainsaw.png");
+    game_data.textures["chainpowerup"].loadFromFile("resources/images/chainpowerup.png");
 }

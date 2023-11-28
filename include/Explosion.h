@@ -15,10 +15,9 @@ public:
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
 private:
-    float time_alive{0.f};
+    float time_alive;
     sf::SoundBuffer explosion_buffer;
     sf::Sound explosion_sound;
-
 };
 
 #endif
