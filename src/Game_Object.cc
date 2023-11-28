@@ -48,9 +48,8 @@ float Game_Object::get_radius()
 
 bool Game_Object::has_collided(Game_Object* const game_object) const
 {
-    return (std::sqrt(std::pow(game_object->get_position().x - position_vec.x, 2) + 
-            std::pow(game_object->get_position().y - position_vec.y, 2)) <= radius + game_object->get_radius());
-    
+    return (std::pow(game_object->get_position().x - position_vec.x, 2) + 
+           std::pow(game_object->get_position().y - position_vec.y, 2)) <= std::pow(radius + game_object->get_radius(), 2);
 }
 
 bool Game_Object::is_expired() const

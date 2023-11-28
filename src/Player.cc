@@ -49,7 +49,6 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
         }
         if (stars_left == 1)
         {
-            //won_game = true;
             object_vector.push_back(std::make_shared<Boss>(game_data, 0, shared_from_this(), map));
         }
         else if (stars_left == 0)
