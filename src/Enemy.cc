@@ -10,6 +10,7 @@
 #include "Chainpowerup.h"
 #include "Data.h"
 #include <memory>
+#include <limits>
 
 Enemy::Enemy(float const x, float const y, Data& game_data, float const& theta,
              int init_hp, float invincibility, std::shared_ptr<Player> const& p_ptr, Map const& map)
@@ -48,8 +49,11 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 {
     std::shared_ptr<Player> player = player_ptr.lock();
     sf::Vector2f distance_vec {player->get_position() - position_vec};
-    float distance_vec_lenght {static_cast<float>(sqrt(pow(distance_vec.x, 2) + pow(distance_vec.y, 2)))};
-    
+    float distance_vec_lenght {static_cast<float>(std::sqrt(std::pow(distance_vec.x, 2) + std::pow(distance_vec.y, 2)))};
+    if (distance_vec_lenght < std::numeric_limits<float>::epsilon())
+    {
+        return;
+    }
     
     int player_row { static_cast<int>(std::floor(player->get_position().x / (64*4)))};
     int player_col { static_cast<int>(std::floor(player->get_position().y / (64*4)))};
@@ -92,4 +96,5 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
             }
         }
     }
+    
 }

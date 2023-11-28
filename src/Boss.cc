@@ -8,6 +8,7 @@
 #include "Map.h"
 #include <cmath>
 #include <iostream>
+#include <string>
 #include "Data.h"
 #include "Star.h"
 #include "Chainpowerup.h"
@@ -21,7 +22,6 @@ Boss::Boss(Data& game_data,
 
 void Boss::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
-    
     if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
     {
         if (hp != 1)

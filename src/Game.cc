@@ -86,7 +86,6 @@ Game::Game()
             map_size_y = map_tile->y;
         }
     }
-    std::cout << map_size_x << ' ' << map_size_y << std::endl;
 
     // Make Map_Tiles a single sprite
     map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
