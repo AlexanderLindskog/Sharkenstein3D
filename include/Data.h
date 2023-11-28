@@ -6,6 +6,7 @@
 struct Data
 {
     std::map<std::string, sf::Texture> textures;
+    std::map<std::string, std::map<std::string, float>> stats;
 };
 
 #endif // DATA

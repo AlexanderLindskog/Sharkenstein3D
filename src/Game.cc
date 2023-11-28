@@ -3,6 +3,8 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <typeinfo>
+#include <fstream>
+#include <sstream>
 
 #include "Game_Object.h"
 #include "Star.h"
@@ -35,6 +37,7 @@ Game::Game()
   score{}, clock{}, map_texture{}, map_sprite{}
 {   
     load_textures();
+    load_stats();
     view.zoom(2.f);
 
     int map_size_x {};
@@ -227,4 +230,47 @@ void Game::load_textures()
     game_data.textures["rocket_launcher"].loadFromFile("resources/images/rocket_launcher.png");
     game_data.textures["chainsaw"].loadFromFile("resources/images/chainsaw.png");
     game_data.textures["chainpowerup"].loadFromFile("resources/images/chainpowerup.png");
+}
+
+void Game::load_stats()
+{
+    std::ifstream input_file {"resources/data/stats.csv"};
+    std::string line {};
+    std::vector<std::string> stat_names {};
+
+    if (!input_file.is_open())
+    {
+        throw(std::runtime_error("Error opening file."));
+    }
+
+    // Read stat_names
+    std::getline(input_file, line);
+    std::istringstream stat_names_iss {line};
+    std::string stat_name {};
+    std::getline(stat_names_iss, stat_name, ',');  // throw 0,0 because it is not a name of a stat
+    while (std::getline(stat_names_iss, stat_name, ','))
+    {
+        stat_names.push_back(stat_name);
+    }
+
+    // Read stats
+    while (std::getline(input_file, line))
+    {
+        std::istringstream row {line};
+        std::string cell {};
+        std::string class_name {};
+        float value {};
+        
+        std::getline(row, class_name, ',');  // Get class name in first cell
+        
+        for (auto& stat_name : stat_names)  // Get stats
+        {
+            std::getline(row, cell, ',');
+            std::istringstream cell_iss {cell};
+            cell_iss >> value;
+            game_data.stats[class_name][stat_name] = value;
+        }
+    }
+
+    input_file.close();
 }

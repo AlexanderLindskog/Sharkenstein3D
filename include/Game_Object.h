@@ -12,7 +12,7 @@
 class Game_Object
 {
 public:
-    Game_Object(float const, float const, Data&, float const&);
+    Game_Object(float const, float const, Data&, float const& = 0);
     virtual ~Game_Object() = default;
 
     virtual float get_angle();
