@@ -174,7 +174,8 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Game::render(sf::RenderWindow& window)
 {   
-    view.setCenter(player->get_position());
+    map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
+    /*view.setCenter(player->get_position());
     window.setView(view);
 
     // Map
@@ -190,6 +191,8 @@ void Game::render(sf::RenderWindow& window)
     player->render_hud(window);
 
     window.setView(window.getDefaultView());
+    */
+
     return;
 }
 
