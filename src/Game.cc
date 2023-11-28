@@ -25,6 +25,9 @@
 #include "Boss.h"
 #include "Data.h"
 #include "Game_Over.h"
+#include "Hud.h"
+#include <typeinfo>
+
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
