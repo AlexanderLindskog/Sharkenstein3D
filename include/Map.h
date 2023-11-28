@@ -16,6 +16,8 @@ public:
     void move_map();
     void render_map(sf::RenderWindow &, sf::Vector2f const, float const, float const);
     bool has_collided(float, float, double);
+    int drawend(int const);
+    int drawstart(int const);
 
     std::vector< std::shared_ptr<Map_Tile> > map_tiles;
 

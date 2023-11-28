@@ -54,16 +54,7 @@ bool Map::has_collided(float x, float y, double radius)
 void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_vec, float const player_rot, float const player_radius)
 {
     sf::VertexArray lines(sf::Lines);
-    // Add two vertices for the first line
-    //lines.append(sf::Vertex(sf::Vector2f(100, 0), sf::Color::Red));
-    //lines.append(sf::Vertex(sf::Vector2f(200, 200), sf::Color::Red));
-
-    // Add two vertices for the second line
     
-
-    //window.clear();
-
-    // Draw the lines
     sf::Vector2f direction_vec {static_cast<float>(player_radius * std::cos(player_rot * M_PI / 180)),
                                 static_cast<float>(player_radius * std::sin(player_rot * M_PI / 180))};
     
@@ -74,7 +65,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
     
     std::cout << "ny iteration" << std::endl;
-    for (int x {0}; x < screen_width; ++x)
+    
+    for (int x {0}; x <= screen_width; ++x)
     {
         std::cout << "player rot " << player_rot << std::endl;
         std::cout << "dir vect x " << direction_vec.x << std::endl;
@@ -86,34 +78,38 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
         int map_x {player_x};
         int map_y {player_y};
-        std::cout << "map_x " << map_x << std::endl;
-        std::cout << "map_y " << map_y << std::endl;
+        //std::cout << "map_x " << map_x << std::endl;
+        //std::cout << "map_y " << map_y << std::endl;
 
-        float delta_x {256 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
-        float delta_y {256 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
+        float delta_x {64 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
+        float delta_y {64 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
 
 
-        std::cout << "delta_x " << delta_x << std::endl;
-        std::cout << "delta_y " << delta_y << std::endl;
+        //std::cout << "delta_x " << delta_x << std::endl;
+        //std::cout << "delta_y " << delta_y << std::endl;
 
         //float perp_wall_dist {};
 
         int step_x {static_cast<int>(std::copysign(1, ray_dir.x))};
         int step_y {static_cast<int>(std::copysign(1, ray_dir.y))};
 
-        std::cout << "step_x " << step_x << std::endl;
-        std::cout << "step_y " << step_y << std::endl;
+        //std::cout << "step_x " << step_x << std::endl;
+        //std::cout << "step_y " << step_y << std::endl;
 
-        float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + 0.5 + 0.5 * step_x) * delta_x)};
-        float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + 0.5 + 0.5 * step_x) * delta_y)};
+        //float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + 0.5 + 0.5 * step_x) * delta_x)};
+        //float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + 0.5 + 0.5 * step_x) * delta_y)};
 
-        std::cout << "side_dist_x " << side_dist_x << std::endl;
-        std::cout << "side_dist_y " << side_dist_y << std::endl;
+        float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 264) + (0.5 * step_x)) * delta_x)};
+        float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 264) + (0.5 * step_y)) * delta_y)};
+
+
+        //std::cout << "side_dist_x " << side_dist_x << std::endl;
+        //std::cout << "side_dist_y " << side_dist_y << std::endl;
 
         float distance_wall {};
 
         int side {};
-
+        int color;
         while(1)
         {
             if(side_dist_x < side_dist_y)
@@ -130,26 +126,54 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             }
             if (map_tiles.at(map_x + col_nr * map_y)->description == '1')
             {
+                color = 1;
+                break;
+            }
+            else if (map_tiles.at(map_x + col_nr * map_y)->description == '9')
+            {
+                color = 9;
                 break;
             }
         }
         if (side == 0)
         {
             distance_wall = side_dist_x - delta_x;
-            lines.append(sf::Vertex(sf::Vector2f(x, 0.5 * screen_height * (1 + 1 / distance_wall)), sf::Color::Red));
-            lines.append(sf::Vertex(sf::Vector2f(x, 0.5 * screen_height * (1 - 1 / distance_wall)), sf::Color::Red));
-            
+            int draw_start = drawstart(distance_wall);
+            int draw_end = drawend(distance_wall);
+
+            if (color == 1)
+            {
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Blue));
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Blue)); 
+            }
+            else
+            {
+                lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Red));
+                lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Red)); 
+            } 
         }
         else
         {
             distance_wall = side_dist_y - delta_y;
-            lines.append(sf::Vertex(sf::Vector2f(x, 0.5 * screen_height * (1 + 1 / distance_wall)), sf::Color::Blue));
-            lines.append(sf::Vertex(sf::Vector2f(x, 0.5 * screen_height * (1 - 1 / distance_wall)), sf::Color::Blue));
+            int draw_start = drawstart(distance_wall);
+            int draw_end = drawend(distance_wall);
+
+            if (color == 1)
+            {
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Blue));
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Blue)); 
+            }
+            else
+            {
+                lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Red));
+                lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Red));
+            }
+
         }
 
         //lines.append(sf::Vertex(sf::Vector2f(x,0.5 * screen_height +x), sf::Color::Red));
         //lines.append(sf::Vertex(sf::Vector2f(x,0.5 * screen_height -x), sf::Color::Red));
-        std::cout << distance_wall << std::endl;
+        //std::cout << distance_wall << std::endl;
         
 
 
@@ -158,7 +182,68 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     return;
 }
 
+int Map::drawstart(int const distance_wall)
+{
+    if (distance_wall <= 0) 
+    {
+        return 0;
+    }
 
+    int line_height {static_cast<int>(screen_height / distance_wall)};
+    int draw_midpoint {static_cast<int>(0.5 * screen_height)};
+    int draw_start {draw_midpoint - line_height / 2};
+    std::cout << "draw start " << draw_start << std::endl;
+
+    return draw_start;
+}
+
+int Map::drawend(int const distance_wall)
+{
+    if (distance_wall <= 0) 
+    {
+        return screen_height - 1;
+    }
+
+    int line_height {static_cast<int>(screen_height / distance_wall)};
+    int draw_midpoint {static_cast<int>(0.5 * screen_height)};
+    int draw_end {draw_midpoint + line_height / 2};
+    std::cout << "draw end " << draw_end << std::endl;
+
+    return draw_end;
+}
+
+
+/*
+int Map::drawstart(int const distance_wall)
+{
+    int line_height {static_cast<int>(screen_height / distance_wall)};
+    int draw_start {static_cast<int>(-line_height * 0.5 + screen_height * 0.5)};
+    std::cout << "draw start " << draw_start << std::endl;
+    if (draw_start < 0)
+    {
+        return 0;
+    }
+    else
+    {
+        return draw_start;
+    }
+}
+
+int Map::drawend(int const distance_wall)
+{
+    int line_height {static_cast<int>(screen_height / distance_wall)};
+    int draw_end {static_cast<int>(line_height * 0.5 + screen_height * 0.5)};
+    std::cout << "draw end " << draw_end << std::endl;
+    if (draw_end >= screen_height)
+    {
+        return screen_height - 1;
+    }
+    else
+    {
+        return draw_end;
+    }
+}
+*/
 
 
 /*
