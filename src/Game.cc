@@ -142,19 +142,19 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         if (game_objects.at(i)->is_expired())
         { 
-            if (typeid(game_objects.at(i)) == typeid(Melee))
+            if (typeid(*game_objects.at(i)) == typeid(Melee))
             {
                 score += 100.0;
             }
-            else if (typeid(game_objects.at(i)) == typeid(Range))
+            else if (typeid(*game_objects.at(i)) == typeid(Range))
             {
                 score += 200.0;
             }
-            else if (typeid(game_objects.at(i)) == typeid(Boss))
+            else if (typeid(*game_objects.at(i)) == typeid(Boss))
             {
                 score += 500.0;
             }
-            else if (typeid(game_objects.at(i)) == typeid(Star))
+            else if (typeid(*game_objects.at(i)) == typeid(Star))
             {
                 score += 25.0;
             }
@@ -190,9 +190,10 @@ void Game::render(sf::RenderWindow& window)
     }
 
     // HUD
-    player->render_hud(window);
 
     window.setView(window.getDefaultView());
+
+    player->render_hud(window, score, clock.getElapsedTime().asMilliseconds());
     return;
 }
 

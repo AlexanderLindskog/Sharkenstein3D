@@ -27,7 +27,7 @@ public:
     bool has_won() const;
     bool is_dead() const;
     void set_position(float const, float const);
-    void render_hud(sf::RenderWindow&);
+    void render_hud(sf::RenderWindow&, int, int);
     int get_hp();
 protected:
     int stars_left;
@@ -35,6 +35,7 @@ protected:
     sf::Vector2f next_movement;
     bool won_game;
     Map map;
+    sf::Font font;
 };
 
 #pragma GCC diagnostic pop
