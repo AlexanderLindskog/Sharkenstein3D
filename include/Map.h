@@ -18,6 +18,8 @@ public:
     bool has_collided(float, float, double);
     int drawend(int const);
     int drawstart(int const);
+    float len(sf::Vector2f);
+    float scalar_prod(sf::Vector2f, sf::Vector2f);
 
     std::vector< std::shared_ptr<Map_Tile> > map_tiles;
 
