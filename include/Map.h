@@ -16,8 +16,8 @@ public:
     void move_map();
     void render_map(sf::RenderWindow &, sf::Vector2f const, float const, float const);
     bool has_collided(float, float, double);
-    int drawend(int const);
-    int drawstart(int const);
+    int drawend(float const);
+    int drawstart(float const);
     float len(sf::Vector2f);
     float scalar_prod(sf::Vector2f, sf::Vector2f);
 
@@ -29,6 +29,7 @@ public:
     int screen_height = 720;
     int map_width = 50;
     int map_height = 20;
+    int wall_height = 256;
 
 };
 

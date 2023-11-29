@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <cmath>
+#include <limits>
 
 Map::Map(std::map<std::string,sf::Texture>& textures) 
 : map_tiles{}, col_nr{}, row_nr{}
@@ -57,12 +58,12 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     sf::VertexArray lines(sf::Lines);
     
     // Vektor som pekar i den riktning som spelaren tittar
-    sf::Vector2f direction_vec {static_cast<float>(player_radius * std::cos(player_rot * M_PI / 180)),
-                                static_cast<float>(player_radius * std::sin(player_rot * M_PI / 180))};
+    sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
+                                static_cast<float>(std::sin(player_rot * M_PI / 180))};
     
     // Vektor som är ortagonal mot riktnings vektorn, ger kamera planet.
-    sf::Vector2f plane_vec {static_cast<float>(- player_radius * std::sin(player_rot * M_PI / 180)),
-                            static_cast<float>(player_radius * std::cos(player_rot * M_PI / 180))};
+    sf::Vector2f plane_vec {static_cast<float>(-std::sin(player_rot * M_PI / 180)),
+                            static_cast<float>(std::cos(player_rot * M_PI / 180))};
 
     //Beräkar rutan spelaren befinner sig i
     int player_x { static_cast<int>(std::floor(player_pos_vec.x / (64*4)))};
@@ -71,22 +72,22 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     // Loopar över 
     for (int x {0}; x <= screen_width; ++x)
     {
-
+        //std::cout << x << std::endl;
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
 
         int map_x {player_x};
         int map_y {player_y};
 
-        float delta_x {64* 4 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
-        float delta_y {64* 4 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
+        float delta_x {16 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
+        float delta_y {16 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
 
 
         //std::cout << "delta_x " << delta_x << std::endl;
         //std::cout << "delta_y " << delta_y << std::endl;
 
-        int step_x {static_cast<int>(std::copysign(1, ray_dir.x))};
-        int step_y {static_cast<int>(std::copysign(1, ray_dir.y))};
+        //int step_x {static_cast<int>(std::copysign(1, ray_dir.x))};
+        //int step_y {static_cast<int>(std::copysign(1, ray_dir.y))};
 
         //std::cout << "step_x " << step_x << std::endl;
         //std::cout << "step_y " << step_y << std::endl;
@@ -94,8 +95,37 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         //float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + 0.5 + 0.5 * step_x) * delta_x)};
         //float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + 0.5 + 0.5 * step_x) * delta_y)};
 
-        float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + (0.5 * step_x)) * delta_x)};
-        float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + (0.5 * step_y)) * delta_y)};
+       // float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + (0.5 * step_x)) * delta_x)};
+        //float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + (0.5 * step_y)) * delta_y)};
+
+
+        int step_x {};
+        int step_y {};
+
+        float side_dist_x {};
+        float side_dist_y {};
+
+        if (ray_dir.x < 0)
+        {
+            step_x = -1;
+            side_dist_x = (player_pos_vec.x/256 - map_x) * delta_x;
+        }
+        else
+        {
+            step_x = 1;
+            side_dist_x = (-player_pos_vec.x/256 + map_x + 1.0) * delta_x;
+
+        }
+        if (ray_dir.y < 0)
+        {
+            step_y = -1;
+            side_dist_y = (player_pos_vec.y/256 - map_y) * delta_y;
+        }
+        else
+        {
+            step_y = 1;
+            side_dist_y = (-player_pos_vec.y/256 + map_y + 1.0) * delta_y;
+        }
 
 
         //std::cout << "side_dist_x " << side_dist_x << std::endl;
@@ -132,7 +162,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         }
         if (side == 0)
         {
-            distance_wall = std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))))*(side_dist_x-delta_x-len(ray_dir));
+            distance_wall = (side_dist_x-delta_x-len(ray_dir)) / std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))));
+            std::cout << "x" << distance_wall << std::endl;
             int draw_start = drawstart(distance_wall);
             int draw_end = drawend(distance_wall);
 
@@ -149,14 +180,15 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         }
         else
         {
-            distance_wall = std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))))*(side_dist_y-delta_y-len(ray_dir));
+            distance_wall = (side_dist_y-delta_y-len(ray_dir)) / std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))));
+            std::cout << "y" << distance_wall << std::endl;
             int draw_start = drawstart(distance_wall);
             int draw_end = drawend(distance_wall);
 
             if (color == 1)
             {
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Blue));
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Blue)); 
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Red));
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Red)); 
             }
             else
             {
@@ -177,31 +209,29 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     return;
 }
 
-int Map::drawstart(int const distance_wall)
+int Map::drawstart(float const distance_wall)
 {
-    if (distance_wall <= 0) 
+    if (distance_wall <= std::numeric_limits<float>::epsilon()) 
     {
         return 0;
     }
-
-    int line_height {static_cast<int>(screen_height / distance_wall)};
-    int draw_midpoint {static_cast<int>(0.5 * screen_height)};
-    int draw_start {draw_midpoint - line_height / 2};
+    float line_height {static_cast<float>(4 * wall_height / distance_wall)};
+    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
+    float draw_start {draw_midpoint - line_height / 2};
     //std::cout << "draw start " << draw_start << std::endl;
 
     return draw_start;
 }
 
-int Map::drawend(int const distance_wall)
+int Map::drawend(float const distance_wall)
 {
-    if (distance_wall <= 0) 
+    if (distance_wall <= std::numeric_limits<float>::epsilon()) 
     {
         return screen_height - 1;
     }
-
-    int line_height {static_cast<int>(screen_height / distance_wall)};
-    int draw_midpoint {static_cast<int>(0.5 * screen_height)};
-    int draw_end {draw_midpoint + line_height / 2};
+    float line_height {static_cast<float>(4 * wall_height / distance_wall)};
+    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
+    float draw_end {draw_midpoint + line_height / 2};
     //std::cout << "draw end " << draw_end << std::endl;
 
     return draw_end;
@@ -218,37 +248,7 @@ float Map::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
 }
 
 
-/*
-int Map::drawstart(int const distance_wall)
-{
-    int line_height {static_cast<int>(screen_height / distance_wall)};
-    int draw_start {static_cast<int>(-line_height * 0.5 + screen_height * 0.5)};
-    std::cout << "draw start " << draw_start << std::endl;
-    if (draw_start < 0)
-    {
-        return 0;
-    }
-    else
-    {
-        return draw_start;
-    }
-}
 
-int Map::drawend(int const distance_wall)
-{
-    int line_height {static_cast<int>(screen_height / distance_wall)};
-    int draw_end {static_cast<int>(line_height * 0.5 + screen_height * 0.5)};
-    std::cout << "draw end " << draw_end << std::endl;
-    if (draw_end >= screen_height)
-    {
-        return screen_height - 1;
-    }
-    else
-    {
-        return draw_end;
-    }
-}
-*/
 
 
 /*
