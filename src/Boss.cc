@@ -12,11 +12,10 @@
 #include "Star.h"
 #include "Chainpowerup.h"
 
-Boss::Boss(Data& game_data,
+Boss::Boss(Data& game_data, Data_desc const& description,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
-: Enemy{26 * 4 * 64, 6 * 4 * 64, game_data, theta, 10, 0, p_ptr, map}, speed{200}
+: Enemy{26 * 4 * 64, 6 * 4 * 64, game_data, description, theta, 10, 0, p_ptr, map}, speed{200}
 {
-    set_up_sprite(game_data.textures["boss"]);
 }
 
 void Boss::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
@@ -30,7 +29,7 @@ void Boss::handle_collision(Game_Object* game_object, std::vector<std::shared_pt
         }
         else
         {
-            game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, 0));
+            game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, Data_desc {"star", "2"}, 0));
             expired = true;
         }
     }
@@ -98,9 +97,14 @@ void Boss::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)
             offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180 + M_PI_2);
             offset += position_vec;
 
-            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, angle + 90 + i * 15));
+            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "2"}, angle + 90 + i * 15));
         }
         
         weapon_cooldown = 1;
     }
+}
+
+std::string Boss::get_type_name() 
+{
+    return "boss";
 }

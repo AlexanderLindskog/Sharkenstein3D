@@ -7,16 +7,25 @@
 #include <iostream>
 #include <memory>
 
-Game_Object::Game_Object(float const x, float const y, Data& game_data, float const& theta)
+Game_Object::Game_Object(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
 : sprite{}, position_vec{sf::Vector2f(x,y)}, angle{theta}, radius{50}, expired{false}, game_data{game_data}
-{}
+{
+    if ( auto iter = game_data.textures.find(description.texture_string); iter != game_data.textures.end() )
+    {
+        set_up_sprite(iter->second);
+    }
+    else
+    {
+        set_up_sprite(game_data.textures["no_texture"]);
+    }
+}
 
 void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
-{
-    sprite.setTexture(texture);
-    sprite.setPosition(position_vec);
-    sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
-    sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+{   
+        sprite.setTexture(texture);
+        sprite.setPosition(position_vec);
+        sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
+        sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
     return;
 }
 

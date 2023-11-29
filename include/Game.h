@@ -26,6 +26,7 @@ public:
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
     void load_textures();
+    void add_texture(std::string, std::string);
 
 private:
     Data game_data;

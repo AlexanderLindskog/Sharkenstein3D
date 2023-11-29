@@ -5,10 +5,9 @@
 #include <vector>
 #include "Data.h"
 
-Explosion::Explosion(float const x, float const y, Data& game_data, float const& theta)
-: Static{x, y, game_data, theta}, time_alive{0.f}, explosion_buffer{}, explosion_sound{}
+Explosion::Explosion(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
+: Static{x, y, game_data, description, theta}, time_alive{0.f}, explosion_buffer{}, explosion_sound{}
 {
-    set_up_sprite(game_data.textures["explosion"]);
     if (!explosion_buffer.loadFromFile("resources/explosion2.ogg"))
     {
         throw std::logic_error("Could not load exlposion.ogg");
@@ -25,4 +24,9 @@ void Explosion::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game
     {
         expired = true;
     }
+}
+
+std::string Explosion::get_type_name() 
+{
+    return "explosion";
 }
