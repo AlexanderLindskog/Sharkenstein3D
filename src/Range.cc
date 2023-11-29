@@ -9,11 +9,10 @@
 #include "Data.h"
 #include <memory>
 
-Range::Range(float const x, float const y, Data& game_data,
+Range::Range(float const x, float const y, Data& game_data, Data_desc const& description,
              float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
-: Enemy{x, y, game_data, theta, 2, 0, p_ptr, map}
+: Enemy{x, y, game_data, description, theta, 2, 0, p_ptr, map}
 {
-    set_up_sprite(game_data.textures["range"]);
 }
 
 
@@ -48,9 +47,13 @@ void Range::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector
         offset.y = 2 * radius * sin(angle * M_PI / 180 + M_PI_2);
         offset += position_vec;
 
-        object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, angle + 90));
+        object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"1", "2"}, angle + 90));
         
         weapon_cooldown = 1;
     }
 }
 
+std::string Range::get_type_name() 
+{
+    return "range";
+}

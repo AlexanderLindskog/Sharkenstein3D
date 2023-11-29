@@ -1,7 +1,7 @@
 #include "Chainsaw.h"
 
-Chainsaw::Chainsaw(Game_Object* const player, Data& game_data)
-: Weapon{player, game_data}, duration{20}
+Chainsaw::Chainsaw(Game_Object* const player, Data& game_data, Data_desc const& description)
+: Weapon{player, game_data, description}, duration{20}
 {}
 
 void Chainsaw::handle_collision(Game_Object* const)
@@ -27,4 +27,9 @@ void Chainsaw::use(Game_Object* const player, std::vector<Game_Object*>& game_ob
         Game_Object* projectile = new Projectile{offset.x, offset.y, "resources/images/missile.png", player->get_angle()};
         game_objects.push_back(projectile);
     }
+}
+
+std::string Chainsaw::get_type_name() 
+{
+    return "chainsaw";
 }

@@ -8,10 +8,9 @@
 #include <iostream>
 #include <memory>
 
-Chainpowerup::Chainpowerup(std::shared_ptr<Game_Object> const& init_player, Data& game_data)
-: Weapon{init_player, game_data, 20}
+Chainpowerup::Chainpowerup(std::shared_ptr<Game_Object> const& init_player, Data& game_data, Data_desc const& description)
+: Weapon{init_player, game_data, description, 20}
 {
-    set_up_sprite(game_data.textures["chainsaw"]);
 }
 
 void Chainpowerup::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
@@ -50,4 +49,9 @@ void Chainpowerup::render(sf::RenderWindow & window)
 void Chainpowerup::set_expired()
 {
     expired = true;
+}
+
+std::string Chainpowerup::get_type_name() 
+{
+    return "chainpowerup";
 }
