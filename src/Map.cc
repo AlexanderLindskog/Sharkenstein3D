@@ -53,42 +53,37 @@ bool Map::has_collided(float x, float y, double radius)
 
 void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_vec, float const player_rot, float const player_radius)
 {
+    // Lista med alla linjer som ska ritas ut
     sf::VertexArray lines(sf::Lines);
     
+    // Vektor som pekar i den riktning som spelaren tittar
     sf::Vector2f direction_vec {static_cast<float>(player_radius * std::cos(player_rot * M_PI / 180)),
                                 static_cast<float>(player_radius * std::sin(player_rot * M_PI / 180))};
     
+    // Vektor som är ortagonal mot riktnings vektorn, ger kamera planet.
     sf::Vector2f plane_vec {static_cast<float>(- player_radius * std::sin(player_rot * M_PI / 180)),
                             static_cast<float>(player_radius * std::cos(player_rot * M_PI / 180))};
 
+    //Beräkar rutan spelaren befinner sig i
     int player_x { static_cast<int>(std::floor(player_pos_vec.x / (64*4)))};
     int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
     
-    std::cout << "ny iteration" << std::endl;
-    
+    // Loopar över 
     for (int x {0}; x <= screen_width; ++x)
     {
-        std::cout << "player rot " << player_rot << std::endl;
-        std::cout << "dir vect x " << direction_vec.x << std::endl;
-        std::cout << "dir vect y " << direction_vec.y << std::endl;
 
-        float camera_x {static_cast<float>(2 * x / screen_width - 1)};
+        float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
-        std::cout << ray_dir.x << "  " << ray_dir.y << std::endl;
 
         int map_x {player_x};
         int map_y {player_y};
-        //std::cout << "map_x " << map_x << std::endl;
-        //std::cout << "map_y " << map_y << std::endl;
 
-        float delta_x {64 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
-        float delta_y {64 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
+        float delta_x {64* 4 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
+        float delta_y {64* 4 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
 
 
         //std::cout << "delta_x " << delta_x << std::endl;
         //std::cout << "delta_y " << delta_y << std::endl;
-
-        //float perp_wall_dist {};
 
         int step_x {static_cast<int>(std::copysign(1, ray_dir.x))};
         int step_y {static_cast<int>(std::copysign(1, ray_dir.y))};
@@ -99,8 +94,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         //float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + 0.5 + 0.5 * step_x) * delta_x)};
         //float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + 0.5 + 0.5 * step_x) * delta_y)};
 
-        float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 264) + (0.5 * step_x)) * delta_x)};
-        float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 264) + (0.5 * step_y)) * delta_y)};
+        float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + (0.5 * step_x)) * delta_x)};
+        float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + (0.5 * step_y)) * delta_y)};
 
 
         //std::cout << "side_dist_x " << side_dist_x << std::endl;
@@ -137,7 +132,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         }
         if (side == 0)
         {
-            distance_wall = side_dist_x - delta_x;
+            distance_wall = std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))))*(side_dist_x-delta_x-len(ray_dir));
             int draw_start = drawstart(distance_wall);
             int draw_end = drawend(distance_wall);
 
@@ -154,7 +149,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         }
         else
         {
-            distance_wall = side_dist_y - delta_y;
+            distance_wall = std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))))*(side_dist_y-delta_y-len(ray_dir));
             int draw_start = drawstart(distance_wall);
             int draw_end = drawend(distance_wall);
 
@@ -192,7 +187,7 @@ int Map::drawstart(int const distance_wall)
     int line_height {static_cast<int>(screen_height / distance_wall)};
     int draw_midpoint {static_cast<int>(0.5 * screen_height)};
     int draw_start {draw_midpoint - line_height / 2};
-    std::cout << "draw start " << draw_start << std::endl;
+    //std::cout << "draw start " << draw_start << std::endl;
 
     return draw_start;
 }
@@ -207,9 +202,19 @@ int Map::drawend(int const distance_wall)
     int line_height {static_cast<int>(screen_height / distance_wall)};
     int draw_midpoint {static_cast<int>(0.5 * screen_height)};
     int draw_end {draw_midpoint + line_height / 2};
-    std::cout << "draw end " << draw_end << std::endl;
+    //std::cout << "draw end " << draw_end << std::endl;
 
     return draw_end;
+}
+
+float Map::len(sf::Vector2f const vect)
+{
+    return std::sqrt(vect.x*vect.x + vect.y * vect.y);
+}
+
+float Map::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
+{
+    return vect1.x*vect2.x + vect1.y*vect2.y; 
 }
 
 
