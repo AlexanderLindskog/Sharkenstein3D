@@ -29,7 +29,7 @@ void Boss::handle_collision(Game_Object* game_object, std::vector<std::shared_pt
         }
         else
         {
-            game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, Data_desc {"star", "star"}, 0));
+            game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, Data_desc {"grand_star", "grand_star"}, 0));
             expired = true;
         }
     }

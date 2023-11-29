@@ -220,6 +220,7 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
 void Game::load_textures()
 {   
     add_texture("star", "resources/images/star.png");
+    add_texture("grand_star", "resources/images/grand_star.png");
     add_texture("cobble", "resources/images/cobblestone.png");
     add_texture("brick", "resources/images/bricks.png");
     add_texture("player", "resources/images/shooter.png");
@@ -232,7 +233,6 @@ void Game::load_textures()
     add_texture("chainsaw", "resources/images/chainsaw.png");
     add_texture("chainpowerup", "resources/images/chainpowerup.png");
     add_texture("no_texture", "resources/images/no_texture.png");
-    
 }
 
 void Game::add_texture(std::string texture_key, std::string texture_source)

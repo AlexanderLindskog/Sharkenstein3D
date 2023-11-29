@@ -130,7 +130,6 @@ void Player::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & 
 
 void Player::get_next_movement(sf::Time const& t_delta)
 {   
-    int speed{300};
     next_movement.x = 0.f;
     next_movement.y = 0.f;
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))//W
