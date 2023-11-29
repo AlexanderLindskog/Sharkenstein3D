@@ -9,7 +9,7 @@
 #include <memory>
 
 Chainpowerup::Chainpowerup(std::shared_ptr<Game_Object> const& init_player, Data& game_data, Data_desc const& description)
-: Weapon{init_player, game_data, description, 20}
+: Weapon{init_player, game_data, description}
 {
 }
 
@@ -44,11 +44,6 @@ void Chainpowerup::render(sf::RenderWindow & window)
     sprite.setPosition(position_vec);
     sprite.setRotation(angle);
     window.draw(sprite); 
-}
-
-void Chainpowerup::set_expired()
-{
-    expired = true;
 }
 
 std::string Chainpowerup::get_type_name() 

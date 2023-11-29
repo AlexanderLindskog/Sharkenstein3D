@@ -9,13 +9,8 @@
 #include <iostream>
 
 Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, Data& game_data, Data_desc const& description)
-: Weapon{init_player, game_data, description, 0.5}
+: Weapon{init_player, game_data, description}
 {
-}
-
-void Rocket_Launcher::set_expired()
-{
-    expired = true;
 }
 
 void Rocket_Launcher::update(sf::Time const& t_delta,
@@ -41,9 +36,9 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
         sf::Vector2f projectile_offset {position_vec};
         projectile_offset.x += 2 * radius * cos(angle * M_PI / 180);
         projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
-        game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, Data_desc {"projectile", "2"}, angle));
+        game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, Data_desc {"projectile", "projectile"}, angle));
         
-        weapon_time = 0.5;
+        weapon_time = game_data.stats.at(get_type_name()).at("weapon_time");
     }
 }
 

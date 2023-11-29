@@ -18,7 +18,9 @@
 #include "Data.h"
 
 Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map const& map)
-: Mortal{x, y, game_data, description, theta, 3, 1}, stars_left{8}, weapon{}, next_movement{}, won_game{false}, map{map}
+: Mortal{x, y, game_data, description, theta}, stars_left{},
+  angular_velocity{game_data.stats.at(description.data_string).at("angular_velocity")},
+  weapon{}, next_movement{}, won_game{false}, map{map}
 {}
 
 void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
@@ -29,8 +31,13 @@ void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects
     {
         throw std::runtime_error("Attempted to use a null shared_ptr.");
     }
-    weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data, Data_desc {"rocket_launcher", "2"});
+    weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
     game_objects.push_back(weapon);
+}
+
+void Player::set_stars_left(Data const& game_data)
+{
+    stars_left = game_data.stars;
 }
 
 void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
@@ -42,14 +49,13 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
     } 
     if (typeid(*game_object) == typeid(Star))
     {
+        if (stars_left == 1)
+        {
+            object_vector.push_back(std::make_shared<Boss>(game_data, Data_desc {"boss", "boss"}, 0, shared_from_this(), map));
+        }
         if (stars_left > 0)
         {
             --stars_left;
-        }
-        if (stars_left == 1)
-        {
-            //won_game = true;
-            object_vector.push_back(std::make_shared<Boss>(game_data, Data_desc {"boss", "2"}, 0, shared_from_this(), map));
         }
         else if (stars_left == 0)
         {
@@ -59,7 +65,7 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
     if (typeid(*game_object) == typeid(Power_Up))
     {
         weapon->set_expired();
-        weapon = std::make_shared<Chainpowerup>(shared_from_this(), game_data, Data_desc {"chainsaw", "2"});
+        weapon = std::make_shared<Chainpowerup>(shared_from_this(), game_data, Data_desc {"chainsaw", "chainsaw"});
         object_vector.push_back(weapon);
     }
 }
@@ -69,11 +75,11 @@ void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Ob
     // Rotation
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
     {
-        angle -= 300 * t_delta.asSeconds();
+        angle -= angular_velocity * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
     {
-        angle += 300 * t_delta.asSeconds();
+        angle += angular_velocity * t_delta.asSeconds();
     }
 
     // Movement
@@ -90,7 +96,7 @@ void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Ob
     // Return to default weapon if current is expired
     if (weapon->is_expired())
     {
-        weapon = std::make_shared<Rocket_Launcher>(shared_from_this(), game_data, Data_desc {"rocket_launcher", "2"});
+        weapon = std::make_shared<Rocket_Launcher>(shared_from_this(), game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
         object_vector.push_back(weapon);
     }
 }

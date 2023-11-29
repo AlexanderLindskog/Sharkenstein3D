@@ -39,6 +39,7 @@ Game::Game()
 {   
     load_textures();
     load_stats();
+    load_sounds();
     view.zoom(2.f);
 
     int map_size_x {};
@@ -46,37 +47,36 @@ Game::Game()
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "2"}, 0, map);
+    player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "player"}, 0, map);
     game_objects.push_back(player);
     player->init_weapon(game_objects);
 
     // Spawn Game_Objects from Map
     for (auto const& map_tile : map.map_tiles)
     {   
-        int current_x = (map_tile -> x)*4*64 + 2*64;
-        int current_y = (map_tile -> y)*4*64 + 2*64;
+        float current_x {((map_tile -> x) + 0.5f)*4*64};
+        float current_y {((map_tile -> y) + 0.5f)*4*64};
 
         switch (map_tile -> description)
         {
-        case '2':
-            // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(std::make_shared<Star>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, Data_desc {"star", "2"}, 0));
+        case 'S':  // Star
+            game_objects.push_back(std::make_shared<Star>(current_x, current_y, game_data, Data_desc {"star", "star"}, 0));
+            ++game_data.stars;
             break;
-        case '3':
-            // lägg in hajar på platser där det står 3
-            game_objects.push_back(std::make_shared<Melee>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, Data_desc {"melee", "2"}, 0, player, map));
+        case 'M':  // Melee
+            game_objects.push_back(std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
             break;
-        case '5':
-            // lägg in range på platser där det står 5
-            game_objects.push_back(std::make_shared<Range>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, Data_desc {"range", "2"}, 0, player, map));
+        case 'R':  // Range
+            game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
             break;
-        case '4':
-            // lägg till spelare på platser där det står 4
-            player->set_position(static_cast<float>(current_x), static_cast<float>(current_y));
+        case 'P':  // Player
+            player->set_position(current_x, current_y);
             break;
-        case 'C':
-            // lägg in powerup på plater där det står C
-            game_objects.push_back(std::make_shared<Power_Up>(current_x, current_y, game_data, Data_desc {"chainpowerup", "2"}, 0));
+        case 'C': // Chainpowerup
+            game_objects.push_back(std::make_shared<Power_Up>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
+            break;
+        case 'B':  // Boss
+            game_data.boss_spawn = sf::Vector2f(current_x, current_y);
             break;
         default:
             break;
@@ -90,6 +90,7 @@ Game::Game()
             map_size_y = map_tile->y;
         }
     }
+    player->set_stars_left(game_data);
 
     // Make Map_Tiles a single sprite
     map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
@@ -283,4 +284,12 @@ void Game::load_stats()
     }
 
     input_file.close();
+}
+
+void Game::load_sounds()
+{
+    if (!game_data.sounds["explosion"].loadFromFile("resources/explosion2.ogg"))
+    {
+        throw std::logic_error("Could not load exlposion.ogg");
+    }
 }

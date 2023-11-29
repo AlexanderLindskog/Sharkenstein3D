@@ -1,6 +1,6 @@
 *,radius,speed,hp,weapon_time,invincibility,angular_velocity
 star,50,0,0,0,0,0
-power_up,50,0,0,0,0,0
+chainpowerup,50,0,0,0,0,0
 explosion,50,0,0,0,0,0
 projectile,30,300,0,0,0,0
 melee,60,200,3,0,0.5,0

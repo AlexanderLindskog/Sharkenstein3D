@@ -21,7 +21,6 @@ public:
     void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) override;
     virtual std::string get_type_name() override;
 private:
-    float speed;
 };
 
 #endif

@@ -16,7 +16,6 @@ public:
                      std::vector<std::shared_ptr<Game_Object>>&) override;
 
     void render(sf::RenderWindow &) override;
-    void set_expired() override;
     virtual std::string get_type_name() override;
 
 private:
