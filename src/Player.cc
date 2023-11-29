@@ -15,6 +15,7 @@
 #include "Rocket_Launcher.h"
 #include "Power_Up.h"
 #include "Chainpowerup.h"
+#include "Chainsaw.h"
 #include "Data.h"
 
 Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map const& map)
@@ -62,10 +63,10 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
             won_game = true;
         }
     }
-    if (typeid(*game_object) == typeid(Power_Up))
+    if (typeid(*game_object) == typeid(Chainpowerup))
     {
         weapon->set_expired();
-        weapon = std::make_shared<Chainpowerup>(shared_from_this(), game_data, Data_desc {"chainsaw", "chainsaw"});
+        weapon = std::make_shared<Chainsaw>(shared_from_this(), game_data, Data_desc {"chainsaw", "chainsaw"});
         object_vector.push_back(weapon);
     }
 }

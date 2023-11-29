@@ -7,7 +7,7 @@
 #include <vector>
 #include <string>
 #include <iostream>
-#include "Chainpowerup.h"
+#include "Chainsaw.h"
 #include "Data.h"
 #include <memory>
 #include <limits>
@@ -21,7 +21,7 @@ Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& des
 void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
     
-    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
+    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainsaw))
     {
         if (hp != 1)
         {

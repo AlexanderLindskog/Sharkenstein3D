@@ -73,7 +73,7 @@ Game::Game()
             player->set_position(current_x, current_y);
             break;
         case 'C': // Chainpowerup
-            game_objects.push_back(std::make_shared<Power_Up>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
+            game_objects.push_back(std::make_shared<Chainpowerup>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
             break;
         case 'B':  // Boss
             game_data.boss_spawn = sf::Vector2f(current_x, current_y);

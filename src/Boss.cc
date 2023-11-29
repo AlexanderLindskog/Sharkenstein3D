@@ -11,7 +11,7 @@
 #include <string>
 #include "Data.h"
 #include "Star.h"
-#include "Chainpowerup.h"
+#include "Chainsaw.h"
 
 Boss::Boss(Data& game_data, Data_desc const& description,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
@@ -21,7 +21,7 @@ Boss::Boss(Data& game_data, Data_desc const& description,
 
 void Boss::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
-    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
+    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainsaw))
     {
         if (hp != 1)
         {
