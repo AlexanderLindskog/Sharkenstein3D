@@ -14,7 +14,7 @@ public:
     virtual ~Dynamic() = default;
 
 protected:
-    
+    float speed;
 };
 
 #endif // Dynamic

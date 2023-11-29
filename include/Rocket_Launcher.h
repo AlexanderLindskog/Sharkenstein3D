@@ -16,7 +16,6 @@ public:
 
     void update(sf::Time const&,
                 std::vector<std::shared_ptr<Game_Object>>&) override;
-    void set_expired() override;
     virtual std::string get_type_name() override;
 
 protected:

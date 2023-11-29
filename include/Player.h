@@ -24,6 +24,7 @@ public:
     void map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> & game_objects) override;
     void get_next_movement(sf::Time const&);
     void init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects);
+    void set_stars_left(Data const&);
     bool has_won() const;
     bool is_dead() const;
     void set_position(float const, float const);
@@ -32,6 +33,7 @@ public:
     virtual std::string get_type_name() override;
 protected:
     int stars_left;
+    float angular_velocity;
     std::shared_ptr<Weapon> weapon;
     sf::Vector2f next_movement;
     bool won_game;

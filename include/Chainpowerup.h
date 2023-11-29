@@ -1,25 +1,18 @@
-#if !defined(CHAINSAWPOWERUP)
-#define CHAINSAWPOWERUP
+#if !defined(CHAINPOWERUP)
+#define CHAINPOWERUP
 
-#include "Weapon.h"
-#include <SFML/Graphics.hpp>
-#include <vector>
+#include "Power_Up.h"
 #include "Data.h"
 
-class Chainpowerup : public Weapon
+class Chainpowerup : public Power_Up
 {
 public:
-    Chainpowerup(std::shared_ptr<Game_Object> const&, Data&, Data_desc const&);
+    Chainpowerup(float const, float const, Data&, Data_desc const&, float const&);
+    ~Chainpowerup() = default;
 
-    void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
-    void update(sf::Time const&,
-                     std::vector<std::shared_ptr<Game_Object>>&) override;
-
-    void render(sf::RenderWindow &) override;
-    void set_expired() override;
     virtual std::string get_type_name() override;
+protected:
 
-private:
 };
 
 #endif

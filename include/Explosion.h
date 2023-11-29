@@ -17,7 +17,6 @@ public:
     virtual std::string get_type_name() override;
 private:
     float time_alive;
-    sf::SoundBuffer explosion_buffer;
     sf::Sound explosion_sound;
 };
 

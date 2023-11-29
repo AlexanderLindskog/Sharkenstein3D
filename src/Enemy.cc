@@ -7,20 +7,21 @@
 #include <vector>
 #include <string>
 #include <iostream>
-#include "Chainpowerup.h"
+#include "Chainsaw.h"
 #include "Data.h"
 #include <memory>
 #include <limits>
 
 Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta,
-             int init_hp, float invincibility, std::shared_ptr<Player> const& p_ptr, Map const& map)
-: Mortal{x, y, game_data, description, theta, init_hp, invincibility}, player_ptr{p_ptr}, map{map}
+             std::shared_ptr<Player> const& p_ptr, Map const& map)
+: Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map},
+  weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
 {}
 
 void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
     
-    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainpowerup))
+    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainsaw))
     {
         if (hp != 1)
         {
@@ -96,5 +97,4 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
             }
         }
     }
-    
 }

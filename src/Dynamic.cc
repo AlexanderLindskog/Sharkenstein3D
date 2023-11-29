@@ -3,5 +3,6 @@
 #include <string>
 
 Dynamic::Dynamic(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
-: Game_Object{x, y, game_data, description, theta}
+: Game_Object{x, y, game_data, description, theta},
+  speed{game_data.stats.at(description.data_string).at("speed")}
 {}
