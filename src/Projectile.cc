@@ -10,10 +10,9 @@
 #include "Range.h"
 #include "Data.h"
 
-Projectile::Projectile(float const x, float const y, Data& game_data, float const& angle)
-: Dynamic(x, y, game_data, angle)
+Projectile::Projectile(float const x, float const y, Data& game_data, Data_desc const& description, float const& angle)
+: Dynamic(x, y, game_data, description, angle)
 {
-    set_up_sprite(game_data.textures["projectile"]);
     radius = 20;
 }
 
@@ -28,7 +27,8 @@ void Projectile::handle_collision(Game_Object* game_object, std::vector<std::sha
     if(typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Range) || typeid(*game_object) == typeid(Boss) ||typeid(*game_object) == typeid(Player))
     {
         expired = true;
-        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, game_data, 0));
+        //Data_desc test{"1", "2"};
+        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, game_data, Data_desc {"explosion", "2"}, 0));
     }
 }
 
@@ -37,6 +37,12 @@ void Projectile::map_collision(Map& map, std::vector<std::shared_ptr<Game_Object
     if( map.has_collided(get_position().x, get_position().y, get_radius() ) == true)
     {   
         expired = true;
-        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, game_data, 0));
+        //Data_desc test{"1", "2"};
+        object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, game_data, Data_desc {"explosion", "2"}, 0));
     }
+}
+
+std::string Projectile::get_type_name() 
+{
+    return "projectile";
 }

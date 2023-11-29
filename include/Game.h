@@ -27,6 +27,7 @@ public:
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
     void load_textures();
     void load_stats();
+    void add_texture(std::string, std::string);
 
 private:
     Data game_data;

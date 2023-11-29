@@ -12,7 +12,7 @@
 class Game_Object
 {
 public:
-    Game_Object(float const, float const, Data&, float const& = 0);
+    Game_Object(float const, float const, Data&, Data_desc const&, float const& = 0.f);
     virtual ~Game_Object() = default;
 
     virtual float get_angle();
@@ -25,6 +25,7 @@ public:
     virtual bool is_expired() const;
     virtual void map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> &);
     virtual void set_up_sprite(sf::Texture&, float = 1);
+    virtual std::string get_type_name() = 0;
 
 protected:
     sf::Sprite sprite;

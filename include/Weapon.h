@@ -12,7 +12,7 @@
 class Weapon : public Dynamic
 {
 public:
-    Weapon(std::shared_ptr<Game_Object> const&, Data&, float);
+    Weapon(std::shared_ptr<Game_Object> const&, Data&, Data_desc const&, float);
     virtual ~Weapon() = default;
     virtual void set_expired() = 0;
     
