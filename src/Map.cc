@@ -82,7 +82,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
 
         int p = y - screen_height / 2;
-        float pos_z = 0.5 * 256.f;
+        float pos_z = screen_width/4;   //320
 
         float row_distance = pos_z/p;
 
@@ -101,21 +101,22 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (64.f*4.f) - cell.x),
                                           63*(floor_vec.y / (64.f*4.f) - cell.y)};
 
-            if(x == 100)
-            {
-                //std::cout << floor_step.x << ' ' << floor_step.y << " \n";
-                //std::cout << floor_vec.x << ' ' << floor_vec.y << " \n";
-                //std::cout << tex_cord_floor.x << ' ' << tex_cord_floor.y << " \n";
-        }
             floor_vec = floor_vec + 256.f*floor_step;
-            floor.append(sf::Vertex(sf::Vector2f(x,y),
-                         tex_cord_floor));
+            floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
         }
     }
 
     sf::RenderStates states_floor;
-    states_floor.texture = &textures["cobble"];
+    states_floor.texture = &textures["wood_floor"];
     window.draw(floor,states_floor);
+
+
+    sf::VertexArray shade(sf::Quads);
+    shade.append(sf::Vertex(sf::Vector2f(0,720),sf::Color(10,10,10,0)));
+    shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
+    shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
+    shade.append(sf::Vertex(sf::Vector2f(1280,720),sf::Color(10,10,10,0)));
+    window.draw(shade);
 
     //////////////////////////////////////////////////////////////////////////
 
@@ -191,22 +192,33 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
         int draw_start{};
         int draw_end{};
-        sf::Color color {255,255,255,255};
+        sf::Color color {0,0,0};
+        int fade_dist {15};
 
         if (side == 0)
         {
             distance_wall = (side_dist_x-delta_x);
             draw_start = drawstart(distance_wall);
-            draw_end = drawend(distance_wall);            
+            draw_end = drawend(distance_wall);
+            if (distance_wall < fade_dist)
+            {
+                color.r = 255 * (1 - distance_wall / fade_dist);
+                color.g = 255 * (1 - distance_wall / fade_dist);
+                color.b = 255 * (1 - distance_wall / fade_dist);
+            }          
         }
         else
         {
             distance_wall = (side_dist_y-delta_y);
             draw_start = drawstart(distance_wall);
             draw_end = drawend(distance_wall);
-            color.r = 200;
-            color.g = 200;
-            color.b = 200;
+            if (distance_wall < fade_dist)
+            {
+                color.r = 200 * (1 - distance_wall / fade_dist);
+                color.g = 200 * (1 - distance_wall / fade_dist);
+                color.b = 200 * (1 - distance_wall / fade_dist);
+            }
+
         }
 
         // Hitta den relativa textur kordinaten
@@ -254,7 +266,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     }
 
     sf::RenderStates states;
-    states.texture = &textures["brick"];
+    states.texture = &textures["cobble"];
     window.draw(lines,states);
     return;
 }
