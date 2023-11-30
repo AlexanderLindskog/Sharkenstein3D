@@ -57,6 +57,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 {
     // Lista med alla linjer som ska ritas ut
     sf::VertexArray lines(sf::Lines);
+    // Pixlar som bygger upp golvet.
+    sf::VertexArray floor(sf::Points);
     
     // Vektor som pekar i den riktning som spelaren tittar
     sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
@@ -70,7 +72,54 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     int player_x { static_cast<int>(std::floor(player_pos_vec.x / (64*4)))};
     int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
     
-    // Loopar över 
+
+    //////////////////////////////////////////////////////////////////////////
+
+    for (int y {screen_height/2}; y < screen_height; y++)
+    {
+        // vektorer som spänner upp fov-konen
+        sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
+        sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
+
+        int p = y - screen_height / 2;
+        float pos_z = 0.5 * 256.f;
+
+        float row_distance = pos_z/p;
+
+        // Vektor som itereras med för att stega upp en pixel
+        sf::Vector2f floor_step {row_distance/screen_width * (ray_dir_1-ray_dir_0)};
+        
+        // Vektor som pekar på första positionen.
+        sf::Vector2f floor_vec {player_pos_vec + 256*row_distance*ray_dir_0};
+
+
+        for(int x{0}; x < screen_width; ++x)
+        {
+            sf::Vector2i cell { static_cast<int>(std::floor(floor_vec.x / (64*4))),
+                                static_cast<int>(std::floor(floor_vec.y / (64*4)))};
+            
+            sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (64.f*4.f) - cell.x),
+                                          63*(floor_vec.y / (64.f*4.f) - cell.y)};
+
+            if(x == 100)
+            {
+                //std::cout << floor_step.x << ' ' << floor_step.y << " \n";
+                //std::cout << floor_vec.x << ' ' << floor_vec.y << " \n";
+                //std::cout << tex_cord_floor.x << ' ' << tex_cord_floor.y << " \n";
+        }
+            floor_vec = floor_vec + 256.f*floor_step;
+            floor.append(sf::Vertex(sf::Vector2f(x,y),
+                         tex_cord_floor));
+        }
+    }
+
+    sf::RenderStates states_floor;
+    states_floor.texture = &textures["cobble"];
+    window.draw(floor,states_floor);
+
+    //////////////////////////////////////////////////////////////////////////
+
+    // wall casting
     for (int x {0}; x <= screen_width; ++x)
     {
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
@@ -155,7 +204,9 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             distance_wall = (side_dist_y-delta_y);
             draw_start = drawstart(distance_wall);
             draw_end = drawend(distance_wall);
-            color.a *= 0.75f;
+            color.r = 200;
+            color.g = 200;
+            color.b = 200;
         }
 
         // Hitta den relativa textur kordinaten
@@ -186,6 +237,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                      color,sf::Vector2f(tex_x,64.f))); 
 
+        /*
         // Golv (eller tak?)
         lines.append(sf::Vertex(sf::Vector2f(x, screen_height), 
                      sf::Color(169,200,69))); 
@@ -197,7 +249,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
                      sf::Color(211,211,211))); 
         lines.append(sf::Vertex(sf::Vector2f(x, 0), 
                      sf::Color(211,211,211))); 
-
+        */
 
     }
 
