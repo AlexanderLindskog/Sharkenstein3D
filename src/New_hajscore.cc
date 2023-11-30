@@ -7,11 +7,15 @@
 #include <string>
 #include <iostream>
 #include <sstream>
+#include <fstream>
+#include <tuple>
+#include <vector>
 
 New_hajscore::New_hajscore(int init_incomingscore)
-: State {"offspring.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, new_name {""}
+: State {"offspring.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, new_name {""}, hajscores{}
 {
     New_hajscore::load_text();
+    New_hajscore::load_data();
 }
 
 void New_hajscore::handle(sf::Event const& event)
@@ -73,8 +77,10 @@ void New_hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
     {
         new_name = "Finn";
     }
+
+    save_data();
     states.pop();
-    states.push(std::make_shared<Hajscore>(new_name, incoming_score));
+    states.push(std::make_shared<Hajscore>());
 }
 
 void New_hajscore::load_text()
@@ -88,4 +94,77 @@ void New_hajscore::load_text()
     score_text.setFillColor(sf::Color::White);
     score_text.setOutlineColor(sf::Color::Black);
     score_text.setOutlineThickness(2);
+}
+
+void New_hajscore::save_data()
+{
+    std::vector<std::tuple<std::string, int>> temp_hajscores;
+    if (hajscores.size() > 0)
+    {
+        for (unsigned long int i = 0;i < hajscores.size(); i++)
+        {
+            if (std::get<1>(hajscores[i]) > incoming_score)
+            {
+                temp_hajscores.push_back(hajscores[i]);
+            }
+            else
+            {
+                temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
+                for (unsigned long int j {i}; j < hajscores.size(); j++)
+                {
+                    temp_hajscores.push_back(hajscores[j]);
+                }
+                break;
+            }
+        if (temp_hajscores.size() == hajscores.size())
+        {
+            temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
+        }
+        }
+    }
+    else if (hajscores.size() == 0)
+    {
+        temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
+    }
+
+    hajscores = temp_hajscores;
+ 
+    std::ofstream HajscoreFile("resources/hajscore.csv");
+    if (hajscores.size() > 0)
+    {
+        for (unsigned long int i = 0; i < hajscores.size(); i++)
+        {
+            HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
+        }
+    }
+    else
+    {
+        return;
+    }
+
+    HajscoreFile.close();
+}
+
+void New_hajscore::load_data()
+{
+    std::ifstream ip("resources/hajscore.csv");
+    if(!ip.is_open()) 
+    {
+        std::ofstream HajscoreFile("resources/hajscore.csv");
+        HajscoreFile.close();
+        return;
+    }
+    std::string name {};
+    std::string score {};
+    
+    while(ip.good())
+    {
+        getline(ip, name, ',');
+        if (name == "")
+        {
+            return;
+        }
+        getline(ip, score, '\n');
+        hajscores.push_back(std::make_tuple(name, stoi(score)));
+    }
 }
