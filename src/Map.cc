@@ -27,6 +27,9 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
         ++row_nr;
     }
     map_file.close();
+
+    texture_image.loadFromFile("resources/images/cobblestone.png");
+
 }
 
 bool Map::has_collided(float x, float y, double radius)
@@ -75,14 +78,17 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
     //////////////////////////////////////////////////////////////////////////
 
-    for (int y {screen_height/2}; y < screen_height; y++)
+    
+    floor_image.create(1280, 720);
+
+    for (int y {screen_height/2}; y < screen_height; y += 2)
     {
         // vektorer som spänner upp fov-konen
         sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
         sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
 
         int p = y - screen_height / 2;
-        float pos_z = screen_width/4;   //320
+        float pos_z = screen_width/4;
 
         float row_distance = pos_z/p;
 
@@ -93,30 +99,56 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         sf::Vector2f floor_vec {player_pos_vec + 256*row_distance*ray_dir_0};
 
 
-        for(int x{0}; x < screen_width; ++x)
+        for(int x{0}; x < screen_width; x += 2)
         {
-            sf::Vector2i cell { static_cast<int>(std::floor(floor_vec.x / (64*4))),
-                                static_cast<int>(std::floor(floor_vec.y / (64*4)))};
+            sf::Vector2i cell { static_cast<int>(std::floor(floor_vec.x / (256))),
+                                static_cast<int>(std::floor(floor_vec.y / (256)))};
             
-            sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (64.f*4.f) - cell.x),
-                                          63*(floor_vec.y / (64.f*4.f) - cell.y)};
+            sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (256.f) - cell.x),
+                                          63*(floor_vec.y / (256.f) - cell.y)};
 
-            floor_vec = floor_vec + 256.f*floor_step;
-            floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
+            
+            floor_vec = floor_vec + 2 * 256.f * floor_step;
+            pixel_color = texture_image.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            floor_image.setPixel(x, y, pixel_color);
+            floor_image.setPixel(x, y+1, pixel_color);
+            floor_image.setPixel(x+1, y, pixel_color);
+            floor_image.setPixel(x+1, y+1, pixel_color);
+            /*
+            floor_image.setPixel(x+1, y, pixel_color);
+            floor_image.setPixel(x+1, y+1, pixel_color);
+            floor_image.setPixel(x+1, y+2, pixel_color);
+            floor_image.setPixel(x+1, y+3, pixel_color);
+            floor_image.setPixel(x+2, y, pixel_color);
+            floor_image.setPixel(x+2, y+1, pixel_color);
+            floor_image.setPixel(x+2, y+2, pixel_color);
+            floor_image.setPixel(x+2, y+3, pixel_color);
+            floor_image.setPixel(x+3, y, pixel_color);
+            floor_image.setPixel(x+3, y+1, pixel_color);
+            floor_image.setPixel(x+3, y+2, pixel_color);
+            floor_image.setPixel(x+3, y+3, pixel_color);
+            */
+            //floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
         }
     }
-
+    
+    floor_text.loadFromImage(floor_image);
+    floor_sprite.setTexture(floor_text);
+    window.draw(floor_sprite);
+    /*
     sf::RenderStates states_floor;
     states_floor.texture = &textures["wood_floor"];
     window.draw(floor,states_floor);
+    */
 
-
+    /*
     sf::VertexArray shade(sf::Quads);
     shade.append(sf::Vertex(sf::Vector2f(0,720),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
     shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     shade.append(sf::Vertex(sf::Vector2f(1280,720),sf::Color(10,10,10,0)));
     window.draw(shade);
+    */
 
     //////////////////////////////////////////////////////////////////////////
 
@@ -266,7 +298,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     }
 
     sf::RenderStates states;
-    states.texture = &textures["cobble"];
+    states.texture = &textures["brick"];
     window.draw(lines,states);
     return;
 }

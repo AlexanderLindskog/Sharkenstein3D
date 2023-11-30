@@ -31,6 +31,11 @@ public:
     int map_width = 50;
     int map_height = 20;
     int wall_height = 256;
+    sf::Image texture_image;
+    sf::Texture floor_text;
+    sf::Sprite floor_sprite;
+    sf::Image floor_image;
+    sf::Color pixel_color;
 
 };
 

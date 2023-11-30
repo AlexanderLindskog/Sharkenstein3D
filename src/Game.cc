@@ -112,7 +112,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
 
     //FPS-counter
-    //std::cout << 1 / t_delta.asSeconds() << std::endl;
+    std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
