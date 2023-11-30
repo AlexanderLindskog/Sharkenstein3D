@@ -104,7 +104,8 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
     float distance_wall {};
     int side {};
-    while(1)
+    bool continue_search = true;
+    while(continue_search)
     {
         if(side_dist_x < side_dist_y)
         {
@@ -118,7 +119,11 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
             map_y += step_y;
             side = 1;
         }
-        
+        if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
+        {
+            continue_search = false;
+        }
+         
     }
 
     if (side == 0)
@@ -128,7 +133,6 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
     else
     {
         distance_wall = (side_dist_y-delta_y);
-
     }
 
 
@@ -154,7 +158,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
         }
         if (n_terms(n))
         {
-            get_next_movement(t_delta, object_vector, direction_vec, distance_test_shark_to_player, n);
+            get_next_movement(t_delta, object_vector, direction_vec, distance_test_shark_to_player, n); //Enemys get next movement =0 i h-fil...??
         }
         else
         {
@@ -207,5 +211,11 @@ float Enemy::len(sf::Vector2f const vect)
 float Enemy::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
 {
     return vect1.x*vect2.x + vect1.y*vect2.y; 
+}
+
+void Enemy::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
+{
+    position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
 }
 

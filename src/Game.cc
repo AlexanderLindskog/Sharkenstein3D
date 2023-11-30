@@ -274,7 +274,8 @@ void Game::render(sf::RenderWindow& window)
     float distance_wall {}; // distance to wall
 
     int side {};
-    while(distance_wall < distance_test_shark_to_player)
+    bool continue_search = true;
+    while(continue_search)
     {
         std::cout << "Debug: Inside loop..." << std::endl;
 
@@ -290,10 +291,10 @@ void Game::render(sf::RenderWindow& window)
             map_y += step_y;
             side = 1;
         }
-            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
+        if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
         {
             std::cout << "Debug: Breaking loop due to condition..." << std::endl;
-            break;
+            continue_search = false;
         }
     }
     if (side == 0)
@@ -314,10 +315,7 @@ void Game::render(sf::RenderWindow& window)
     lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + distance_test_shark_to_player*ray_dir.x , player_pos_vec.y+ distance_test_shark_to_player*ray_dir.y ), sf::Color::Blue));
 
         
-    window.draw(lines);
-
-    return;
-    
+    window.draw(lines);   
 }
 
 void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
