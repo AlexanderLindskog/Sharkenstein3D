@@ -28,7 +28,8 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    texture_image.loadFromFile("resources/images/cobblestone.png");
+    texture_image_floor.loadFromFile("resources/images/cobblestone.png");
+    texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
 
 }
 
@@ -61,8 +62,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     // Lista med alla linjer som ska ritas ut
     sf::VertexArray lines(sf::Lines);
     // Pixlar som bygger upp golvet/ taket.
-    sf::VertexArray floor(sf::Points);
-    sf::VertexArray ceiling(sf::Points);
+    //sf::VertexArray floor(sf::Points);
+    //sf::VertexArray ceiling(sf::Points);
     
     // Vektor som pekar i den riktning som spelaren tittar
     sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
@@ -110,11 +111,17 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
             
             floor_vec = floor_vec + 2 * 256.f * floor_step;
-            pixel_color = texture_image.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
             floor_image.setPixel(x, y, pixel_color);
             floor_image.setPixel(x, y+1, pixel_color);
             floor_image.setPixel(x+1, y, pixel_color);
             floor_image.setPixel(x+1, y+1, pixel_color);
+
+            pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            floor_image.setPixel(x, screen_height - y - 1, pixel_color);
+            floor_image.setPixel(x, screen_height - y - 2, pixel_color);
+            floor_image.setPixel(x+1, screen_height - y - 1, pixel_color);
+            floor_image.setPixel(x+1, screen_height - y - 2, pixel_color);
             /*
             floor_image.setPixel(x+1, y, pixel_color);
             floor_image.setPixel(x+1, y+1, pixel_color);
