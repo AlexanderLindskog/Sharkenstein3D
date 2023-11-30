@@ -73,34 +73,14 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     // Loopar över 
     for (int x {0}; x <= screen_width; ++x)
     {
-        //std::cout << x << std::endl;
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
 
         int map_x {player_x};
         int map_y {player_y};
 
-        //float delta_x {16 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
-        //float delta_y {16 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
-
-        float delta_x {std::abs(1 / ray_dir.x)};
-        float delta_y {std::abs(1 / ray_dir.y)};
-
-        //std::cout << "delta_x " << delta_x << std::endl;
-        //std::cout << "delta_y " << delta_y << std::endl;
-
-        //int step_x {static_cast<int>(std::copysign(1, ray_dir.x))};
-        //int step_y {static_cast<int>(std::copysign(1, ray_dir.y))};
-
-        //std::cout << "step_x " << step_x << std::endl;
-        //std::cout << "step_y " << step_y << std::endl;
-
-        //float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + 0.5 + 0.5 * step_x) * delta_x)};
-        //float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + 0.5 + 0.5 * step_x) * delta_y)};
-
-       // float side_dist_x {static_cast<float>((step_x * (map_x - player_pos_vec.x / 256) + (0.5 * step_x)) * delta_x)};
-        //float side_dist_y {static_cast<float>((step_y * (map_y - player_pos_vec.y / 256) + (0.5 * step_y)) * delta_y)};
-
+        float delta_x {std::abs(1/ray_dir.x)};
+        float delta_y {std::abs(1/ray_dir.y)};
 
         int step_x {};
         int step_y {};
@@ -129,10 +109,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             step_y = 1;
             side_dist_y = (-player_pos_vec.y/256 + map_y + 1.0) * delta_y;
         }
-
-
-        //std::cout << "side_dist_x " << side_dist_x << std::endl;
-        //std::cout << "side_dist_y " << side_dist_y << std::endl;
 
         float distance_wall {};
 
@@ -208,7 +184,10 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
 int Map::drawstart(float const distance_wall)
 {
-    if (distance_wall <= std::numeric_limits<float>::epsilon()) 
+    float line_height {static_cast<float>((screen_width / 2) / distance_wall)};
+    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
+    float draw_start {draw_midpoint - line_height / 2};
+    if (draw_start < 0)
     {
         return 0;
     }
@@ -222,7 +201,10 @@ int Map::drawstart(float const distance_wall)
 
 int Map::drawend(float const distance_wall)
 {
-    if (distance_wall <= std::numeric_limits<float>::epsilon()) 
+    float line_height {static_cast<float>((screen_width / 2) / distance_wall)};
+    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
+    float draw_end {draw_midpoint + line_height / 2};
+    if (draw_end > screen_height)
     {
         return screen_height - 1;
     }
@@ -243,24 +225,3 @@ float Map::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
 {
     return vect1.x*vect2.x + vect1.y*vect2.y; 
 }
-
-
-
-
-
-/*
-        lines.append(sf::Vertex(sf::Vector2f(x, 0), sf::Color::Red));
-        lines.append(sf::Vertex(sf::Vector2f(x, 360), sf::Color::Red));
-
-        lines.append(sf::Vertex(sf::Vector2f(x, 361), sf::Color::Blue));
-        lines.append(sf::Vertex(sf::Vector2f(x, 720), sf::Color::Blue));
-*/
-
-
-
-
-
-
-
-
-
