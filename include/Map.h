@@ -23,7 +23,7 @@ public:
 
     std::vector< std::shared_ptr<Map_Tile> > map_tiles;
 
-    std::map<std::string,sf::Texture> textures;
+    std::map<std::string,sf::Texture>& textures;
     int col_nr;
     int row_nr;
     int screen_width = 1280;

@@ -113,7 +113,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         float distance_wall {};
 
         int side {};
-        int color;
+        int tile_texture{};
         while(1)
         {
             if(side_dist_x < side_dist_y)
@@ -130,55 +130,80 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             }
             if (map_tiles.at(map_x + col_nr * map_y)->description == '1')
             {
-                color = 1;
+                tile_texture = 1;
                 break;
             }
             else if (map_tiles.at(map_x + col_nr * map_y)->description == '9')
             {
-                color = 9;
+                tile_texture = 9;
                 break;
             }
         }
+
+        int draw_start{};
+        int draw_end{};
+        sf::Color color {255,255,255,255};
+
         if (side == 0)
         {
-            distance_wall = (side_dist_x-delta_x);// / std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))));
-            int draw_start = drawstart(distance_wall);
-            int draw_end = drawend(distance_wall);
-
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(0,0,255),sf::Vector2f(x,0.f)));
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(0,0,255),sf::Vector2f(x,64.f))); 
-       
-            lines.append(sf::Vertex(sf::Vector2f(x, screen_height), sf::Color(169,200,69))); 
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(169,200,69)));
-
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(211,211,211))); 
-            lines.append(sf::Vertex(sf::Vector2f(x, 0), sf::Color(211,211,211)));
+            distance_wall = (side_dist_x-delta_x);
+            draw_start = drawstart(distance_wall);
+            draw_end = drawend(distance_wall);            
         }
         else
         {
-            distance_wall = (side_dist_y-delta_y);// / std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))));
-            int draw_start = drawstart(distance_wall);
-            int draw_end = drawend(distance_wall);
-
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(0,0,200),sf::Vector2f(x,0.f)));
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(0,0,200),sf::Vector2f(x,64.f))); 
-
-            lines.append(sf::Vertex(sf::Vector2f(x, screen_height), sf::Color(169,200,69))); 
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(169,200,69)));
-
-            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(211,211,211))); 
-            lines.append(sf::Vertex(sf::Vector2f(x, 0), sf::Color(211,211,211)));
+            distance_wall = (side_dist_y-delta_y);
+            draw_start = drawstart(distance_wall);
+            draw_end = drawend(distance_wall);
+            color.a *= 0.75f;
         }
 
+        // Hitta den relativa textur kordinaten
+        float wall_x{};
+        // krockar med x-vägg
+        if (side == 0)
+        {
+            wall_x = player_pos_vec.y/256 + distance_wall * ray_dir.y; 
+        }
+        // krockar med y-vägg
+        else
+        {
+            wall_x = player_pos_vec.x/256 + distance_wall * ray_dir.x;
+        }
 
-        //lines.append(sf::Vertex(sf::Vector2f(x,0.5 * screen_height +x), sf::Color::Red));
-        //lines.append(sf::Vertex(sf::Vector2f(x,0.5 * screen_height -x), sf::Color::Red));
-        //std::cout << distance_wall << std::endl;
-        
+        wall_x -= std::floor(wall_x);
+
+        int tex_x {static_cast<int>(wall_x*64)};
+
+        if ((side == 0 && ray_dir.x > 0) || (side == 1 && ray_dir.y < 0))
+        {
+            tex_x = 64 - tex_x - 1;            
+        }
+
+        // Väggar
+        lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
+                     color,sf::Vector2f(tex_x,0.f)));
+        lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
+                     color,sf::Vector2f(tex_x,64.f))); 
+
+        // Golv (eller tak?)
+        lines.append(sf::Vertex(sf::Vector2f(x, screen_height), 
+                     sf::Color(169,200,69))); 
+        lines.append(sf::Vertex(sf::Vector2f(x, draw_end), 
+                     sf::Color(169,200,69)));
+
+        // Tak (eller golv?)
+        lines.append(sf::Vertex(sf::Vector2f(x, draw_start), 
+                     sf::Color(211,211,211))); 
+        lines.append(sf::Vertex(sf::Vector2f(x, 0), 
+                     sf::Color(211,211,211))); 
 
 
     }
-    window.draw(lines,&textures["cobble"]);
+
+    sf::RenderStates states;
+    states.texture = &textures["brick"];
+    window.draw(lines,states);
     return;
 }
 
@@ -187,14 +212,6 @@ int Map::drawstart(float const distance_wall)
     float line_height {static_cast<float>((screen_width / 2) / distance_wall)};
     float draw_midpoint {static_cast<float>(0.5 * screen_height)};
     float draw_start {draw_midpoint - line_height / 2};
-    if (draw_start < 0)
-    {
-        return 0;
-    }
-    float line_height {static_cast<float>(2 * wall_height / distance_wall)};
-    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
-    float draw_start {draw_midpoint - line_height / 2};
-    //std::cout << "draw start " << draw_start << std::endl;
 
     return draw_start;
 }
@@ -204,14 +221,6 @@ int Map::drawend(float const distance_wall)
     float line_height {static_cast<float>((screen_width / 2) / distance_wall)};
     float draw_midpoint {static_cast<float>(0.5 * screen_height)};
     float draw_end {draw_midpoint + line_height / 2};
-    if (draw_end > screen_height)
-    {
-        return screen_height - 1;
-    }
-    float line_height {static_cast<float>(2 *wall_height / distance_wall)};
-    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
-    float draw_end {draw_midpoint + line_height / 2};
-    //std::cout << "draw end " << draw_end << std::endl;
 
     return draw_end;
 }
