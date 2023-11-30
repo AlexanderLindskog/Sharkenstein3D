@@ -60,8 +60,9 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 {
     // Lista med alla linjer som ska ritas ut
     sf::VertexArray lines(sf::Lines);
-    // Pixlar som bygger upp golvet.
+    // Pixlar som bygger upp golvet/ taket.
     sf::VertexArray floor(sf::Points);
+    sf::VertexArray ceiling(sf::Points);
     
     // Vektor som pekar i den riktning som spelaren tittar
     sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
@@ -147,6 +148,11 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
     shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     shade.append(sf::Vertex(sf::Vector2f(1280,720),sf::Color(10,10,10,0)));
+    
+    shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
+    shade.append(sf::Vertex(sf::Vector2f(0,0),sf::Color(10,10,10,0)));
+    shade.append(sf::Vertex(sf::Vector2f(1280,0),sf::Color(10,10,10,0)));
+    shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     window.draw(shade);
     */
 
