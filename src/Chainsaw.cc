@@ -1,18 +1,37 @@
 #include "Chainsaw.h"
+#include <SFML/Graphics.hpp>
+#include "Weapon.h"
+#include <string>
+#include <vector>
+#include <cmath>
+#include <typeinfo>
+#include <iostream>
+#include <memory>
 
-Chainsaw::Chainsaw(Game_Object* const player, Data& game_data)
-: Weapon{player, game_data}, duration{20}
-{}
+Chainsaw::Chainsaw(std::shared_ptr<Game_Object> const& init_player, Data& game_data, Data_desc const& description)
+: Weapon{init_player, game_data, description}
+{
+}
 
-void Chainsaw::handle_collision(Game_Object* const)
+void Chainsaw::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {}
 
 void Chainsaw::update(sf::Time const& t_delta,
-                     std::vector<Game_Object*>& game_objects)
+                     std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
-    if (duration > 0)
+    std::shared_ptr<Game_Object> player = player_ptr.lock();
+    // Position
+    sf::Vector2f offset {};
+    offset.x = player->get_radius() * cos(player->get_angle() * M_PI / 180);
+    offset.y = player->get_radius() * sin(player->get_angle() * M_PI / 180); 
+    position_vec = player->get_position() + offset;
+
+    angle = player->get_angle();
+
+    // Duration
+    if (weapon_time - t_delta.asSeconds() >= 0)
     {
-        duration -= t_delta.asSeconds();
+        weapon_time -= t_delta.asSeconds();
     }
     else
     {
@@ -20,11 +39,14 @@ void Chainsaw::update(sf::Time const& t_delta,
     }
 }
 
-void Chainsaw::use(Game_Object* const player, std::vector<Game_Object*>& game_objects)
+void Chainsaw::render(sf::RenderWindow & window)
 {
-    if (duration <= 0)
-    {
-        Game_Object* projectile = new Projectile{offset.x, offset.y, "resources/images/missile.png", player->get_angle()};
-        game_objects.push_back(projectile);
-    }
+    sprite.setPosition(position_vec);
+    sprite.setRotation(angle);
+    window.draw(sprite); 
+}
+
+std::string Chainsaw::get_type_name() 
+{
+    return "chainsaw";
 }
