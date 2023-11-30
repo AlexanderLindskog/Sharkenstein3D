@@ -160,6 +160,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
         {
             for(int i {1}; i <= n; ++i)
             {
+                get_next_movement(t_delta, object_vector, direction_vec, distance_test_shark_to_player, n);
                 copy_vec += direction_vec / (static_cast<float>(n));
                 int new_row { static_cast<int>(std::floor(copy_vec.y / (64*4)))};
                 int new_col { static_cast<int>(std::floor(copy_vec.x / (64*4)))};

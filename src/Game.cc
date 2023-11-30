@@ -194,6 +194,17 @@ void Game::render(sf::RenderWindow& window)
     // Map
     window.draw(map_sprite);
 
+        // Game_Object
+    for (auto game_object : game_objects)
+    {
+        game_object->render(window);
+        // HUD
+        player->render_hud(window);
+        window.setView(window.getDefaultView());
+        return;
+    }
+
+
     // Rita ut en ray mellan haj och palyer
     sf::VertexArray lines(sf::Lines);
 
