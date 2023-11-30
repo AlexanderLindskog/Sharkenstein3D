@@ -57,8 +57,9 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 {
     // Lista med alla linjer som ska ritas ut
     sf::VertexArray lines(sf::Lines);
-    // Pixlar som bygger upp golvet.
+    // Pixlar som bygger upp golvet/ taket.
     sf::VertexArray floor(sf::Points);
+    sf::VertexArray ceiling(sf::Points);
     
     // Vektor som pekar i den riktning som spelaren tittar
     sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
@@ -103,12 +104,17 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
             floor_vec = floor_vec + 256.f*floor_step;
             floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
+            ceiling.append(sf::Vertex(sf::Vector2f(x,screen_height-y-1),tex_cord_floor));
         }
     }
 
     sf::RenderStates states_floor;
     states_floor.texture = &textures["wood_floor"];
     window.draw(floor,states_floor);
+    sf::RenderStates states_ceiling;
+    states_ceiling.texture = &textures["stone_roof"];
+    window.draw(ceiling,states_ceiling);
+    
 
 
     sf::VertexArray shade(sf::Quads);
@@ -116,6 +122,11 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
     shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     shade.append(sf::Vertex(sf::Vector2f(1280,720),sf::Color(10,10,10,0)));
+    
+    shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
+    shade.append(sf::Vertex(sf::Vector2f(0,0),sf::Color(10,10,10,0)));
+    shade.append(sf::Vertex(sf::Vector2f(1280,0),sf::Color(10,10,10,0)));
+    shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     window.draw(shade);
 
     //////////////////////////////////////////////////////////////////////////
