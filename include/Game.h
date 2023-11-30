@@ -12,7 +12,6 @@
 #include "State.h"
 #include "Player.h"
 #include "Data.h"
-#include "Enemy.h" //Ok att inkludera?
 
 class Game : public State
 {
@@ -41,7 +40,6 @@ private:
     sf::Clock clock;
     sf::RenderTexture map_texture;
     sf::Sprite map_sprite;
-    //Enemy* test_shark; //Rätt pekare??
 };
 
 #endif // GAME

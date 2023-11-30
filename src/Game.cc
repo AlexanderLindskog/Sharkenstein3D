@@ -263,8 +263,10 @@ void Game::render(sf::RenderWindow& window)
     float distance_wall {}; // distance to wall
 
     int side {};
-    while(1)
+    while(distance_wall < distance_test_shark_to_player)
     {
+        std::cout << "Debug: Inside loop..." << std::endl;
+
         if(side_dist_x < side_dist_y)
         {
             side_dist_x += delta_x;
@@ -279,6 +281,7 @@ void Game::render(sf::RenderWindow& window)
         }
             if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
         {
+            std::cout << "Debug: Breaking loop due to condition..." << std::endl;
             break;
         }
     }
