@@ -198,11 +198,11 @@ void Game::render(sf::RenderWindow& window)
     for (auto game_object : game_objects)
     {
         game_object->render(window);
-        // HUD
-        player->render_hud(window);
-        window.setView(window.getDefaultView());
-        return;
     }
+    // HUD
+    player->render_hud(window);
+
+    window.setView(window.getDefaultView());
 
 
     // Rita ut en ray mellan haj och palyer
@@ -315,6 +315,8 @@ void Game::render(sf::RenderWindow& window)
 
         
     window.draw(lines);
+
+    return;
     
 }
 
