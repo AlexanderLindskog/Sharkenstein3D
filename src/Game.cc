@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <cmath>
 
 #include "Game_Object.h"
 #include "Star.h"
@@ -33,7 +34,7 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 Game::Game()
-: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
+: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
   view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
   score{}, clock{}, map_texture{}, map_sprite{}
 {   
@@ -51,6 +52,10 @@ Game::Game()
     game_objects.push_back(player);
     player->init_weapon(game_objects);
 
+    //test_shark = std::make_shared<Melee>(0, 0, game_data, Data_desc {"melee", "melee"}, 0, player, map);
+    //game_objects.push_back(test_shark);
+    
+
     // Spawn Game_Objects from Map
     for (auto const& map_tile : map.map_tiles)
     {   
@@ -65,6 +70,7 @@ Game::Game()
             break;
         case 'M':  // Melee
             game_objects.push_back(std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
+            //test_shark->set_position(current_x, current_y);
             break;
         case 'R':  // Range
             game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
@@ -179,23 +185,123 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Game::render(sf::RenderWindow& window)
 {   
+
+    //std::vector<std::shared_ptr<Game_Object>> new_game_objects {}; //Behövs?
+
     view.setCenter(player->get_position());
     window.setView(view);
 
     // Map
     window.draw(map_sprite);
 
-    // Game_Object
-    for (auto game_object : game_objects)
+    // Rita ut en ray mellan haj och palyer
+    sf::VertexArray lines(sf::Lines);
+
+    sf::Vector2f player_pos_vec = player ->get_position();
+
+    sf::Vector2f meele_pos_vec {}; //Bara test för en haj
+
+    for (unsigned i { 0 }; i < game_objects.size(); ++i) //Ful quick fix men för jobbit att implementera en extra haj pekare...
     {
-        game_object->render(window);
+        if (typeid(*game_objects.at(i)) == typeid(Melee))
+        {
+            meele_pos_vec = game_objects.at(i) -> get_position();
+        }
+        //Finns ju bara en haj just nu...
+    }
+       
+
+    // Vektor som pekar från enemy
+    sf::Vector2f direction_vec {player_pos_vec - meele_pos_vec};
+    float distance_test_shark_to_player {static_cast<float>(std::sqrt(std::pow(direction_vec.x, 2) + std::pow(direction_vec.y, 2)))};
+    if (distance_test_shark_to_player < std::numeric_limits<float>::epsilon())
+    {
+        return;
     }
 
-    // HUD
-    player->render_hud(window);
+    //Beräkar rutan spelaren befinner sig i
+    int player_x { static_cast<int>(std::floor(player_pos_vec.x / (64*4)))};
+    int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
+    
+    // Loopar över fast bara en haj
+    sf::Vector2f ray_dir {direction_vec}; //Orkar ej ändra namn
 
-    window.setView(window.getDefaultView());
-    return;
+    int map_x {player_x};
+    int map_y {player_y};
+
+    float delta_x {64* 4 * std::sqrt(1 + (ray_dir.y*ray_dir.y)/(ray_dir.x*ray_dir.x))};
+    float delta_y {64* 4 * std::sqrt(1 + (ray_dir.x*ray_dir.x)/(ray_dir.y*ray_dir.y))};
+
+    int step_x {};
+    int step_y {};
+
+    float side_dist_x {};
+    float side_dist_y {};
+
+    if (ray_dir.x < 0)
+    {
+        step_x = -1;
+        side_dist_x = (player_x - map_x) * delta_x;
+    }
+    else
+    {
+        step_x = 1;
+        side_dist_x = (-player_x + map_x + 1.0) * delta_x;
+
+    }
+    if (ray_dir.y < 0)
+    {
+        step_y = -1;
+        side_dist_y = (player_y - map_y) * delta_y;
+    }
+    else
+    {
+        step_y = 1;
+        side_dist_y = (-player_y + map_y + 1.0) * delta_y;
+    }
+
+    float distance_wall {}; // distance to wall
+
+    int side {};
+    while(1)
+    {
+        if(side_dist_x < side_dist_y)
+        {
+            side_dist_x += delta_x;
+            map_x += step_x;
+            side = 0;
+        }
+        else
+        {
+            side_dist_y += delta_y;
+            map_y += step_y;
+            side = 1;
+        }
+            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
+        {
+            break;
+        }
+    }
+    if (side == 0)
+    {
+        distance_wall = side_dist_x - delta_x;     
+    }
+    else
+    {
+        distance_wall = side_dist_y - delta_y;
+    }
+
+    //Röd linje från testhaj till vägg men i riktning mot spelaren
+    lines.append(sf::Vertex(sf::Vector2f(meele_pos_vec.x, meele_pos_vec.y), sf::Color::Red));
+    lines.append(sf::Vertex(sf::Vector2f(meele_pos_vec.x + distance_wall*ray_dir.x , meele_pos_vec.y+ distance_wall*ray_dir.y ), sf::Color::Red));
+
+
+    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x, player_pos_vec.y), sf::Color::Blue));
+    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + distance_test_shark_to_player*ray_dir.x , player_pos_vec.y+ distance_test_shark_to_player*ray_dir.y ), sf::Color::Blue));
+
+        
+    window.draw(lines);
+    
 }
 
 void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
