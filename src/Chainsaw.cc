@@ -39,13 +39,6 @@ void Chainsaw::update(sf::Time const& t_delta,
     }
 }
 
-void Chainsaw::render(sf::RenderWindow & window)
-{
-    sprite.setPosition(position_vec);
-    sprite.setRotation(angle);
-    window.draw(sprite); 
-}
-
 std::string Chainsaw::get_type_name() 
 {
     return "chainsaw";

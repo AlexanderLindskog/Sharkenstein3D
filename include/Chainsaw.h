@@ -15,7 +15,6 @@ public:
     void update(sf::Time const&,
                      std::vector<std::shared_ptr<Game_Object>>&) override;
 
-    void render(sf::RenderWindow &) override;
     virtual std::string get_type_name() override;
 
 private:
