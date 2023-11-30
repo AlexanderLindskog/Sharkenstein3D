@@ -22,7 +22,7 @@ LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-
 # Object modules
 GAME_OBJECTS = Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o Enemy.o Melee.o Weapon.o Rocket_Launcher.o Power_Up.o Chainpowerup.o Chainsaw.o Explosion.o Range.o Boss.o
 
-MAP = Map.o Map_Tile.o
+MAP = Map.o Map_Tile.o Hud.o
 
 STATES = Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o New_hajscore.o Game_Over.o
 

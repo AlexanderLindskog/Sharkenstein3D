@@ -2,6 +2,7 @@
 #include <SFML/Window/Keyboard.hpp>
 #include <string>
 #include <iostream>
+#include <sstream>
 #include <cmath>
 #include <vector>
 #include <typeinfo>
@@ -21,7 +22,7 @@
 Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map const& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
   angular_velocity{game_data.stats.at(description.data_string).at("angular_velocity")},
-  weapon{}, next_movement{}, won_game{false}, map{map}
+  weapon{}, next_movement{}, won_game{false}, map{map}, font {}
 {}
 
 void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
@@ -34,6 +35,11 @@ void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects
     }
     weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
     game_objects.push_back(weapon);
+    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    {
+        std::cout << "Error loading font" << std::endl;
+        return;
+    }
 }
 
 void Player::set_stars_left(Data const& game_data)
@@ -183,9 +189,85 @@ bool Player::is_dead() const
     return hp <= 0;
 }
 
-void Player::render_hud(sf::RenderWindow& window)
+void Player::render_hud(sf::RenderWindow& window, int score, int time)
 {
-    weapon->render(window);
+    sf::Vector2u window_size = window.getSize();
+    /*
+    sf::RectangleShape rectangle(sf::Vector2f(0.8*window_size.x, 0.2*window_size.y));
+    rectangle.setFillColor(sf::Color(100,250,50));
+    rectangle.setPosition(0.1*window_size.x, 0.75*window_size.y);
+    window.draw(rectangle);
+    */
+    sf::Text text {};
+    text.setFont(font);
+    text.setFillColor(sf::Color::White);
+    text.setOutlineColor(sf::Color::Black);
+    text.setOutlineThickness(2);
+    std::stringstream ss;
+    ss << "HP: " << get_hp(); 
+    text.setString(ss.str());
+    text.setCharacterSize(window_size.y / 6);
+    text.setPosition(window_size.x*0.05, window_size.y *0.95 - 1.5*text.getLocalBounds().height);
+    window.draw(text);
+    
+    ss.str("");
+    ss << "Score: " << score;
+    text.setString(ss.str());
+    text.setPosition(0.95*window_size.x - text.getLocalBounds().width, 0.95*window_size.y - 1.5*text.getLocalBounds().height);
+    window.draw(text);
+
+    ss.str("");
+    int minutes {};
+    int seconds {};
+    std::string minutes_string {"00"};
+    std::string seconds_string {"00"};
+    std::string milliseconds_string {"00"};
+    if (time > (1000*60))
+    {
+        minutes = time / (1000*60);
+        time -= (minutes*1000*60);
+        if (minutes < 10)
+        {
+            minutes_string = "0" + std::to_string(minutes);
+        }
+        else
+        {
+            minutes_string = std::to_string(minutes);
+        }
+    }
+    if (time > 1000)
+    {
+        seconds = time / 1000;
+        time -= seconds * 1000; 
+        if (seconds < 10)
+        {
+            seconds_string = "0" + std::to_string(seconds);
+        }
+        else
+        {
+            seconds_string = std::to_string(seconds);
+        }
+    }
+    if (time < 10)
+    {
+        milliseconds_string = "00" + std::to_string(time);
+    }
+    else if (time < 100)
+    {
+        milliseconds_string = "0" + std::to_string(time);
+    }
+    else
+    {
+        milliseconds_string = std::to_string(time);
+    }
+    ss << "Time: " << minutes_string << ":" << seconds_string << ":" << milliseconds_string;
+    text.setString(ss.str());
+    text.setCharacterSize(window_size.x/ 20);
+    text.setPosition(0.7*window_size.x, 0);
+    window.draw(text);
+
+
+
 }
 
 int Player::get_hp()
