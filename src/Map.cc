@@ -30,6 +30,7 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
 
     texture_image_floor.loadFromFile("resources/images/cobblestone.png");
     texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
+    floor_image.create(1280, 720);
 
 }
 
@@ -81,7 +82,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     //////////////////////////////////////////////////////////////////////////
 
     
-    floor_image.create(1280, 720);
+    
 
     for (int y {screen_height/2}; y < screen_height; y += 2)
     {
@@ -100,7 +101,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         // Vektor som pekar på första positionen.
         sf::Vector2f floor_vec {player_pos_vec + 256*row_distance*ray_dir_0};
 
-
         for(int x{0}; x < screen_width; x += 2)
         {
             sf::Vector2i cell { static_cast<int>(std::floor(floor_vec.x / (256))),
@@ -109,47 +109,39 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (256.f) - cell.x),
                                           63*(floor_vec.y / (256.f) - cell.y)};
 
-            
             floor_vec = floor_vec + 2 * 256.f * floor_step;
+            
             pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-            floor_image.setPixel(x, y, pixel_color);
-            floor_image.setPixel(x, y+1, pixel_color);
-            floor_image.setPixel(x+1, y, pixel_color);
-            floor_image.setPixel(x+1, y+1, pixel_color);
+            floor_image.setPixel(x    , y    , pixel_color);
+            floor_image.setPixel(x    , y + 1, pixel_color);
+            floor_image.setPixel(x + 1, y    , pixel_color);
+            floor_image.setPixel(x + 1, y + 1, pixel_color);
 
             pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-            floor_image.setPixel(x, screen_height - y - 1, pixel_color);
-            floor_image.setPixel(x, screen_height - y - 2, pixel_color);
-            floor_image.setPixel(x+1, screen_height - y - 1, pixel_color);
-            floor_image.setPixel(x+1, screen_height - y - 2, pixel_color);
-            /*
-            floor_image.setPixel(x+1, y, pixel_color);
-            floor_image.setPixel(x+1, y+1, pixel_color);
-            floor_image.setPixel(x+1, y+2, pixel_color);
-            floor_image.setPixel(x+1, y+3, pixel_color);
-            floor_image.setPixel(x+2, y, pixel_color);
-            floor_image.setPixel(x+2, y+1, pixel_color);
-            floor_image.setPixel(x+2, y+2, pixel_color);
-            floor_image.setPixel(x+2, y+3, pixel_color);
-            floor_image.setPixel(x+3, y, pixel_color);
-            floor_image.setPixel(x+3, y+1, pixel_color);
-            floor_image.setPixel(x+3, y+2, pixel_color);
-            floor_image.setPixel(x+3, y+3, pixel_color);
-            */
+            floor_image.setPixel(x    , screen_height - y - 1, pixel_color);
+            floor_image.setPixel(x    , screen_height - y - 2, pixel_color);
+            floor_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
+            floor_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
+            
             //floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
+            //ceiling.append(sf::Vertex(sf::Vector2f(x,screen_height - y - 1),tex_cord_floor));
         }
     }
     
     floor_text.loadFromImage(floor_image);
     floor_sprite.setTexture(floor_text);
     window.draw(floor_sprite);
+    
     /*
     sf::RenderStates states_floor;
+    sf::RenderStates states_ceil;
     states_floor.texture = &textures["wood_floor"];
+    states_ceil.texture = &textures["cobble"];
     window.draw(floor,states_floor);
+    window.draw(ceiling,states_ceil);
     */
 
-    /*
+    
     sf::VertexArray shade(sf::Quads);
     shade.append(sf::Vertex(sf::Vector2f(0,720),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
@@ -161,7 +153,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     shade.append(sf::Vertex(sf::Vector2f(1280,0),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     window.draw(shade);
-    */
+    
 
     //////////////////////////////////////////////////////////////////////////
 
