@@ -6,9 +6,10 @@
 #include <string>
 #include <cmath>
 #include <limits>
+#include "Data.h"
 
 Map::Map(std::map<std::string,sf::Texture>& textures) 
-: map_tiles{}, col_nr{}, row_nr{}
+: map_tiles{}, col_nr{}, row_nr{}, textures{textures}
 {
     std::fstream map_file {};
     std::string line {};
@@ -140,40 +141,44 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         }
         if (side == 0)
         {
-            distance_wall = (side_dist_x-delta_x);
+            distance_wall = (side_dist_x-delta_x);// / std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))));
             int draw_start = drawstart(distance_wall);
             int draw_end = drawend(distance_wall);
 
-            if (color == 1)
-            {
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Blue));
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Blue)); 
-            }
-            else
-            {
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Red));
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Red)); 
-            } 
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(0,0,255),sf::Vector2f(x,0.f)));
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(0,0,255),sf::Vector2f(x,64.f))); 
+       
+            lines.append(sf::Vertex(sf::Vector2f(x, screen_height), sf::Color(169,200,69))); 
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(169,200,69)));
+
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(211,211,211))); 
+            lines.append(sf::Vertex(sf::Vector2f(x, 0), sf::Color(211,211,211)));
         }
         else
         {
-            distance_wall = (side_dist_y-delta_y);
+            distance_wall = (side_dist_y-delta_y);// / std::sin(std::acos(scalar_prod(plane_vec,ray_dir)/(len(plane_vec)*len(ray_dir))));
             int draw_start = drawstart(distance_wall);
             int draw_end = drawend(distance_wall);
 
-            if (color == 1)
-            {
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Red));
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Red)); 
-            }
-            else
-            {
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color::Red));
-                lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color::Red));
-            }
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(0,0,200),sf::Vector2f(x,0.f)));
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(0,0,200),sf::Vector2f(x,64.f))); 
+
+            lines.append(sf::Vertex(sf::Vector2f(x, screen_height), sf::Color(169,200,69))); 
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_end), sf::Color(169,200,69)));
+
+            lines.append(sf::Vertex(sf::Vector2f(x, draw_start), sf::Color(211,211,211))); 
+            lines.append(sf::Vertex(sf::Vector2f(x, 0), sf::Color(211,211,211)));
         }
+
+
+        //lines.append(sf::Vertex(sf::Vector2f(x,0.5 * screen_height +x), sf::Color::Red));
+        //lines.append(sf::Vertex(sf::Vector2f(x,0.5 * screen_height -x), sf::Color::Red));
+        //std::cout << distance_wall << std::endl;
+        
+
+
     }
-    window.draw(lines);
+    window.draw(lines,&textures["cobble"]);
     return;
 }
 
@@ -186,6 +191,10 @@ int Map::drawstart(float const distance_wall)
     {
         return 0;
     }
+    float line_height {static_cast<float>(2 * wall_height / distance_wall)};
+    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
+    float draw_start {draw_midpoint - line_height / 2};
+    //std::cout << "draw start " << draw_start << std::endl;
 
     return draw_start;
 }
@@ -199,6 +208,10 @@ int Map::drawend(float const distance_wall)
     {
         return screen_height - 1;
     }
+    float line_height {static_cast<float>(2 *wall_height / distance_wall)};
+    float draw_midpoint {static_cast<float>(0.5 * screen_height)};
+    float draw_end {draw_midpoint + line_height / 2};
+    //std::cout << "draw end " << draw_end << std::endl;
 
     return draw_end;
 }

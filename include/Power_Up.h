@@ -7,12 +7,11 @@
 class Power_Up : public Static
 {
 public:
-    Power_Up(float const, float const, Data&, float const&);
+    Power_Up(float const, float const, Data&, Data_desc const&, float const&);
     ~Power_Up() = default;
 
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
 protected:
-
 };
 
 #endif

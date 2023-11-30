@@ -3,6 +3,9 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <typeinfo>
+#include <fstream>
+#include <sstream>
+#include <string>
 #include <cmath>
 #include "Game_Object.h"
 #include "Star.h"
@@ -35,6 +38,8 @@ Game::Game()
   score{}, clock{}, map_texture{}, map_sprite{}
 {   
     load_textures();
+    load_stats();
+    load_sounds();
     view.zoom(2.f);
 
     int map_size_x {};
@@ -42,37 +47,36 @@ Game::Game()
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
-    player = std::make_shared<Player>(0, 0, game_data, 0, map);
+    player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "player"}, 0, map);
     game_objects.push_back(player);
     player->init_weapon(game_objects);
 
     // Spawn Game_Objects from Map
     for (auto const& map_tile : map.map_tiles)
     {   
-        int current_x = (map_tile -> x)*4*64 + 2*64;
-        int current_y = (map_tile -> y)*4*64 + 2*64;
+        float current_x {((map_tile -> x) + 0.5f)*4*64};
+        float current_y {((map_tile -> y) + 0.5f)*4*64};
 
         switch (map_tile -> description)
         {
-        case '2':
-            // lägg in stjärnor på plater där det står 2
-            game_objects.push_back(std::make_shared<Star>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, 0));
+        case 'S':  // Star
+            game_objects.push_back(std::make_shared<Star>(current_x, current_y, game_data, Data_desc {"star", "star"}, 0));
+            ++game_data.stars;
             break;
-        case '3':
-            // lägg in hajar på platser där det står 3
-            game_objects.push_back(std::make_shared<Melee>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, 0, player, map));
+        case 'M':  // Melee
+            game_objects.push_back(std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
             break;
-        case '5':
-            // lägg in range på platser där det står 5
-            game_objects.push_back(std::make_shared<Range>(static_cast<float>(current_x), static_cast<float>(current_y), game_data, 0, player, map));
+        case 'R':  // Range
+            game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
             break;
-        case '4':
-            // lägg till spelare på platser där det står 4
-            player->set_position(static_cast<float>(current_x), static_cast<float>(current_y));
+        case 'P':  // Player
+            player->set_position(current_x, current_y);
             break;
-        case 'C':
-            // lägg in powerup på plater där det står C
-            game_objects.push_back(std::make_shared<Power_Up>(current_x, current_y, game_data, 0));
+        case 'C': // Chainpowerup
+            game_objects.push_back(std::make_shared<Chainpowerup>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
+            break;
+        case 'B':  // Boss
+            game_data.boss_spawn = sf::Vector2f(current_x, current_y);
             break;
         default:
             break;
@@ -86,6 +90,7 @@ Game::Game()
             map_size_y = map_tile->y;
         }
     }
+    player->set_stars_left(game_data);
 
     // Make Map_Tiles a single sprite
     map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
@@ -322,18 +327,78 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
 }
 
 void Game::load_textures()
+{   
+    add_texture("star", "resources/images/star.png");
+    add_texture("grand_star", "resources/images/grand_star.png");
+    add_texture("cobble", "resources/images/cobblestone.png");
+    add_texture("brick", "resources/images/bricks.png");
+    add_texture("player", "resources/images/shooter.png");
+    add_texture("explosion", "resources/images/explosion.png");
+    add_texture("melee", "resources/images/shark.png");
+    add_texture("range", "resources/images/range.png");
+    add_texture("boss", "resources/images/stifler_square.png");
+    add_texture("projectile", "resources/images/missile.png");
+    add_texture("rocket_launcher", "resources/images/rocket_launcher.png");
+    add_texture("chainsaw", "resources/images/chainsaw.png");
+    add_texture("chainpowerup", "resources/images/chainpowerup.png");
+    add_texture("no_texture", "resources/images/no_texture.png");
+}
+
+void Game::add_texture(std::string texture_key, std::string texture_source)
 {
-    game_data.textures["no_texture"].loadFromFile("resources/images/no_texture.png");
-    game_data.textures["cobble"].loadFromFile("resources/images/cobblestone.png");
-    game_data.textures["brick"].loadFromFile("resources/images/bricks.png");
-    game_data.textures["player"].loadFromFile("resources/images/shooter.png");
-    game_data.textures["explosion"].loadFromFile("resources/images/explosion.png");
-    game_data.textures["star"].loadFromFile("resources/images/star.png");
-    game_data.textures["melee"].loadFromFile("resources/images/shark.png");
-    game_data.textures["range"].loadFromFile("resources/images/range.png");
-    game_data.textures["boss"].loadFromFile("resources/images/stifler_square.png");
-    game_data.textures["projectile"].loadFromFile("resources/images/missile.png");
-    game_data.textures["rocket_launcher"].loadFromFile("resources/images/rocket_launcher.png");
-    game_data.textures["chainsaw"].loadFromFile("resources/images/chainsaw.png");
-    game_data.textures["chainpowerup"].loadFromFile("resources/images/chainpowerup.png");
+    if( !game_data.textures[texture_key].loadFromFile(texture_source) )
+    {
+        game_data.textures[texture_key].loadFromFile("resources/images/no_texture.png");
+    }
+}
+
+void Game::load_stats()
+{
+    std::ifstream input_file {"resources/data/stats.csv"};
+    std::string line {};
+    std::vector<std::string> stat_names {};
+
+    if (!input_file.is_open())
+    {
+        throw(std::runtime_error("Error opening file."));
+    }
+
+    // Read stat_names
+    std::getline(input_file, line);
+    std::istringstream stat_names_iss {line};
+    std::string stat_name {};
+    std::getline(stat_names_iss, stat_name, ',');  // throw 0,0 because it is not a name of a stat
+    while (std::getline(stat_names_iss, stat_name, ','))
+    {
+        stat_names.push_back(stat_name);
+    }
+
+    // Read stats
+    while (std::getline(input_file, line))
+    {
+        std::istringstream row {line};
+        std::string cell {};
+        std::string class_name {};
+        float value {};
+        
+        std::getline(row, class_name, ',');  // Get class name in first cell
+        
+        for (auto& stat_name : stat_names)  // Get stats
+        {
+            std::getline(row, cell, ',');
+            std::istringstream cell_iss {cell};
+            cell_iss >> value;
+            game_data.stats[class_name][stat_name] = value;
+        }
+    }
+
+    input_file.close();
+}
+
+void Game::load_sounds()
+{
+    if (!game_data.sounds["explosion"].loadFromFile("resources/explosion2.ogg"))
+    {
+        throw std::logic_error("Could not load exlposion.ogg");
+    }
 }

@@ -1,22 +1,24 @@
 #if !defined(CHAINSAW)
 #define CHAINSAW
 
-#include <vector>
-#include <string>
-
 #include "Weapon.h"
+#include <SFML/Graphics.hpp>
+#include <vector>
 #include "Data.h"
 
 class Chainsaw : public Weapon
 {
 public:
-    Chainsaw(Game_Object*, Data&);
+    Chainsaw(std::shared_ptr<Game_Object> const&, Data&, Data_desc const&);
 
-    void handle_collision(Game_Object*, std::vector<Game_Object*> &) override;
+    void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
     void update(sf::Time const&,
-                std::vector<Game_Object*>&) override;
-protected:
-    float duration;
+                     std::vector<std::shared_ptr<Game_Object>>&) override;
+
+    void render(sf::RenderWindow &) override;
+    virtual std::string get_type_name() override;
+
+private:
 };
 
 #endif
