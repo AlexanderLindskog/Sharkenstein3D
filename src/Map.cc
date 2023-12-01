@@ -28,9 +28,9 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    texture_image_floor.loadFromFile("resources/images/cobblestone.png");
+    texture_image_floor.loadFromFile("resources/images/blackstone.png");
     texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
-    floor_image.create(1280, 720);
+    floor_ceil_image.create(1280, 720);
 
 }
 
@@ -110,27 +110,46 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
                                           63*(floor_vec.y / (256.f) - cell.y)};
 
             floor_vec = floor_vec + 2 * 256.f * floor_step;
-            
-            pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-            floor_image.setPixel(x    , y    , pixel_color);
-            floor_image.setPixel(x    , y + 1, pixel_color);
-            floor_image.setPixel(x + 1, y    , pixel_color);
-            floor_image.setPixel(x + 1, y + 1, pixel_color);
 
-            pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-            floor_image.setPixel(x    , screen_height - y - 1, pixel_color);
-            floor_image.setPixel(x    , screen_height - y - 2, pixel_color);
-            floor_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
-            floor_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
-            
+            //Skapa texur för golv och tak ifall inuti view-distance (fade_dist)
+            if (row_distance < fade_dist)
+            {
+                //Skapa texturen för golvet.
+                pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+
+                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
+                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
+                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
+
+                floor_ceil_image.setPixel(x    , y    , pixel_color);
+                floor_ceil_image.setPixel(x    , y + 1, pixel_color);
+                floor_ceil_image.setPixel(x + 1, y    , pixel_color);
+                floor_ceil_image.setPixel(x + 1, y + 1, pixel_color);
+
+                //Skapa texturen för taket.
+                pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+
+                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
+                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
+                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
+
+                floor_ceil_image.setPixel(x    , screen_height - y - 1, pixel_color);
+                floor_ceil_image.setPixel(x    , screen_height - y - 2, pixel_color);
+                floor_ceil_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
+                floor_ceil_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
+            }
             //floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
             //ceiling.append(sf::Vertex(sf::Vector2f(x,screen_height - y - 1),tex_cord_floor));
         }
     }
     
-    floor_text.loadFromImage(floor_image);
-    floor_sprite.setTexture(floor_text);
-    window.draw(floor_sprite);
+    //Rendera ut golv + tak som en sprite med framtagna texturen.
+    floor_ceil_text.loadFromImage(floor_ceil_image);
+    floor_ceil_sprite.setTexture(floor_ceil_text);
+    window.draw(floor_ceil_sprite);
+    
+    //Om man vill se texturen som skapats
+    //floor_image.saveToFile("resources/images/floor_ceiling.png");
     
     /*
     sf::RenderStates states_floor;
@@ -141,7 +160,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     window.draw(ceiling,states_ceil);
     */
 
-    
+    /*
     sf::VertexArray shade(sf::Quads);
     shade.append(sf::Vertex(sf::Vector2f(0,720),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
@@ -153,6 +172,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     shade.append(sf::Vertex(sf::Vector2f(1280,0),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     window.draw(shade);
+    */
     
 
     //////////////////////////////////////////////////////////////////////////
@@ -230,7 +250,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         int draw_start{};
         int draw_end{};
         sf::Color color {0,0,0};
-        int fade_dist {15};
 
         if (side == 0)
         {

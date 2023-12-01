@@ -179,6 +179,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Game::render(sf::RenderWindow& window)
 {   
+    
     view.setCenter(player->get_position());
     window.setView(view);
 
