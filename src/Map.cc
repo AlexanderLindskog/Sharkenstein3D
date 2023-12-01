@@ -28,8 +28,9 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    texture_image_floor.loadFromFile("resources/images/cobblestone.png");
-    texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
+    texture_image_floor.loadFromFile("resources/images/spruce_planks.png");
+    texture_image_ciel.loadFromFile("resources/images/blackstone.png");
+    floor_image.create(1280, 720);
 
 }
 
@@ -60,10 +61,7 @@ bool Map::has_collided(float x, float y, double radius)
 void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_vec, float const player_rot, float const player_radius)
 {
     // Lista med alla linjer som ska ritas ut
-    sf::VertexArray lines(sf::Lines);
-    // Pixlar som bygger upp golvet/ taket.
-    //sf::VertexArray floor(sf::Points);
-    //sf::VertexArray ceiling(sf::Points);
+    sf::VertexArray lines(sf::Lines,1280);
     
     // Vektor som pekar i den riktning som spelaren tittar
     sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
@@ -80,18 +78,16 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
     //////////////////////////////////////////////////////////////////////////
 
-    
-    floor_image.create(1280, 720);
+
+    // vektorer som spänner upp fov-konen
+    sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
+    sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
+    float pos_z = screen_width/4;
 
     for (int y {screen_height/2}; y < screen_height; y += 2)
     {
-        // vektorer som spänner upp fov-konen
-        sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
-        sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
 
         int p = y - screen_height / 2;
-        float pos_z = screen_width/4;
-
         float row_distance = pos_z/p;
 
         // Vektor som itereras med för att stega upp en pixel
@@ -111,6 +107,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
             
             floor_vec = floor_vec + 2 * 256.f * floor_step;
+            
             pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
             floor_image.setPixel(x, y, pixel_color);
             floor_image.setPixel(x, y+1, pixel_color);
@@ -122,34 +119,15 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             floor_image.setPixel(x, screen_height - y - 2, pixel_color);
             floor_image.setPixel(x+1, screen_height - y - 1, pixel_color);
             floor_image.setPixel(x+1, screen_height - y - 2, pixel_color);
-            /*
-            floor_image.setPixel(x+1, y, pixel_color);
-            floor_image.setPixel(x+1, y+1, pixel_color);
-            floor_image.setPixel(x+1, y+2, pixel_color);
-            floor_image.setPixel(x+1, y+3, pixel_color);
-            floor_image.setPixel(x+2, y, pixel_color);
-            floor_image.setPixel(x+2, y+1, pixel_color);
-            floor_image.setPixel(x+2, y+2, pixel_color);
-            floor_image.setPixel(x+2, y+3, pixel_color);
-            floor_image.setPixel(x+3, y, pixel_color);
-            floor_image.setPixel(x+3, y+1, pixel_color);
-            floor_image.setPixel(x+3, y+2, pixel_color);
-            floor_image.setPixel(x+3, y+3, pixel_color);
-            */
-            //floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
+
         }
     }
-    
+     
     floor_text.loadFromImage(floor_image);
     floor_sprite.setTexture(floor_text);
     window.draw(floor_sprite);
-    /*
-    sf::RenderStates states_floor;
-    states_floor.texture = &textures["wood_floor"];
-    window.draw(floor,states_floor);
-    */
 
-    /*
+    //Går att göra bättre?
     sf::VertexArray shade(sf::Quads);
     shade.append(sf::Vertex(sf::Vector2f(0,720),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
@@ -161,12 +139,11 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     shade.append(sf::Vertex(sf::Vector2f(1280,0),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     window.draw(shade);
-    */
 
     //////////////////////////////////////////////////////////////////////////
 
     // wall casting
-    for (int x {0}; x <= screen_width; ++x)
+    for (int x {0}; x <= screen_width; x++)
     {
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
@@ -243,8 +220,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         if (side == 0)
         {
             distance_wall = (side_dist_x-delta_x);
-            draw_start = drawstart(distance_wall);
-            draw_end = drawend(distance_wall);
             if (distance_wall < fade_dist)
             {
                 color.r = 255 * (1 - distance_wall / fade_dist);
@@ -255,8 +230,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         else
         {
             distance_wall = (side_dist_y-delta_y);
-            draw_start = drawstart(distance_wall);
-            draw_end = drawend(distance_wall);
             if (distance_wall < fade_dist)
             {
                 color.r = 200 * (1 - distance_wall / fade_dist);
@@ -265,6 +238,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             }
 
         }
+        draw_start = drawstart(distance_wall);
+        draw_end = drawend(distance_wall);
 
         // Hitta den relativa textur kordinaten
         float wall_x{};
@@ -294,24 +269,10 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                      color,sf::Vector2f(tex_x,64.f))); 
 
-        /*
-        // Golv (eller tak?)
-        lines.append(sf::Vertex(sf::Vector2f(x, screen_height), 
-                     sf::Color(169,200,69))); 
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_end), 
-                     sf::Color(169,200,69)));
-
-        // Tak (eller golv?)
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_start), 
-                     sf::Color(211,211,211))); 
-        lines.append(sf::Vertex(sf::Vector2f(x, 0), 
-                     sf::Color(211,211,211))); 
-        */
-
     }
 
     sf::RenderStates states;
-    states.texture = &textures["brick"];
+    states.texture = &textures["cobble"];
     window.draw(lines,states);
     return;
 }
