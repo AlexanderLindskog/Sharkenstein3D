@@ -11,7 +11,7 @@ Weapon::Weapon(std::shared_ptr<Game_Object> const& init_player, Data& game_data,
   weapon_time{game_data.stats.at(description.data_string).at("weapon_time")}
 {
     sf::Vector2f sprite_scale = sprite.getScale();
-    sprite.setScale(sprite_scale.x*6, sprite_scale.y*5);
+    sprite.setScale(sprite_scale.x*15, sprite_scale.y*15);
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     if (!player)
     {
@@ -34,7 +34,7 @@ void Weapon::render_hud(sf::RenderWindow& window)
     sf::Vector2f sprite_size(
         sprite.getTexture()->getSize().x*sprite.getScale().x,
         sprite.getTexture()->getSize().y*sprite.getScale().y);
-    sprite.setPosition(window_size.x-sprite_size.x*0.25, window_size.y-sprite_size.y*0.25);
+    sprite.setPosition(1.2*window_size.x, 1.4*window_size.y);
     //sprite.setPosition(window_size.x, window_size.y);
     sprite.setRotation(0);
     window.draw(sprite);
