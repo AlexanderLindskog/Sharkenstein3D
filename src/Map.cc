@@ -96,7 +96,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         // Vektor som pekar på första positionen.
         sf::Vector2f floor_vec {player_pos_vec + 256*row_distance*ray_dir_0};
 
-
         for(int x{0}; x < screen_width; x += 2)
         {
             sf::Vector2i cell { static_cast<int>(std::floor(floor_vec.x / (256))),
@@ -105,14 +104,14 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (256.f) - cell.x),
                                           63*(floor_vec.y / (256.f) - cell.y)};
 
-            
             floor_vec = floor_vec + 2 * 256.f * floor_step;
             
+            
             pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-            floor_image.setPixel(x, y, pixel_color);
-            floor_image.setPixel(x, y+1, pixel_color);
-            floor_image.setPixel(x+1, y, pixel_color);
-            floor_image.setPixel(x+1, y+1, pixel_color);
+            floor_image.setPixel(x    , y    , pixel_color);
+            floor_image.setPixel(x    , y + 1, pixel_color);
+            floor_image.setPixel(x + 1, y    , pixel_color);
+            floor_image.setPixel(x + 1, y + 1, pixel_color);
 
             pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
             floor_image.setPixel(x, screen_height - y - 1, pixel_color);
@@ -127,7 +126,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     floor_sprite.setTexture(floor_text);
     window.draw(floor_sprite);
 
-    //Går att göra bättre?
+    
     sf::VertexArray shade(sf::Quads);
     shade.append(sf::Vertex(sf::Vector2f(0,720),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
@@ -139,6 +138,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     shade.append(sf::Vertex(sf::Vector2f(1280,0),sf::Color(10,10,10,0)));
     shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
     window.draw(shade);
+    
 
     //////////////////////////////////////////////////////////////////////////
 
