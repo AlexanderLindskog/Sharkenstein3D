@@ -34,7 +34,7 @@ void Weapon::render_hud(sf::RenderWindow& window)
     sf::Vector2f sprite_size(
         sprite.getTexture()->getSize().x*sprite.getScale().x,
         sprite.getTexture()->getSize().y*sprite.getScale().y);
-    sprite.setPosition(1.2*window_size.x, 1.4*window_size.y);
+    sprite.setPosition(1*window_size.x - sprite_size.x / 2, 1*window_size.y- sprite_size.y / 2);
     //sprite.setPosition(window_size.x, window_size.y);
     sprite.setRotation(0);
     window.draw(sprite);
