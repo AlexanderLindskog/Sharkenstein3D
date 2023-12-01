@@ -21,15 +21,16 @@ public:
     virtual bool n_terms(int const) = 0;
     virtual void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const, int const); //VARFÖR = 0????
     virtual void set_angle(sf::Vector2f const&);
-    //void set_position(float const, float const);
+    virtual void render(sf::RenderWindow&);
     virtual void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) = 0;
 protected:
     std::weak_ptr<Player> player_ptr;
     //std::weak_ptr<Enemy> test_shark_ptr;
     Map map;
-    float weapon_cooldown;
-    int drawstart(float const);
-    int drawend(float const);
+    float weapon_cooldown = 1;
+    sf::Vector2f ray_dir {};
+    float distance_wall;
+    float distance_test_shark_to_player;
     float len(sf::Vector2f const);
     float scalar_prod(sf::Vector2f const,sf::Vector2f const);
 };
