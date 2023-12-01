@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <cmath>
 
 #include "Game_Object.h"
 #include "Star.h"
@@ -36,7 +37,7 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 Game::Game()
-: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
+: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
   view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
   score{}, clock{}, map_texture{}, map_sprite{}
 {   
@@ -54,6 +55,10 @@ Game::Game()
     game_objects.push_back(player);
     player->init_weapon(game_objects);
 
+    //test_shark = std::make_shared<Melee>(0, 0, game_data, Data_desc {"melee", "melee"}, 0, player, map);
+    //game_objects.push_back(test_shark);
+    
+
     // Spawn Game_Objects from Map
     for (auto const& map_tile : map.map_tiles)
     {   
@@ -68,6 +73,7 @@ Game::Game()
             break;
         case 'M':  // Melee
             game_objects.push_back(std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
+            //test_shark->set_position(current_x, current_y);
             break;
         case 'R':  // Range
             game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
@@ -182,18 +188,20 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Game::render(sf::RenderWindow& window)
 {   
+
+    //std::vector<std::shared_ptr<Game_Object>> new_game_objects {}; //Behövs?
+
     view.setCenter(player->get_position());
     window.setView(view);
 
     // Map
     window.draw(map_sprite);
 
-    // Game_Object
+        // Game_Object
     for (auto game_object : game_objects)
     {
         game_object->render(window);
     }
-
     // HUD
 
     window.setView(window.getDefaultView());
