@@ -40,7 +40,8 @@ Game::Game()
     load_textures();
     load_stats();
     load_sounds();
-    view.zoom(2.f);
+
+    view.zoom(4.f);
 
     int map_size_x {};
     int map_size_y {};
@@ -177,9 +178,8 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     return;
 }
 
-void Game::render(sf::RenderWindow& window)
-{   
-    
+void Game::render_debug(sf::RenderWindow& window)
+{       
     view.setCenter(player->get_position());
     window.setView(view);
 
@@ -278,10 +278,7 @@ void Game::render(sf::RenderWindow& window)
             distance_wall = side_dist_y - delta_y;
         }
         lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x, player_pos_vec.y), sf::Color::Blue));
-        lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + 256*distance_wall*ray_dir.x , player_pos_vec.y+ 256*distance_wall*ray_dir.y ), sf::Color::Blue));
-
-
-        
+        lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + 256*distance_wall*ray_dir.x , player_pos_vec.y+ 256*distance_wall*ray_dir.y ), sf::Color::Blue));  
     }
 
     lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x, player_pos_vec.y), sf::Color::Red));
@@ -290,13 +287,20 @@ void Game::render(sf::RenderWindow& window)
     lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + 50*direction_vec.x- 50*plane_vec.x, player_pos_vec.y+50*direction_vec.y - 50*plane_vec.y), sf::Color::Red));
 
     window.draw(lines);
-    
 }
     /////////////////////////////////////////////////////////////
 
-void Game::render_3D(sf::RenderWindow& window)
+void Game::render(sf::RenderWindow& window)
 {   
     map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
+
+    //Implementation av minimap.
+    view.setCenter(player->get_position());
+    view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));
+    window.setView(view);
+    window.draw(map_sprite);
+    view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
+    window.setView(window.getDefaultView());
     return;
 }
 
