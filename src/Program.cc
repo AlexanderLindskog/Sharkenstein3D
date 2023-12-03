@@ -63,9 +63,9 @@ void Program::start()
         
         if (std::shared_ptr<Game> game_debug = std::dynamic_pointer_cast<Game>(active_state))
         {
-            //window_debug.clear();
-            //game_debug->render_debug(window_debug);
-            //window_debug.display();
+            window_debug.clear();
+            game_debug->render_debug(window_debug);
+            window_debug.display();
         }
         
 
