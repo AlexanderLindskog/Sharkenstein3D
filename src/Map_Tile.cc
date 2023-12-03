@@ -4,13 +4,14 @@
 Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Texture>& textures)
 : x{x}, y{y}, description{description}, sprite{}
 {   
-    if (description == '1')
+    switch (description)
     {
+    case 'W':
         sprite.setTexture(textures["brick"]);
-    }
-    else
-    {
+        break;
+    default:
         sprite.setTexture(textures["cobble"]);
+        break;
     }
     sprite.setTextureRect(sf::IntRect(0,0,64,64));
     sprite.setScale(4.f,4.f);

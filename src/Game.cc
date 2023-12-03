@@ -38,15 +38,12 @@ unsigned const screenh {720};
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
   view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
-  score{}, clock{}, map_texture{}, map_sprite{}
+  score{}, clock{}
 {   
     load_textures();
     load_stats();
     load_sounds();
     view.zoom(2.f);
-
-    int map_size_x {};
-    int map_size_y {};
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
@@ -65,44 +62,40 @@ Game::Game()
         case 'S':  // Star
             game_objects.push_back(std::make_shared<Star>(current_x, current_y, game_data, Data_desc {"star", "star"}, 0));
             ++game_data.stars;
+            map_tile -> description = ' ';
             break;
         case 'M':  // Melee
             game_objects.push_back(std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
+            map_tile -> description = ' ';
             break;
         case 'R':  // Range
             game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
+            map_tile -> description = ' ';
             break;
         case 'P':  // Player
             player->set_position(current_x, current_y);
+            map_tile -> description = ' ';
             break;
         case 'C': // Chainpowerup
             game_objects.push_back(std::make_shared<Chainpowerup>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
+            map_tile -> description = ' ';
             break;
         case 'B':  // Boss
             game_data.boss_spawn = sf::Vector2f(current_x, current_y);
+            map_tile -> description = ' ';
             break;
         default:
+            if (isdigit(map_tile->description))
+            {
+                int door_number {std::stoi(std::string(1, map_tile->description))}; 
+                game_data.doors[door_number].push_back(sf::Vector2i(map_tile->x, map_tile->y));
+            }   
             break;
-        }
-        if (map_tile->x > map_size_x)
-        { 
-            map_size_x = map_tile->x;
-        }
-        if (map_tile->y > map_size_y)
-        { 
-            map_size_y = map_tile->y;
         }
     }
     player->set_stars_left(game_data);
 
-    // Make Map_Tiles a single sprite
-    map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
-    for (auto const& map_tile : map.map_tiles)
-    {
-        map_texture.draw(map_tile->sprite);
-    }
-    map_texture.display();
-    map_sprite.setTexture(map_texture.getTexture());
+    map.build_texture();
 }
 
 void Game::handle(sf::Event const& event)
@@ -161,6 +154,17 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
             }
             else if (typeid(*game_objects.at(i)) == typeid(Star))
             {
+                auto unlock_doors = game_data.doors.find(game_data.stars - player->get_stars_left());
+                
+                if (unlock_doors != game_data.doors.end())
+                {
+                    for (auto const& unlock_door : unlock_doors->second)
+                    {
+                        int map_tile_nr {unlock_door.x + unlock_door.y * map.col_nr};
+                        map.map_tiles.at(map_tile_nr) = std::make_shared<Map_Tile>(unlock_door.x, unlock_door.y, ' ', game_data.textures);
+                        map.build_texture();
+                    }
+                }
                 score += 25.0;
             }
             std::swap(game_objects.at(i), game_objects.back());
@@ -186,7 +190,7 @@ void Game::render(sf::RenderWindow& window)
     window.setView(view);
 
     // Map
-    window.draw(map_sprite);
+    map.render_map(window);
 
     // Game_Object
     for (auto game_object : game_objects)
