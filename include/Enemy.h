@@ -29,8 +29,16 @@ protected:
     Map map;
     float weapon_cooldown = 1;
     sf::Vector2f ray_dir {};
+    sf::Vector2f ray_dir_1 {};
+    sf::Vector2f ray_dir_2 {};
     float distance_wall;
+    float distance_ray1_wall;
+    float distance_ray2_wall;
+    sf::Vector2f plane_vec {};
+    float old_legnt_direction_vec;
     float distance_test_shark_to_player;
+    float distance_test_shark_to_player_1;
+    float distance_test_shark_to_player_2;
     float len(sf::Vector2f const);
     float scalar_prod(sf::Vector2f const,sf::Vector2f const);
 };
