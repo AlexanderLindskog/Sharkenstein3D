@@ -9,7 +9,7 @@
 #include "Data.h"
 
 Map::Map(std::map<std::string,sf::Texture>& textures) 
-: map_tiles{}, col_nr{}, row_nr{}, textures{textures}
+: map_tiles{}, col_nr{}, row_nr{}, textures{textures}, lines{sf::Lines, 1280*2}
 {
     std::fstream map_file {};
     std::string line {};
@@ -72,8 +72,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     sf::Vector2f plane_vec {static_cast<float>(-std::sin(player_rot * M_PI / 180)),
                             static_cast<float>(std::cos(player_rot * M_PI / 180))};
 
-    sf::VertexArray lines(sf::Lines); 
-    lines = create_walls(player_pos_vec, direction_vec, plane_vec);
+    create_walls(player_pos_vec, direction_vec, plane_vec);
 
     create_floor_ceil_sprite(player_pos_vec, direction_vec, plane_vec);
     
@@ -116,17 +115,19 @@ float Map::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
     return vect1.x*vect2.x + vect1.y*vect2.y; 
 }
 
-sf::VertexArray Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &direction_vec, sf::Vector2f &plane_vec)
-{
+void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &direction_vec, sf::Vector2f &plane_vec)
+{   
+    y_vector.clear();
+    lines.clear();
     // Lista med alla linjer som ska ritas ut
-    sf::VertexArray lines(sf::Lines);
+    //sf::VertexArray lines(sf::Lines, 1280);
 
     //Beräkar rutan spelaren befinner sig i
     int player_x { static_cast<int>(std::floor(player_pos_vec.x / (64*4)))};
     int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
     
     // wall casting
-    for (int x {0}; x <= screen_width; ++x)
+    for (int x {0}; x <= screen_width; x+=2)
     {   
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
@@ -223,6 +224,7 @@ sf::VertexArray Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector
         draw_end = drawend(distance_wall);
 
         y_vector.push_back(draw_end - 1);
+        y_vector.push_back(draw_end - 1);
 
         // Hitta den relativa textur kordinaten
         float wall_x{};
@@ -250,20 +252,24 @@ sf::VertexArray Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector
         lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
                      color,sf::Vector2f(tex_x,0.f)));
         lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
+                     color,sf::Vector2f(tex_x,64.f)));
+        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
+                     color,sf::Vector2f(tex_x,0.f)));
+        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
                      color,sf::Vector2f(tex_x,64.f))); 
     }
-    return lines;
+    return;
 }
 
 void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vector2f &direction_vec, sf::Vector2f &plane_vec)
 {
+    sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
+    sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
     float pos_z = screen_width/4;
     for (int y {screen_height/2}; y < screen_height; y += 2)
     {
         // vektorer som spänner upp fov-konen
-        sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
-        sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
-
+        
         int p = y - screen_height / 2;
         
         float row_distance = pos_z/p;
@@ -272,7 +278,8 @@ void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vecto
         sf::Vector2f floor_step {row_distance/screen_width * (ray_dir_1-ray_dir_0)};
         
         // Vektor som pekar på första positionen.
-        sf::Vector2f floor_vec {player_pos_vec + 256*row_distance*ray_dir_0};
+        sf::Vector2f floor_vec {player_pos_vec + 256 * row_distance * ray_dir_0
+                                - 2.f * 256.f * floor_step};
 
         for(int x{0}; x < screen_width; x += 2)
         {

@@ -20,7 +20,7 @@ public:
     int drawstart(float const);
     float len(sf::Vector2f);
     float scalar_prod(sf::Vector2f, sf::Vector2f);
-    sf::VertexArray create_walls(sf::Vector2f const&, sf::Vector2f &, sf::Vector2f &);
+    void create_walls(sf::Vector2f const&, sf::Vector2f &, sf::Vector2f &);
     void create_floor_ceil_sprite(sf::Vector2f const&, sf::Vector2f &, sf::Vector2f &);
 
     std::vector< std::shared_ptr<Map_Tile> > map_tiles;
@@ -41,6 +41,7 @@ public:
     sf::Sprite floor_ceil_sprite;
     sf::Image floor_ceil_image;
     sf::Color pixel_color;
+    sf::VertexArray lines;
 
 };
 
