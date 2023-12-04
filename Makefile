@@ -28,8 +28,13 @@ STATES = Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o New_hajscore.o
 
 MAIN = $(addprefix $(OBJDIR)/, main.o  $(GAME_OBJECTS) $(MAP) $(STATES))
 
+TEST = $(addprefix $(OBJDIR)/, test.o test_main.o $(GAME_OBJECTS) $(MAP))
+
 # Main objectives - created with 'make' or 'make main'.
 main.out: $(MAIN)
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
+
+test.out: $(TEST)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Part objectives
@@ -39,11 +44,12 @@ $(OBJDIR)/%.o:  $(SRC)/%.cc $(IDIR)/%.h | dir
 $(OBJDIR)/main.o: $(SRC)/main.cc | dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
+$(OBJDIR)/test.o: $(SRC)/test.cc | dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
+
 $(OBJDIR)/test_main.o: $(SRC)/test_main.cc | dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(OBJDIR)/test_star.o: $(SRC)/test_star.cc | dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
 dir:
 	@mkdir -p $(OBJDIR)
