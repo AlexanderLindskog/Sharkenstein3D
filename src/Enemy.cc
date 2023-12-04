@@ -191,45 +191,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
     
     if (distance_ray1_wall > distance_test_shark_to_player_1 && distance_ray2_wall > distance_test_shark_to_player_2) //Starta aggro
     {
-        //Här händer något och hajen ska röra sig mot spalaren, tagit från Tim
-        
-        sf::Vector2f copy_vec {position_vec};
-
-        int difference_col {std::abs(player_x - shark_x)};
-        int difference_row {std::abs(player_y - shark_y)};
-        int n;
-
-        if (difference_col < difference_row)
-        {
-            n = difference_row;
-        }
-        else
-        {
-            n = difference_col;
-        }
-        if (n_terms(n))
-        {
-            get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_test_shark_to_player, n); //Enemys get next movement =0 i h-fil...??
-        }
-        else
-        {
-            for(int i {1}; i <= n; ++i)
-            {
-                get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_test_shark_to_player, n);
-                copy_vec += direction_vec*old_legnt_direction_vec / (static_cast<float>(n));
-                int new_row { static_cast<int>(std::floor(copy_vec.y / (64*4)))};
-                int new_col { static_cast<int>(std::floor(copy_vec.x / (64*4)))};
-                if(map.map_tiles.at(new_col + map.col_nr * new_row)->description == '1')
-                {
-                    break;
-                }
-                if(i == n)
-                {
-                    get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_test_shark_to_player, n);
-                }
-            }
-        }
-        
+        get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_test_shark_to_player, std::floor(distance_test_shark_to_player));
     }
     return;
 
@@ -246,11 +208,13 @@ float Enemy::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
     return vect1.x*vect2.x + vect1.y*vect2.y; 
 }
 
+
 void Enemy::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
 }
+
 
 void Enemy::render(sf::RenderWindow & window)
 {
