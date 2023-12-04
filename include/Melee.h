@@ -12,7 +12,7 @@
 class Melee : public Enemy
 {
 public:
-    Melee(float const, float const, Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map const&);
+    Melee(float const, float const, Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
     ~Melee() = default;
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;

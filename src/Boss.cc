@@ -14,7 +14,7 @@
 #include "Chainsaw.h"
 
 Boss::Boss(Data& game_data, Data_desc const& description,
-           float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
+           float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
 : Enemy{game_data.boss_spawn.x, game_data.boss_spawn.y, game_data, description, theta, p_ptr, map}
 {
 }

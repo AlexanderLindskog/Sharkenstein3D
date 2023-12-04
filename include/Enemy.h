@@ -13,7 +13,7 @@
 class Enemy : public Mortal
 {
 public:
-    Enemy(float const, float const, Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map const &);
+    Enemy(float const, float const, Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
     virtual ~Enemy() = default;
 
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
@@ -23,15 +23,8 @@ public:
     virtual void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) = 0;
 protected:
     std::weak_ptr<Player> player_ptr;
-    //std::weak_ptr<Enemy> test_shark_ptr;
-    Map map;
-    float weapon_cooldown = 1;
-    std::vector<sf::Vector2f> ray_dir {};
-    std::vector<float> distance_wall {};
-    sf::Vector2f plane_vec {};
-    std::vector<float> distance_vec {};
-    float len(sf::Vector2f const);
-    float scalar_prod(sf::Vector2f const,sf::Vector2f const);
+    Map& map;
+    float weapon_cooldown;
 };
 
 #endif

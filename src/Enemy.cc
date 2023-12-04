@@ -14,8 +14,8 @@
 #include <math.h>
 
 Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta,
-             std::shared_ptr<Player> const& p_ptr, Map const& map)
-: Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map}, 
+             std::shared_ptr<Player> const& p_ptr, Map& map)
+: Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map},
   weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
 {}
 
@@ -124,19 +124,10 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
         while(true)
         {
-            if(side_dist_x < side_dist_y)
-            {
-                side_dist_x += delta_x;
-                map_x += step_x;
-                side = 0;
-            }
-            else
-            {
-                side_dist_y += delta_y;
-                map_y += step_y;
-                side = 1;
-            }
-            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
+            copy_vec += distance_vec / (static_cast<float>(n));
+            int new_row { static_cast<int>(std::floor(copy_vec.y / (64*4)))};
+            int new_col { static_cast<int>(std::floor(copy_vec.x / (64*4)))};
+            if(map.map_tiles.at(new_col + map.col_nr * new_row)->description != 'W')
             {
                 break;
             }   

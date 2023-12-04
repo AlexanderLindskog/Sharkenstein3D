@@ -4,6 +4,8 @@
 #include <SFML/Graphics.hpp>
 #include "State.h"
 #include <string>
+#include <vector>
+#include <tuple>
 
 class New_hajscore : public State
 {
@@ -16,12 +18,15 @@ public:
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
     void load_text();
+    void load_data();
+    void save_data();
 private:
     std::string input_text;
     sf::Font font;
     sf::Text score_text;
     int incoming_score;
     std::string new_name;
+    std::vector<std::tuple<std::string, int>> hajscores;
 };
 
 #endif // NHAJSCORE
