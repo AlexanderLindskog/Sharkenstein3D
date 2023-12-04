@@ -93,11 +93,11 @@ void Boss::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)
         for (int i {-1}; i <= 1; ++i)
         {
             sf::Vector2f offset {};
-            offset.x = 2 * radius * cos((angle + i * 30) * M_PI / 180 + M_PI_2);
-            offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180 + M_PI_2);
+            offset.x = 2 * radius * cos((angle + i * 30) * M_PI / 180);
+            offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180);
             offset += position_vec;
 
-            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "projectile"}, angle + 90 + i * 15));
+            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "projectile"}, angle + i * 15));
         }
         
         weapon_cooldown = game_data.stats.at(get_type_name()).at("weapon_time");

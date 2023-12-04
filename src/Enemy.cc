@@ -36,13 +36,13 @@ void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_p
 
 void Enemy::set_angle(sf::Vector2f const& vec)
 {
-    if (vec.x < 0)
+    if (vec.x > 0)
     {
-        angle = 180 * std::atan(vec.y/ vec.x) / M_PI + 90;
+        angle = 180 * std::atan(vec.y/ vec.x) / M_PI;
     }
     else
     {
-        angle = 180 * std::atan(vec.y/ vec.x) / M_PI - 90;
+        angle = 180 * std::atan(vec.y/ vec.x) / M_PI + 180;
     }
 }
 
