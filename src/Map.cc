@@ -28,8 +28,8 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    texture_image_floor.loadFromFile("resources/images/spruce_planks.png");
-    texture_image_ciel.loadFromFile("resources/images/blackstone.png");
+    texture_image_floor.loadFromFile("resources/images/blackstone.png");
+    texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
     floor_ceil_image.create(1280, 720);
 
 }
@@ -320,7 +320,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     */
 
     sf::RenderStates states;
-    states.texture = &textures["cobble"];
+    states.texture = &textures["brick"];
     window.draw(lines,states);
     return;
 }
