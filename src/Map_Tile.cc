@@ -10,7 +10,14 @@ Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Text
         sprite.setTexture(textures["brick"]);
         break;
     default:
-        sprite.setTexture(textures["cobble"]);
+        if (isdigit(description))
+        {
+            sprite.setTexture(textures[std::string(1, description)]);
+        }
+        else
+        {
+            sprite.setTexture(textures["cobble"]);
+        }
         break;
     }
     sprite.setTextureRect(sf::IntRect(0,0,64,64));

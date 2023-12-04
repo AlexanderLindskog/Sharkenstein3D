@@ -241,6 +241,15 @@ void Game::load_textures()
     add_texture("chainsaw", "resources/images/chainsaw.png");
     add_texture("chainpowerup", "resources/images/chainpowerup.png");
     add_texture("no_texture", "resources/images/no_texture.png");
+    add_texture("1", "resources/images/door1.png");
+    add_texture("2", "resources/images/door2.png");
+    add_texture("3", "resources/images/door3.png");
+    add_texture("4", "resources/images/door4.png");
+    add_texture("5", "resources/images/door5.png");
+    add_texture("6", "resources/images/door6.png");
+    add_texture("7", "resources/images/door7.png");
+    add_texture("8", "resources/images/door8.png");
+    add_texture("9", "resources/images/door9.png");
 }
 
 void Game::add_texture(std::string texture_key, std::string texture_source)
