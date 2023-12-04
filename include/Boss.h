@@ -12,7 +12,7 @@
 class Boss : public Enemy
 {
 public:
-    Boss(Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map const&);
+    Boss(Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
     ~Boss() = default;
     void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;

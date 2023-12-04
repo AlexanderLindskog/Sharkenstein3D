@@ -10,7 +10,7 @@
 #include <memory>
 
 Range::Range(float const x, float const y, Data& game_data, Data_desc const& description,
-             float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
+             float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
 : Enemy{x, y, game_data, description, theta, p_ptr, map}
 {
 }
