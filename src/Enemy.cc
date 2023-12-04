@@ -136,7 +136,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
                 map_y += step_y;
                 side = 1;
             }
-            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
+            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == 'W')
             {
                 break;
             }   
