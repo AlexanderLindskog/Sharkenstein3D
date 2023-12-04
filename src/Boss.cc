@@ -49,7 +49,7 @@ void Boss::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obje
 }
 
 void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
-                              sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght)
 {
     if (hp == 8 || hp == 3)
     {
@@ -66,7 +66,7 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
         {
             speed = 50;
         }
-        if (!n_terms(n))
+        if (distance_vec_lenght > 1500)
         {
             position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
         }
@@ -74,17 +74,6 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
     }
 }    
 
-bool Boss::n_terms(int const n)
-{
-    if (hp >= 6)
-    {
-        return n == 0;
-    }
-    else
-    {
-        return n >= 1;
-    }
-}
 
 void Boss::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {

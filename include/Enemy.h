@@ -18,8 +18,7 @@ public:
 
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
     virtual void search(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> & object_vector);
-    virtual bool n_terms(int const) = 0;
-    virtual void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const, int const); //VARFÖR = 0????
+    virtual void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const); //VARFÖR = 0????
     virtual void set_angle(sf::Vector2f const&);
     virtual void render(sf::RenderWindow&);
     virtual void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) = 0;

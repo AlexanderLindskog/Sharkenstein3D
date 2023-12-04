@@ -191,7 +191,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
     
     if (distance_ray1_wall > distance_test_shark_to_player_1 && distance_ray2_wall > distance_test_shark_to_player_2) //Starta aggro
     {
-        get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_test_shark_to_player, std::floor(distance_test_shark_to_player));
+        get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_test_shark_to_player);
     }
     return;
 
@@ -208,13 +208,11 @@ float Enemy::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
     return vect1.x*vect2.x + vect1.y*vect2.y; 
 }
 
-
 void Enemy::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
-                              sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
 }
-
 
 void Enemy::render(sf::RenderWindow & window)
 {
