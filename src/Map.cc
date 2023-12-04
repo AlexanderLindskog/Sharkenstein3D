@@ -28,9 +28,9 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    texture_image_floor.loadFromFile("resources/images/blackstone.png");
-    texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
-    floor_ceil_image.create(1280, 720);
+    texture_image_floor.loadFromFile("resources/images/spruce_planks.png");
+    texture_image_ciel.loadFromFile("resources/images/blackstone.png");
+    floor_image.create(1280, 720);
 
 }
 
@@ -61,10 +61,7 @@ bool Map::has_collided(float x, float y, double radius)
 void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_vec, float const player_rot, float const player_radius)
 {
     // Lista med alla linjer som ska ritas ut
-    sf::VertexArray lines(sf::Lines);
-    // Pixlar som bygger upp golvet/ taket.
-    //sf::VertexArray floor(sf::Points);
-    //sf::VertexArray ceiling(sf::Points);
+    sf::VertexArray lines(sf::Lines,1280);
     
     // Vektor som pekar i den riktning som spelaren tittar
     sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
@@ -81,18 +78,16 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
     //////////////////////////////////////////////////////////////////////////
 
-    
-    
+
+    // vektorer som spänner upp fov-konen
+    sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
+    sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
+    float pos_z = screen_width/4;
 
     for (int y {screen_height/2}; y < screen_height; y += 2)
     {
-        // vektorer som spänner upp fov-konen
-        sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
-        sf::Vector2f ray_dir_1 {direction_vec + plane_vec };
 
         int p = y - screen_height / 2;
-        float pos_z = screen_width/4;
-
         float row_distance = pos_z/p;
 
         // Vektor som itereras med för att stega upp en pixel
@@ -110,55 +105,26 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
                                           63*(floor_vec.y / (256.f) - cell.y)};
 
             floor_vec = floor_vec + 2 * 256.f * floor_step;
+            
+            
+            pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            floor_image.setPixel(x    , y    , pixel_color);
+            floor_image.setPixel(x    , y + 1, pixel_color);
+            floor_image.setPixel(x + 1, y    , pixel_color);
+            floor_image.setPixel(x + 1, y + 1, pixel_color);
 
-            //Skapa texur för golv och tak ifall inuti view-distance (fade_dist)
-            if (row_distance < fade_dist)
-            {
-                //Skapa texturen för golvet.
-                pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            floor_image.setPixel(x, screen_height - y - 1, pixel_color);
+            floor_image.setPixel(x, screen_height - y - 2, pixel_color);
+            floor_image.setPixel(x+1, screen_height - y - 1, pixel_color);
+            floor_image.setPixel(x+1, screen_height - y - 2, pixel_color);
 
-                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
-                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
-                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
-
-                floor_ceil_image.setPixel(x    , y    , pixel_color);
-                floor_ceil_image.setPixel(x    , y + 1, pixel_color);
-                floor_ceil_image.setPixel(x + 1, y    , pixel_color);
-                floor_ceil_image.setPixel(x + 1, y + 1, pixel_color);
-
-                //Skapa texturen för taket.
-                pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-
-                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
-                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
-                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
-
-                floor_ceil_image.setPixel(x    , screen_height - y - 1, pixel_color);
-                floor_ceil_image.setPixel(x    , screen_height - y - 2, pixel_color);
-                floor_ceil_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
-                floor_ceil_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
-            }
-            //floor.append(sf::Vertex(sf::Vector2f(x,y),tex_cord_floor));
-            //ceiling.append(sf::Vertex(sf::Vector2f(x,screen_height - y - 1),tex_cord_floor));
         }
     }
-    
-    //Rendera ut golv + tak som en sprite med framtagna texturen.
-    floor_ceil_text.loadFromImage(floor_ceil_image);
-    floor_ceil_sprite.setTexture(floor_ceil_text);
-    window.draw(floor_ceil_sprite);
-    
-    //Om man vill se texturen som skapats
-    //floor_image.saveToFile("resources/images/floor_ceiling.png");
-    
-    /*
-    sf::RenderStates states_floor;
-    sf::RenderStates states_ceil;
-    states_floor.texture = &textures["wood_floor"];
-    states_ceil.texture = &textures["cobble"];
-    window.draw(floor,states_floor);
-    window.draw(ceiling,states_ceil);
-    */
+     
+    floor_text.loadFromImage(floor_image);
+    floor_sprite.setTexture(floor_text);
+    window.draw(floor_sprite);
 
     /*
     sf::VertexArray shade(sf::Quads);
@@ -178,7 +144,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     //////////////////////////////////////////////////////////////////////////
 
     // wall casting
-    for (int x {0}; x <= screen_width; ++x)
+    for (int x {0}; x <= screen_width; x++)
     {
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
@@ -254,8 +220,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         if (side == 0)
         {
             distance_wall = (side_dist_x-delta_x);
-            draw_start = drawstart(distance_wall);
-            draw_end = drawend(distance_wall);
             if (distance_wall < fade_dist)
             {
                 color.r = 255 * (1 - distance_wall / fade_dist);
@@ -266,8 +230,6 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         else
         {
             distance_wall = (side_dist_y-delta_y);
-            draw_start = drawstart(distance_wall);
-            draw_end = drawend(distance_wall);
             if (distance_wall < fade_dist)
             {
                 color.r = 200 * (1 - distance_wall / fade_dist);
@@ -276,6 +238,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
             }
 
         }
+        draw_start = drawstart(distance_wall);
+        draw_end = drawend(distance_wall);
 
         // Hitta den relativa textur kordinaten
         float wall_x{};
@@ -305,24 +269,10 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                      color,sf::Vector2f(tex_x,64.f))); 
 
-        /*
-        // Golv (eller tak?)
-        lines.append(sf::Vertex(sf::Vector2f(x, screen_height), 
-                     sf::Color(169,200,69))); 
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_end), 
-                     sf::Color(169,200,69)));
-
-        // Tak (eller golv?)
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_start), 
-                     sf::Color(211,211,211))); 
-        lines.append(sf::Vertex(sf::Vector2f(x, 0), 
-                     sf::Color(211,211,211))); 
-        */
-
     }
 
     sf::RenderStates states;
-    states.texture = &textures["brick"];
+    states.texture = &textures["cobble"];
     window.draw(lines,states);
     return;
 }
