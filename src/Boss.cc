@@ -66,7 +66,7 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
         {
             speed = 50;
         }
-        if (distance_vec_lenght > 1500 || player_is_seen)
+        if (distance_vec_lenght > 1500 || !player_is_seen)
         {
             position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
         }
