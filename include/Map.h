@@ -20,10 +20,13 @@ public:
     int drawstart(float const);
     float len(sf::Vector2f);
     float scalar_prod(sf::Vector2f, sf::Vector2f);
+    sf::VertexArray create_walls(sf::Vector2f const&, sf::Vector2f &, sf::Vector2f &);
+    void create_floor_ceil_sprite(sf::Vector2f const&, sf::Vector2f &, sf::Vector2f &);
 
     std::vector< std::shared_ptr<Map_Tile> > map_tiles;
 
     std::map<std::string,sf::Texture>& textures;
+    std::vector<float> y_vector;
     int col_nr;
     int row_nr;
     int screen_width = 1280;
