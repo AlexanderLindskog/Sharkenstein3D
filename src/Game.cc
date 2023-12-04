@@ -113,7 +113,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
 
     //FPS-counter
-    std::cout << 1 / t_delta.asSeconds() << std::endl;
+    //std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -294,6 +294,22 @@ void Game::render(sf::RenderWindow& window)
 {   
     map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
 
+    // Loopa över alla game_objects och rita dem som är ok
+    // förberäkna vissa saker
+    float cos_var {std::cos(M_PI_4 - player->get_angle() * M_PI / 180)};
+    float sin_var {std::sin(M_PI_4 - player->get_angle() * M_PI / 180)};
+
+    for(unsigned int i{0}; i < game_objects.size(); i++)
+    {
+        // ska den ritas ut, dvs ligger den i fov konen
+        sf::Vector2f current_pos{game_objects.at(i) -> get_position() - player -> get_position()};
+        if ((current_pos.x*cos_var-current_pos.y*sin_var)>0 && (current_pos.x*sin_var + current_pos.y*cos_var)>0)
+        {
+            std::cout << "Tänk dig att stjärnan ritas ut" << std::endl;
+            game_objects.at(i)->render(window, player -> get_position(), player -> get_angle());
+        }
+
+    }
     //Implementation av minimap.
     view.setCenter(player->get_position());
     view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));

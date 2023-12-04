@@ -34,7 +34,7 @@ void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
 void Game_Object::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {}
 
-void Game_Object::render(sf::RenderWindow & window)
+void Game_Object::render(sf::RenderWindow & window, sf::Vector2f player_pos, float player_rot)
 {
     sprite.setPosition(position_vec);
     sprite.setRotation(angle);

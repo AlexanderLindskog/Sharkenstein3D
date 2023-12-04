@@ -39,7 +39,7 @@ void Chainsaw::update(sf::Time const& t_delta,
     }
 }
 
-void Chainsaw::render(sf::RenderWindow & window)
+void Chainsaw::render(sf::RenderWindow & window, sf::Vector2f const player_pos, float player_rot)
 {
     sprite.setPosition(position_vec);
     sprite.setRotation(angle);
