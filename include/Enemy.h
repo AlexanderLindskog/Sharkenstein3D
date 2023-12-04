@@ -20,24 +20,16 @@ public:
     virtual void search(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> & object_vector);
     virtual void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const); //VARFÖR = 0????
     virtual void set_angle(sf::Vector2f const&);
-    virtual void render(sf::RenderWindow&);
     virtual void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) = 0;
 protected:
     std::weak_ptr<Player> player_ptr;
     //std::weak_ptr<Enemy> test_shark_ptr;
     Map map;
     float weapon_cooldown = 1;
-    sf::Vector2f ray_dir {};
-    sf::Vector2f ray_dir_1 {};
-    sf::Vector2f ray_dir_2 {};
-    float distance_wall;
-    float distance_ray1_wall;
-    float distance_ray2_wall;
+    std::vector<sf::Vector2f> ray_dir {};
+    std::vector<float> distance_wall {};
     sf::Vector2f plane_vec {};
-    float old_legnt_direction_vec;
-    float distance_test_shark_to_player;
-    float distance_test_shark_to_player_1;
-    float distance_test_shark_to_player_2;
+    std::vector<float> distance_vec {};
     float len(sf::Vector2f const);
     float scalar_prod(sf::Vector2f const,sf::Vector2f const);
 };

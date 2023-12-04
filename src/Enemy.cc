@@ -52,54 +52,39 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
     
     std::shared_ptr<Player> player = player_ptr.lock();
 
-    // Vektor som pekar mellan spelaren och enemy FRÅN ENEMY!! P-D=E <=> D=P-E, längd > 1......
+    // Vektor som pekar mellan spelaren och Enemy
     sf::Vector2f direction_vec {player->get_position() - position_vec};
     if (len(direction_vec) < std::numeric_limits<float>::epsilon()) //Problem oh Hajen är för nära
     {
         return;
     }
-    old_legnt_direction_vec = len(direction_vec);
-    //Nu längd ett
-    direction_vec = direction_vec / len(direction_vec);
+    float old_legnt_direction_vec = len(direction_vec);
 
+    //Normering
+    direction_vec = direction_vec / len(direction_vec);
     float player_radius =  player -> get_radius();
 
-    //Beräkar rutan spelaren befinner sig i
-    int player_x { static_cast<int>(std::floor(player->get_position().x / (64*4)))};
-    int player_y { static_cast<int>(std::floor(player->get_position().y / (64*4)))};
-    
+    //Beräkar rutan Hajen befinner sig i
     int shark_x { static_cast<int>(std::floor(position_vec.x / (64*4)))};
     int shark_y { static_cast<int>(std::floor(position_vec.y / (64*4)))};
 
      // Vektor som är ortagonal mot riktnings vektorn, ger slutpunkt för reys från hajen senare.
     float angle = std::atan2(direction_vec.y,direction_vec.x);
-    sf::Vector2f plane_vec {static_cast<float>(-std::sin(angle)),
-                            static_cast<float>(std::cos(angle))};
+    sf::Vector2f plane_vec {static_cast<float>(-std::sin(angle)),static_cast<float>(std::cos(angle))};
+    ray_dir = {};
+    distance_vec = {};
+    distance_wall = {};
+
 
     for(int x {-1}; x<=1; x+=1)
 
     {
         float X = static_cast<float>(x);
+        float distance_vec_loop = len(direction_vec*old_legnt_direction_vec + plane_vec*player_radius*X);
+        sf::Vector2f ray_dir_loop = {(direction_vec*old_legnt_direction_vec + plane_vec*player_radius*X)/distance_vec_loop};
 
-        float legnth_dir_vec_loop = len(direction_vec*old_legnt_direction_vec + plane_vec*player_radius*X);
-        sf::Vector2f ray_dir_loop = {(direction_vec*old_legnt_direction_vec + plane_vec*player_radius*X)/legnth_dir_vec_loop};
-
-        
-
-        //Mohahaha ful kod :)))))
-        if (X == -1.0f)
-        {
-            ray_dir_1 = ray_dir_loop;
-            distance_test_shark_to_player_1 = legnth_dir_vec_loop;
-        } else if (X == 1.0f)
-        {
-            ray_dir_2 = ray_dir_loop;
-            distance_test_shark_to_player_2 = legnth_dir_vec_loop;
-        } else
-        {
-            ray_dir = ray_dir_loop;
-            distance_test_shark_to_player = legnth_dir_vec_loop;
-        }
+        ray_dir.push_back(ray_dir_loop);
+        distance_vec.push_back(distance_vec_loop);
 
         int map_x {shark_x};
         int map_y {shark_y};
@@ -109,6 +94,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
         int step_x {};
         int step_y {};
+
         float side_dist_x {};
         float side_dist_y {};
 
@@ -158,40 +144,18 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
         if (side == 0)
         {
-            
-            if (X == -1.0f)
-            {
-                distance_ray1_wall = (side_dist_x-delta_x)*256;  
-            }
-            else if (X == 1.0f)
-            {
-                distance_ray2_wall = (side_dist_x-delta_x)*256;  
-            }
-            else //X ==0
-            {
-                distance_wall = (side_dist_x-delta_x)*256;  
-            } 
-                     
-        }
-        else if (X == -1.0f) //side == 1
+            distance_wall.push_back((side_dist_x-delta_x)*256);       
+        }  
+        else
         {
-            distance_ray1_wall = (side_dist_y-delta_y)*256;
-        }
-        else if  (X == 1.0f)//side == 1
-        {
-            distance_ray2_wall = (side_dist_y-delta_y)*256;
-        }
-        else //side == 1
-        {
-            distance_wall = (side_dist_y-delta_y)*256;
+            distance_wall.push_back((side_dist_y-delta_y)*256);
         }
     }
     
 
-    
-    if (distance_ray1_wall > distance_test_shark_to_player_1 && distance_ray2_wall > distance_test_shark_to_player_2) //Starta aggro
+    if (distance_wall.at(0) > distance_vec.at(0) && distance_wall.at(2) > distance_vec.at(2)) //Starta aggro
     {
-        get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_test_shark_to_player);
+        get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_vec.at(1));
     }
     return;
 
@@ -203,48 +167,8 @@ float Enemy::len(sf::Vector2f const vect)
     return std::sqrt(vect.x*vect.x + vect.y * vect.y);
 }
 
-float Enemy::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
-{
-    return vect1.x*vect2.x + vect1.y*vect2.y; 
-}
-
 void Enemy::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
-}
-
-void Enemy::render(sf::RenderWindow & window)
-{
-    std::shared_ptr<Player> player = player_ptr.lock();
-    //Röd linje från testhaj till vägg men i riktning mot spelaren
-    // Rita ut en ray mellan haj och palyer
-    
-    sf::VertexArray lines(sf::Lines);
-    sf::Vector2f player_pos_vec= player ->get_position();
-    float player_radius =  player -> get_radius();
-
-    
-
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x, position_vec.y), sf::Color::Blue));
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x + distance_wall*ray_dir.x ,position_vec.y + distance_wall*ray_dir.y ), sf::Color::Blue));
-
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x, position_vec.y), sf::Color::Red));
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x + distance_test_shark_to_player*ray_dir.x , position_vec.y + distance_test_shark_to_player*ray_dir.y ), sf::Color::Red));
-
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x, position_vec.y), sf::Color::Green));
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x + distance_test_shark_to_player_1*ray_dir_1.x , position_vec.y + distance_test_shark_to_player_1*ray_dir_1.y ), sf::Color::Green));
-
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x, position_vec.y), sf::Color::Green));
-    lines.append(sf::Vertex(sf::Vector2f(position_vec.x + distance_test_shark_to_player_2*ray_dir_2.x , position_vec.y + distance_test_shark_to_player_2*ray_dir_2.y ), sf::Color::Green));
-
-    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + player_radius*plane_vec.x, player_pos_vec.y+ player_radius*plane_vec.y), sf::Color::Yellow));
-    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x - player_radius*plane_vec.x, player_pos_vec.y- player_radius*plane_vec.y), sf::Color::Yellow));
-
-
-    window.draw(lines); 
-
-    sprite.setPosition(position_vec);
-    sprite.setRotation(angle);
-    window.draw(sprite);
 }
