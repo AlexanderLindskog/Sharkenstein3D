@@ -13,7 +13,7 @@
 Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true}, 
     window{sf::VideoMode(screenw, screenh), "Hajar ibland oss"},
-    window3D{sf::VideoMode(screenw, screenh), "Hajar ibland oss, men i 3D"},
+    window_debug{sf::VideoMode(screenw, screenh), "Hajar ibland oss, men i 3D"},
     states{},
     clock{},
     music{}
@@ -51,22 +51,25 @@ void Program::start()
         }
 
         // update delen
-        active_state ->update(window, clock.restart());
+        active_state->update(window, clock.restart());
 
         // display delen
         window.clear();
 
-        active_state ->render(window);
+        active_state->render(window);
+
         window.display();
 
-        if (std::shared_ptr<Game> d = std::dynamic_pointer_cast<Game>(active_state))
+        
+        if (std::shared_ptr<Game> game_debug = std::dynamic_pointer_cast<Game>(active_state))
         {
-            window3D.clear();
-            d -> render_3D(window3D);
-            window3D.display();
+            window_debug.clear();
+            game_debug->render_debug(window_debug);
+            window_debug.display();
         }
+        
 
         // delen som ger nästa state
-        active_state ->get_next_state(states);
+        active_state->get_next_state(states);
     }
 }

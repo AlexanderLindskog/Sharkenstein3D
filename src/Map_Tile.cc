@@ -10,7 +10,7 @@ Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Text
     }
     else
     {
-        sprite.setTexture(textures["cobble"]);
+        sprite.setTexture(textures["stone_roof"]);
     }
     sprite.setTextureRect(sf::IntRect(0,0,64,64));
     sprite.setScale(4.f,4.f);
