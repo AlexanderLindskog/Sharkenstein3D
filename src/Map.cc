@@ -119,6 +119,7 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
 {   
     y_vector.clear();
     lines.clear();
+    len_to_wall.clear();
     // Lista med alla linjer som ska ritas ut
     //sf::VertexArray lines(sf::Lines, 1280);
 
@@ -222,6 +223,8 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
         }
         draw_start = drawstart(distance_wall);
         draw_end = drawend(distance_wall);
+        len_to_wall.push_back(distance_wall);
+        len_to_wall.push_back(distance_wall);
 
         y_vector.push_back(draw_end - 1);
         y_vector.push_back(draw_end - 1);

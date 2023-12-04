@@ -303,10 +303,11 @@ void Game::render(sf::RenderWindow& window)
     {
         // ska den ritas ut, dvs ligger den i fov konen
         sf::Vector2f current_pos{game_objects.at(i) -> get_position() - player -> get_position()};
-        if ((current_pos.x*cos_var-current_pos.y*sin_var)>0 && (current_pos.x*sin_var + current_pos.y*cos_var)>0)
+        sf::Vector2f based_vect{current_pos.x*cos_var-current_pos.y*sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
+        if (based_vect.x>0 && based_vect.y >0)
         {
             std::cout << "Tänk dig att stjärnan ritas ut" << std::endl;
-            game_objects.at(i)->render(window, player -> get_position(), player -> get_angle());
+            game_objects.at(i)->render(window, based_vect,map.len_to_wall);
         }
 
     }

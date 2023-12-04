@@ -186,7 +186,7 @@ bool Player::is_dead() const
 
 void Player::render_hud(sf::RenderWindow& window)
 {
-    weapon->render(window, sf::Vector2f(0,0), 0);
+    weapon->render(window, sf::Vector2f(0,0),std::vector<float>{});
 }
 
 int Player::get_hp()

@@ -34,11 +34,19 @@ void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
 void Game_Object::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {}
 
-void Game_Object::render(sf::RenderWindow & window, sf::Vector2f player_pos, float player_rot)
+void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vector<float> len_to_wall)
 {
-    sprite.setPosition(position_vec);
-    sprite.setRotation(angle);
-    window.draw(sprite);
+    float len_å_vec {1/std::sqrt(2)*(based_vect.x + based_vect.y)};
+    float len_ä_vect {std::sqrt(based_vect.x*based_vect.x+based_vect.y*based_vect.y)};
+    float len_ö_vec {1/std::sqrt(2)*(-based_vect.x + based_vect.y)};
+    
+    sprite.setPosition(sf::Vector2f(640 + len_ö_vec/len_å_vec * 640 ,360));
+    sprite.setScale(1024/len_å_vec,1024/len_å_vec);
+    sprite.setRotation(0);
+    if(len_å_vec-50 < 256*len_to_wall[std::floor(640 + len_ö_vec/len_å_vec * 640 )]) 
+    {
+        window.draw(sprite);
+    }
 }
 
 sf::Vector2f Game_Object::get_position()
