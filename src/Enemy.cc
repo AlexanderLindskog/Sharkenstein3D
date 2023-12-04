@@ -124,10 +124,19 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
         while(true)
         {
-            copy_vec += distance_vec / (static_cast<float>(n));
-            int new_row { static_cast<int>(std::floor(copy_vec.y / (64*4)))};
-            int new_col { static_cast<int>(std::floor(copy_vec.x / (64*4)))};
-            if(map.map_tiles.at(new_col + map.col_nr * new_row)->description != 'W')
+            if(side_dist_x < side_dist_y)
+            {
+                side_dist_x += delta_x;
+                map_x += step_x;
+                side = 0;
+            }
+            else
+            {
+                side_dist_y += delta_y;
+                map_y += step_y;
+                side = 1;
+            }
+            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
             {
                 break;
             }   
@@ -149,8 +158,6 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
         get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_vec.at(1));
     }
     return;
-
-
 }
 
 float Enemy::len(sf::Vector2f const vect)
