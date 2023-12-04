@@ -15,7 +15,7 @@
 
 Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta,
              std::shared_ptr<Player> const& p_ptr, Map& map)
-: Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map},
+: Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map}, player_last_seen_at{position_vec},
   weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
 {}
 
@@ -58,7 +58,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
     {
         return;
     }
-    float old_legnt_direction_vec = len(direction_vec);
+    float enemy_player_len = len(direction_vec);
 
     //Normering
     direction_vec = direction_vec / len(direction_vec);
@@ -80,8 +80,8 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
     {
         float X = static_cast<float>(x);
-        float distance_vec_loop = len(direction_vec*old_legnt_direction_vec + plane_vec*player_radius*X);
-        sf::Vector2f ray_dir_loop = {(direction_vec*old_legnt_direction_vec + plane_vec*player_radius*X)/distance_vec_loop};
+        float distance_vec_loop = len(direction_vec*enemy_player_len + plane_vec*player_radius*X);
+        sf::Vector2f ray_dir_loop = {(direction_vec*enemy_player_len + plane_vec*player_radius*X)/distance_vec_loop};
 
         ray_dir.push_back(ray_dir_loop);
         distance_vec.push_back(distance_vec_loop);
@@ -136,7 +136,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
                 map_y += step_y;
                 side = 1;
             }
-            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == 'W')
+            if (map.map_tiles.at(map_x + map.col_nr * map_y)->description != ' ')
             {
                 break;
             }   
@@ -152,10 +152,18 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
         }
     }
     
-
-    if (distance_wall.at(0) > distance_vec.at(0) && distance_wall.at(2) > distance_vec.at(2)) //Starta aggro
+    if (distance_wall.at(0) > distance_vec.at(0) && distance_wall.at(2) > distance_vec.at(2)) //Spelaren är sedd
     {
-        get_next_movement(t_delta, object_vector, direction_vec*old_legnt_direction_vec, distance_vec.at(1));
+        player_last_seen_at = position_vec+direction_vec*enemy_player_len;
+        get_next_movement(t_delta, object_vector, direction_vec*enemy_player_len, distance_vec.at(1), true);
+    }
+    else
+    {
+        sf::Vector2f move_to {player_last_seen_at - position_vec};
+        if (len(move_to) > std::numeric_limits<float>::epsilon()) //om hajen är sedd innan men inte sedd nu?
+        {
+            get_next_movement(t_delta, object_vector, move_to, len(move_to), false); //Borde gå ett deltasteg
+        }    
     }
     return;
 }
@@ -166,7 +174,7 @@ float Enemy::len(sf::Vector2f const vect)
 }
 
 void Enemy::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
-                              sf::Vector2f const distance_vec, float const distance_vec_lenght)
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, bool)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
 }

@@ -23,9 +23,9 @@ void Range::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 }
 
 void Range::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
-                              sf::Vector2f const distance_vec, float const distance_vec_lenght)
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, bool player_is_seen)
 {
-    if (distance_vec_lenght > 700)
+    if (distance_vec_lenght > 700 || player_is_seen)
     {
         position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
     }

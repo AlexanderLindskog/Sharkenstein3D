@@ -49,7 +49,7 @@ void Boss::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obje
 }
 
 void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
-                              sf::Vector2f const distance_vec, float const distance_vec_lenght)
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, bool player_is_seen)
 {
     if (hp == 8 || hp == 3)
     {
@@ -66,7 +66,7 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
         {
             speed = 50;
         }
-        if (distance_vec_lenght > 1500)
+        if (distance_vec_lenght > 1500 || player_is_seen)
         {
             position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
         }
