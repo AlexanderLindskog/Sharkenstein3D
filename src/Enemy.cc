@@ -64,10 +64,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
     direction_vec = direction_vec / len(direction_vec);
     float player_radius =  player -> get_radius();
 
-    //Beräkar rutan Hajen befinner sig i
-    int shark_x { static_cast<int>(std::floor(position_vec.x / (64*4)))};
-    int shark_y { static_cast<int>(std::floor(position_vec.y / (64*4)))};
-
+    
      // Vektor som är ortagonal mot riktnings vektorn, ger slutpunkt för reys från hajen senare.
     float angle = std::atan2(direction_vec.y,direction_vec.x);
     sf::Vector2f plane_vec {static_cast<float>(-std::sin(angle)),static_cast<float>(std::cos(angle))};
@@ -80,11 +77,16 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
     {
         float X = static_cast<float>(x);
-        float distance_vec_loop = len(direction_vec*enemy_player_len + plane_vec*player_radius*X);
-        sf::Vector2f ray_dir_loop = {(direction_vec*enemy_player_len + plane_vec*player_radius*X)/distance_vec_loop};
+        float distance_vec_loop = len(direction_vec*enemy_player_len);
+
+        sf::Vector2f ray_dir_loop = {(direction_vec*enemy_player_len)/distance_vec_loop};
 
         ray_dir.push_back(ray_dir_loop);
         distance_vec.push_back(distance_vec_loop);
+
+        //Beräkar rutan Hajens rays befinner sig i
+        int shark_x { static_cast<int>(std::floor((position_vec.x + radius*plane_vec.x*X) / (64*4)))};
+        int shark_y { static_cast<int>(std::floor((position_vec.y + radius*plane_vec.y*X) / (64*4)))};
 
         int map_x {shark_x};
         int map_y {shark_y};
@@ -101,23 +103,23 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
         if (ray_dir_loop.x < 0)
         {
             step_x = -1;
-            side_dist_x = (position_vec.x/256 - map_x) * delta_x;
+            side_dist_x = ((position_vec.x + radius*plane_vec.x*X)/256 - map_x) * delta_x;
         }
         else
         {
             step_x = 1;
-            side_dist_x = (-position_vec.x/256 + map_x + 1.0) * delta_x;
+            side_dist_x = (-(position_vec.x + radius*plane_vec.x*X)/256 + map_x + 1.0) * delta_x;
 
         }
         if (ray_dir_loop.y < 0)
         {
             step_y = -1;
-            side_dist_y = (position_vec.y/256 - map_y) * delta_y;
+            side_dist_y = ((position_vec.y + radius*plane_vec.y*X)/256 - map_y) * delta_y;
         }
         else
         {
             step_y = 1;
-            side_dist_y = (-position_vec.y/256 + map_y + 1.0) * delta_y;
+            side_dist_y = (-(position_vec.y + radius*plane_vec.y*X)/256 + map_y + 1.0) * delta_y;
         }
 
         int side {};
@@ -160,7 +162,7 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
     else
     {
         sf::Vector2f move_to {player_last_seen_at - position_vec};
-        if (len(move_to) > std::numeric_limits<float>::epsilon()) //om hajen är sedd innan men inte sedd nu?
+        if (len(move_to) > radius/2) //om hajen är sedd innan men inte sedd nu?
         {
             get_next_movement(t_delta, object_vector, move_to, len(move_to), false); //Borde gå ett deltasteg
         }    
