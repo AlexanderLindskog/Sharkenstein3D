@@ -30,7 +30,7 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
 
     texture_image_floor.loadFromFile("resources/images/spruce_planks.png");
     texture_image_ciel.loadFromFile("resources/images/blackstone.png");
-    //floor_image.create(1280, 720);
+    floor_ceil_image.create(1280, 720);
 
 }
 
