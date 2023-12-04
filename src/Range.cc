@@ -43,11 +43,11 @@ void Range::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector
     if (weapon_cooldown <= 0)
     {
         sf::Vector2f offset {};
-        offset.x = 2 * radius * cos(angle * M_PI / 180 + M_PI_2);
-        offset.y = 2 * radius * sin(angle * M_PI / 180 + M_PI_2);
+        offset.x = 2 * radius * cos(angle * M_PI / 180);
+        offset.y = 2 * radius * sin(angle * M_PI / 180);
         offset += position_vec;
 
-        object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "projectile"}, angle + 90));
+        object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "projectile"}, angle));
         
         weapon_cooldown = game_data.stats.at(get_type_name()).at("weapon_time");
     }
