@@ -77,7 +77,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     
 
     //////////////////////////////////////////////////////////////////////////
-
+    // Floor- och ceil-casting
 
     // vektorer som spänner upp fov-konen
     sf::Vector2f ray_dir_0 {direction_vec - plane_vec };
@@ -93,7 +93,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     y_vector.reserve(screen_width);
 
     // wall casting
-    for (int x {0}; x <= screen_width; x++)
+    for (int x {0}; x <= screen_width; x+=2)
     {
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
@@ -190,7 +190,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         draw_end = drawend(distance_wall);
 
         y_vector.push_back(draw_end - 1);
-
+        y_vector.push_back(draw_end - 1);
         
 
         // Hitta den relativa textur kordinaten
@@ -219,7 +219,11 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
         lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
                      color,sf::Vector2f(tex_x,0.f)));
         lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
-                     color,sf::Vector2f(tex_x,64.f))); 
+                     color,sf::Vector2f(tex_x,64.f)));
+        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
+                     color,sf::Vector2f(tex_x,0.f)));
+        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
+                     color,sf::Vector2f(tex_x,64.f)));
 
     }
 
@@ -305,23 +309,12 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     window.draw(ceiling,states_ceil);
     */
 
-    /*
-    sf::VertexArray shade(sf::Quads);
-    shade.append(sf::Vertex(sf::Vector2f(0,720),sf::Color(10,10,10,0)));
-    shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
-    shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
-    shade.append(sf::Vertex(sf::Vector2f(1280,720),sf::Color(10,10,10,0)));
-    
-    shade.append(sf::Vertex(sf::Vector2f(0,360),sf::Color(10,10,10,255)));
-    shade.append(sf::Vertex(sf::Vector2f(0,0),sf::Color(10,10,10,0)));
-    shade.append(sf::Vertex(sf::Vector2f(1280,0),sf::Color(10,10,10,0)));
-    shade.append(sf::Vertex(sf::Vector2f(1280,360),sf::Color(10,10,10,255)));
-    window.draw(shade);
-    */
-
     sf::RenderStates states;
-    states.texture = &textures["brick"];
+    states.texture = &textures["wood_wall"];
     window.draw(lines,states);
+
+    //////////////////////////////////////////////////////////////////////////
+    
     return;
 }
 

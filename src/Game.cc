@@ -343,6 +343,8 @@ void Game::load_textures()
     add_texture("no_texture", "resources/images/no_texture.png");
     add_texture("wood_floor","resources/images/spruce_planks.png");
     add_texture("stone_roof","resources/images/blackstone.png");
+    add_texture("wood_wall", "resources/images/acacia_trapdoor.png");
+    add_texture("blomma", "resources/images/tinted_glass.png");
 }
 
 void Game::add_texture(std::string texture_key, std::string texture_source)
