@@ -49,8 +49,6 @@ void Map::build_texture()
     sprite.setTexture(texture_2D.getTexture());
 }
 
-
-
 void Map::render_map_2D(sf::RenderWindow& window)
 {
     window.draw(sprite);

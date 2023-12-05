@@ -37,7 +37,7 @@ unsigned const screenw {1280};
 unsigned const screenh {720};
 
 Game::Game()
-: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
+: State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
   view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
   score{}, clock{}
 {   
@@ -52,6 +52,10 @@ Game::Game()
     player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "player"}, 0, map);
     game_objects.push_back(player);
     player->init_weapon(game_objects);
+
+    //test_shark = std::make_shared<Melee>(0, 0, game_data, Data_desc {"melee", "melee"}, 0, player, map);
+    //game_objects.push_back(test_shark);
+    
 
     // Spawn Game_Objects from Map
     for (auto const& map_tile : map.map_tiles)
@@ -184,6 +188,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 
     return;
 }
+
 
 void Game::render_debug(sf::RenderWindow& window)
 {       
@@ -343,6 +348,7 @@ void Game::render(sf::RenderWindow& window)
     player->render_hud(window, score, clock.getElapsedTime().asMilliseconds());
     return;
 }
+
 
 
 
