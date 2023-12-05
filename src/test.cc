@@ -57,8 +57,13 @@ TEST_CASE("Kollision med spelare och enemy")
     std::shared_ptr<Player> player = std::make_shared<Player>(0, 0, game_data, Data_desc {"no_texture", "player"}, 0, map);
     game_objects.push_back(player);
     player->init_weapon(game_objects);
+    CHECK(player->get_hp() == game_data.stats["player"]["hp"]);
     std::shared_ptr<Melee> melee = std::make_shared<Melee>(0, 0, game_data, Data_desc {"no_texture", "melee"}, 0, player, map);
     game_objects.push_back(melee);
 
     CHECK(player->has_collided(melee.get()));
+    player->update(sf::seconds(game_data.stats["player"]["invincibllity"] + 1.0f), game_objects);
+    player->handle_collision(melee.get(),game_objects);
+
+    CHECK(player->get_hp() == game_data.stats["player"]["hp"] - 1); //One less than previosly
 }
