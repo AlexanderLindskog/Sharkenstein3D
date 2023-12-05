@@ -21,7 +21,7 @@ Weapon::Weapon(std::shared_ptr<Game_Object> const& init_player, Data& game_data,
     sf::Vector2f sprite_size1 = sprite.getScale();
     std::cout << sprite_size1.x << " " << sprite_size1.y << std::endl;
     sprite.setTextureRect(sf::IntRect(sf::Vector2i(0,0), sf::Vector2i(sprite.getTexture()->getSize())));
-    sprite.setScale(sprite_size1.x*10, sprite_size1.y*10);
+    sprite.scale(12,12);
     sf::Vector2f sprite_size2 = sprite.getScale();
     std::cout << sprite_size2.x << " " << sprite_size2.y << std::endl;
 
@@ -54,7 +54,7 @@ void Weapon::render_hud(sf::RenderWindow& window)
 
 
     sprite.setOrigin(sprite_size.x/ 2, sprite_size.y / 2);
-    sprite.setPosition(window_size.x - sprite_rect2.width, window_size.y - sprite_rect2.height);
+    sprite.setPosition(window_size.x - sprite_rect2.width, window_size.y - sprite_rect2.height*0.75);
     //std::cout << sprite_size.x << " " << sprite_size.y << std::endl;
     //sf::Vector2f sprite_size(
     //    sprite.getTexture()->getSize().x*sprite.getScale().x,

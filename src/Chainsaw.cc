@@ -24,6 +24,7 @@ void Chainsaw::update(sf::Time const& t_delta,
     sf::Vector2f offset {};
     offset.x = player->get_radius() * cos(player->get_angle() * M_PI / 180);
     offset.y = player->get_radius() * sin(player->get_angle() * M_PI / 180); 
+    
     position_vec = player->get_position() + offset;
 
     angle = player->get_angle();
