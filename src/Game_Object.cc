@@ -36,12 +36,12 @@ void Game_Object::handle_collision(Game_Object* game_object, std::vector<std::sh
 
 void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vector<float> len_to_wall)
 {
-    float perp_len {1/std::sqrt(2)*(based_vect.x + based_vect.y)};
-    //float len_ä_vect {std::sqrt(based_vect.x*based_vect.x+based_vect.y*based_vect.y)};
-    float ort_len {1/std::sqrt(2)*(-based_vect.x + based_vect.y)};
+    float perp_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
+    float ort_len {static_cast<float>(1/std::sqrt(2)*(-based_vect.x + based_vect.y))};
     
     sprite.setPosition(sf::Vector2f(640 + ort_len/perp_len * 640 ,360));
-    sprite.setScale(1024/perp_len,1024/perp_len);
+    sprite.setScale((1024 * radius * 2) / (perp_len * sprite.getTexture()->getSize().x),
+                    (1024 * radius * 2) / (perp_len * sprite.getTexture()->getSize().y));
     sprite.setRotation(0);
     if(perp_len-50 < 256*len_to_wall[std::floor(640 + ort_len/perp_len * 640 )]) 
     {

@@ -164,7 +164,6 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
                     {
                         int map_tile_nr {unlock_door.x + unlock_door.y * map.col_nr};
                         map.map_tiles.at(map_tile_nr) = std::make_shared<Map_Tile>(unlock_door.x, unlock_door.y, ' ', game_data.textures);
-                        //map.update_texture(map.map_tiles.at(map_tile_nr));
                     }
                 }
                 score += 25.0;
@@ -199,7 +198,6 @@ void Game::render_debug(sf::RenderWindow& window)
     
     // Rita ut några av raycasting raysen
     sf::VertexArray lines(sf::Lines);
-    float player_radius =  player -> get_radius();
     float player_rot = player -> get_angle();
     sf::Vector2f player_pos_vec= player ->get_position();
 
@@ -304,8 +302,8 @@ void Game::render(sf::RenderWindow& window)
     
     // Loopa över alla game_objects och rita dem som är ok
     // förberäkna vissa saker
-    float cos_var {std::cos(M_PI_4 - player->get_angle() * M_PI / 180)};
-    float sin_var {std::sin(M_PI_4 - player->get_angle() * M_PI / 180)};
+    float cos_var {static_cast<float>(std::cos(M_PI_4 - player->get_angle() * M_PI / 180))};
+    float sin_var {static_cast<float>(std::sin(M_PI_4 - player->get_angle() * M_PI / 180))};
     
     std::list< std::pair< float, std::shared_ptr<Game_Object> > > game_object_list;
 

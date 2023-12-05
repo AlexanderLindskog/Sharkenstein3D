@@ -9,7 +9,7 @@
 #include "Data.h"
 
 Map::Map(std::map<std::string,sf::Texture>& textures)
-: map_tiles{}, col_nr{}, row_nr{}, texture_2D{}, textures{textures}, sprite{}, size{}, lines{sf::Lines, 1280*2}
+: map_tiles{}, textures{textures}, col_nr{}, row_nr{}, lines{sf::Lines, 1280*2}, sprite{}, texture_2D{}, size{}
 {
     std::fstream map_file {};
     std::string line {};
