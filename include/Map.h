@@ -15,6 +15,8 @@ public:
 
     void move_map();
     void render_map(sf::RenderWindow &, sf::Vector2f const, float const, float const);
+    void render_map_2D(sf::RenderWindow&);
+    void build_texture();
     bool has_collided(float, float, double);
     int drawend(float const);
     int drawstart(float const);
@@ -43,7 +45,13 @@ public:
     sf::Color pixel_color;
     sf::VertexArray lines;
     std::vector<float> len_to_wall;
+    sf::Sprite sprite;
 
+private:
+    sf::RenderTexture texture_2D;
+    sf::RenderTexture texture_2D_ceiling;
+    
+    sf::Vector2i size;
 };
 
 #endif // MAP

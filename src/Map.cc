@@ -8,8 +8,8 @@
 #include <limits>
 #include "Data.h"
 
-Map::Map(std::map<std::string,sf::Texture>& textures) 
-: map_tiles{}, col_nr{}, row_nr{}, textures{textures}, lines{sf::Lines, 1280*2}
+Map::Map(std::map<std::string,sf::Texture>& textures)
+: map_tiles{}, col_nr{}, row_nr{}, texture_2D{}, textures{textures}, sprite{}, size{}, lines{sf::Lines, 1280*2}
 {
     std::fstream map_file {};
     std::string line {};
@@ -28,12 +28,32 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    texture_image_floor.loadFromFile("resources/images/blackstone.png");
+    size.x = map_tiles.back()->x;
+    size.y = map_tiles.back()->y;
+
+    texture_image_floor.loadFromFile("resources/images/spruce_planks.png");
     texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
     floor_ceil_image.create(1280, 720);
 
     y_vector.reserve(screen_width);
+}
 
+void Map::build_texture()
+{   
+    texture_2D.create((size.x + 1) * 256, (size.y + 1) * 256);
+    for (auto const& map_tile : map_tiles)
+    {   
+        texture_2D.draw(map_tile->sprite);
+    }
+    texture_2D.display();
+    sprite.setTexture(texture_2D.getTexture());
+}
+
+
+
+void Map::render_map_2D(sf::RenderWindow& window)
+{
+    window.draw(sprite);
 }
 
 bool Map::has_collided(float x, float y, double radius)
@@ -44,13 +64,13 @@ bool Map::has_collided(float x, float y, double radius)
     for (int i = -1; i <= 1; i++)
     {
         for (int j = -1; j <= 1; j++)
-        {   
+        {
             if( i + player_row >=0 && j + player_col >= 0 && j + player_col < row_nr && i + player_row < col_nr)
             {
                 int new_row { static_cast<int>(floor( (x + i * radius) / (64 * 4))) };
                 int new_col { static_cast<int>(floor( (y + j * radius) / (64 * 4))) };
 
-                if ( new_row == i + player_row && new_col == j + player_col && map_tiles.at(new_row + col_nr * new_col)->description == '1')
+                if ( new_row == i + player_row && new_col == j + player_col && map_tiles.at(new_row + col_nr * new_col)->description != ' ')
                 {
                     return true;
                 }
@@ -119,7 +139,8 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
 {   
     y_vector.clear();
     lines.clear();
-    len_to_wall.clear();
+    len_to_wall.clear(); 
+    
     // Lista med alla linjer som ska ritas ut
     //sf::VertexArray lines(sf::Lines, 1280);
 
@@ -185,16 +206,12 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                 map_y += step_y;
                 side = 1;
             }
-            if (map_tiles.at(map_x + col_nr * map_y)->description == '1')
+            if (map_tiles.at(map_x + col_nr * map_y)->description != ' ')
             {
                 tile_texture = 1;
                 break;
             }
-            else if (map_tiles.at(map_x + col_nr * map_y)->description == '9')
-            {
-                tile_texture = 9;
-                break;
-            }
+            
         }
 
         int draw_start{};
@@ -254,11 +271,11 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
         // Väggar
         lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
                      color,sf::Vector2f(tex_x,0.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
+        lines.append(sf::Vertex(sf::Vector2f(x, draw_end+2),
                      color,sf::Vector2f(tex_x,64.f)));
         lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
                      color,sf::Vector2f(tex_x,0.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
+        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end+2),
                      color,sf::Vector2f(tex_x,64.f))); 
     }
     return;
@@ -298,9 +315,7 @@ void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vecto
             
             sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (256.f) - cell.x),
                                           63*(floor_vec.y / (256.f) - cell.y)};
-
-            //floor_vec = floor_vec + 2.f * 256.f * floor_step;
-
+            
             //Skapa texur för golv och tak ifall inuti view-distance (fade_dist)
             if (row_distance < fade_dist)
             {

@@ -7,6 +7,7 @@
 #include <sstream>
 #include <string>
 #include <cmath>
+#include <list>
 #include "Game_Object.h"
 #include "Star.h"
 #include "Player.h"
@@ -28,6 +29,9 @@
 #include "Boss.h"
 #include "Data.h"
 #include "Game_Over.h"
+#include "Hud.h"
+#include <typeinfo>
+
 
 unsigned const screenw {1280};
 unsigned const screenh {720};
@@ -35,16 +39,13 @@ unsigned const screenh {720};
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{}, 
   view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
-  score{}, clock{}, map_texture{}, map_sprite{}
+  score{}, clock{}
 {   
     load_textures();
     load_stats();
     load_sounds();
 
     view.zoom(4.f);
-
-    int map_size_x {};
-    int map_size_y {};
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
@@ -63,44 +64,40 @@ Game::Game()
         case 'S':  // Star
             game_objects.push_back(std::make_shared<Star>(current_x, current_y, game_data, Data_desc {"star", "star"}, 0));
             ++game_data.stars;
+            map_tile -> description = ' ';
             break;
         case 'M':  // Melee
             game_objects.push_back(std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
+            map_tile -> description = ' ';
             break;
         case 'R':  // Range
             game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
+            map_tile -> description = ' ';
             break;
         case 'P':  // Player
             player->set_position(current_x, current_y);
+            map_tile -> description = ' ';
             break;
         case 'C': // Chainpowerup
             game_objects.push_back(std::make_shared<Chainpowerup>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
+            map_tile -> description = ' ';
             break;
         case 'B':  // Boss
             game_data.boss_spawn = sf::Vector2f(current_x, current_y);
+            map_tile -> description = ' ';
             break;
         default:
+            if (isdigit(map_tile->description))
+            {
+                int door_number {std::stoi(std::string(1, map_tile->description))}; 
+                game_data.doors[door_number].push_back(sf::Vector2i(map_tile->x, map_tile->y));
+            }   
             break;
-        }
-        if (map_tile->x > map_size_x)
-        { 
-            map_size_x = map_tile->x;
-        }
-        if (map_tile->y > map_size_y)
-        { 
-            map_size_y = map_tile->y;
         }
     }
     player->set_stars_left(game_data);
 
-    // Make Map_Tiles a single sprite
-    map_texture.create((map_size_x + 1) * 256, (map_size_y + 1) * 256);
-    for (auto const& map_tile : map.map_tiles)
-    {
-        map_texture.draw(map_tile->sprite);
-    }
-    map_texture.display();
-    map_sprite.setTexture(map_texture.getTexture());
+    map.build_texture();
 }
 
 void Game::handle(sf::Event const& event)
@@ -113,7 +110,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
 
     //FPS-counter
-    //std::cout << 1 / t_delta.asSeconds() << std::endl;
+    std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -145,20 +142,31 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         if (game_objects.at(i)->is_expired())
         { 
-            if (typeid(game_objects.at(i)) == typeid(Melee))
+            if (typeid(*game_objects.at(i)) == typeid(Melee))
             {
                 score += 100.0;
             }
-            else if (typeid(game_objects.at(i)) == typeid(Range))
+            else if (typeid(*game_objects.at(i)) == typeid(Range))
             {
                 score += 200.0;
             }
-            else if (typeid(game_objects.at(i)) == typeid(Boss))
+            else if (typeid(*game_objects.at(i)) == typeid(Boss))
             {
                 score += 500.0;
             }
-            else if (typeid(game_objects.at(i)) == typeid(Star))
+            else if (typeid(*game_objects.at(i)) == typeid(Star))
             {
+                auto unlock_doors = game_data.doors.find(game_data.stars - player->get_stars_left());
+                
+                if (unlock_doors != game_data.doors.end())
+                {
+                    for (auto const& unlock_door : unlock_doors->second)
+                    {
+                        int map_tile_nr {unlock_door.x + unlock_door.y * map.col_nr};
+                        map.map_tiles.at(map_tile_nr) = std::make_shared<Map_Tile>(unlock_door.x, unlock_door.y, ' ', game_data.textures);
+                        //map.update_texture(map.map_tiles.at(map_tile_nr));
+                    }
+                }
                 score += 25.0;
             }
             std::swap(game_objects.at(i), game_objects.back());
@@ -184,11 +192,11 @@ void Game::render_debug(sf::RenderWindow& window)
     window.setView(view);
 
     // Map
-    window.draw(map_sprite);
+    map.render_map_2D(window);
 
 
     /////////////////////////////////////////////////////////////
-        
+    
     // Rita ut några av raycasting raysen
     sf::VertexArray lines(sf::Lines);
     float player_radius =  player -> get_radius();
@@ -264,7 +272,7 @@ void Game::render_debug(sf::RenderWindow& window)
                 map_y += step_y;
                 side = 1;
             }
-                if (map.map_tiles.at(map_x + map.col_nr * map_y)->description == '1')
+                if (map.map_tiles.at(map_x + map.col_nr * map_y)->description != ' ')
             {
                 break;
             }
@@ -293,31 +301,48 @@ void Game::render_debug(sf::RenderWindow& window)
 void Game::render(sf::RenderWindow& window)
 {   
     map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
-
+    
     // Loopa över alla game_objects och rita dem som är ok
     // förberäkna vissa saker
     float cos_var {std::cos(M_PI_4 - player->get_angle() * M_PI / 180)};
     float sin_var {std::sin(M_PI_4 - player->get_angle() * M_PI / 180)};
+    
+    std::list< std::pair< float, std::shared_ptr<Game_Object> > > game_object_list;
 
-    for(unsigned int i{0}; i < game_objects.size(); i++)
+    for ( auto iterator : game_objects)
     {
         // ska den ritas ut, dvs ligger den i fov konen
-        sf::Vector2f current_pos{game_objects.at(i) -> get_position() - player -> get_position()};
-        sf::Vector2f based_vect{current_pos.x*cos_var-current_pos.y*sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
-        if (based_vect.x>0 && based_vect.y >0)
+        sf::Vector2f current_pos{iterator->get_position() - player->get_position()};
+        sf::Vector2f based_vect{current_pos.x * cos_var-current_pos.y * sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
+        if (based_vect.x > 0 && based_vect.y > 0)
         {
-            std::cout << "Tänk dig att stjärnan ritas ut" << std::endl;
-            game_objects.at(i)->render(window, based_vect,map.len_to_wall);
+            game_object_list.push_back( make_pair(current_pos.x * current_pos.x
+                                                  + current_pos.y * current_pos.y, iterator));
+            
         }
-
     }
+
+    game_object_list.sort();
+    game_object_list.reverse();
+
+    for (auto iterator : game_object_list)
+    {
+        sf::Vector2f current_pos{iterator.second->get_position() - player->get_position()};
+        sf::Vector2f based_vect{current_pos.x * cos_var-current_pos.y * sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
+        iterator.second->render(window, based_vect, map.len_to_wall);
+    }
+
+    //game_objects.at(i)->render(window, based_vect, map.len_to_wall);
     //Implementation av minimap.
     view.setCenter(player->get_position());
     view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));
     window.setView(view);
-    window.draw(map_sprite);
+    map.render_map_2D(window);
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
     window.setView(window.getDefaultView());
+    
+    // HUD
+    player->render_hud(window, score, clock.getElapsedTime().asMilliseconds());
     return;
 }
 
@@ -362,6 +387,15 @@ void Game::load_textures()
     add_texture("stone_roof","resources/images/blackstone.png");
     add_texture("wood_wall", "resources/images/acacia_trapdoor.png");
     add_texture("blomma", "resources/images/tinted_glass.png");
+    add_texture("1", "resources/images/door1.png");
+    add_texture("2", "resources/images/door2.png");
+    add_texture("3", "resources/images/door3.png");
+    add_texture("4", "resources/images/door4.png");
+    add_texture("5", "resources/images/door5.png");
+    add_texture("6", "resources/images/door6.png");
+    add_texture("7", "resources/images/door7.png");
+    add_texture("8", "resources/images/door8.png");
+    add_texture("9", "resources/images/door9.png");
 }
 
 void Game::add_texture(std::string texture_key, std::string texture_source)

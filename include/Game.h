@@ -39,8 +39,6 @@ private:
     sf::View view;
     int score;
     sf::Clock clock;
-    sf::RenderTexture map_texture;
-    sf::Sprite map_sprite;
 };
 
 #endif // GAME

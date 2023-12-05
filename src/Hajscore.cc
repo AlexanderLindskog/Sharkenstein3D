@@ -10,49 +10,8 @@
 #include <vector>
 #include <sstream>
 
-Hajscore::Hajscore(std::string init_new_name, int init_incomingscore)
-: State {"offspring.ogg"}, hajscores{}, font{}, score_text{},
-  incoming_score {init_incomingscore}, new_name {init_new_name}
-{
-    Hajscore::load_data();
-    Hajscore::load_text();
-
-    std::vector<std::tuple<std::string, int>> temp_hajscores;
-    if (hajscores.size() > 0)
-    {
-        for (unsigned long int i = 0;i < hajscores.size(); i++)
-        {
-            if (std::get<1>(hajscores[i]) > init_incomingscore)
-            {
-                temp_hajscores.push_back(hajscores[i]);
-            }
-            else
-            {
-                temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
-                for (unsigned long int j {i}; j < hajscores.size(); j++)
-                {
-                    temp_hajscores.push_back(hajscores[j]);
-                }
-                break;
-            }
-        if (temp_hajscores.size() == hajscores.size())
-        {
-            temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
-        }
-        }
-    }
-    else if (hajscores.size() == 0)
-    {
-        temp_hajscores.push_back(std::make_tuple(new_name, incoming_score));
-    }
-    hajscores = temp_hajscores;
-
-    Hajscore::save_data();
-}
-
 Hajscore::Hajscore()
-: State {"offspring.ogg"}, hajscores{}, font{}, score_text{},
-  incoming_score {-1}, new_name {""}
+: State {"offspring.ogg"}, hajscores{}, font{}, score_text{} 
 {
     Hajscore::load_data();
     Hajscore::load_text();
@@ -74,8 +33,6 @@ void Hajscore::render(sf::RenderWindow& window)
     score_text.setPosition(width, height);
     window.draw(score_text);
     
-    //score_text.setPosition(width / 2 - score_text.getLocalBounds().width / 2, height / 2 - score_text.getLocalBounds().height / 2);
-
     for (unsigned int i = 0; i < hajscores.size(); i++)
     {
         std::stringstream ss;
@@ -92,13 +49,6 @@ void Hajscore::render(sf::RenderWindow& window)
             break;
         }
     }
-    /*
-    if (new_name_bool && !saved)
-    {
-        
-        saved = true;
-    }
-    */
 }
 
 void Hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
@@ -114,14 +64,17 @@ void Hajscore::load_data()
     std::ifstream ip("resources/hajscore.csv");
     if(!ip.is_open()) 
     {
-        Hajscore::save_data();
+        std::ofstream HajscoreFile("resources/hajscore.csv");
+        HajscoreFile.close();
         return;
     }
     std::string name {};
     std::string score {};
     
+    int i {0};
     while(ip.good())
     {
+        i += 1;
         getline(ip, name, ',');
         if (name == "")
         {
@@ -129,6 +82,10 @@ void Hajscore::load_data()
         }
         getline(ip, score, '\n');
         hajscores.push_back(std::make_tuple(name, stoi(score)));
+        if (i == 5)
+        {
+            break;
+        }
     }
 }
 void Hajscore::load_text()
@@ -142,41 +99,4 @@ void Hajscore::load_text()
     score_text.setFillColor(sf::Color::White);
     score_text.setOutlineColor(sf::Color::Black);
     score_text.setOutlineThickness(2);
-}
-
-void Hajscore::save_data()
-{
-    
-    if (!remove("resources/hajscore.csv"))
-    {
-        std::cout << "Error removing file" << std::endl;
-        std::ofstream HajscoreFile("resources/hajscore.csv");
-        HajscoreFile.close();
-    }
-    if (hajscores.size() == 0)
-    {
-        return;
-    }
-    std::ofstream HajscoreFile("resources/hajscore.csv");
-    if (hajscores.size() > 0)
-    {
-        for (unsigned long int i = 0; i < hajscores.size(); i++)
-        {
-            HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
-        }
-    }
-    else
-    {
-        return;
-    }
-
-    /*else
-    {
-        for (int i = 0; i < 5; i++)
-        {
-            std::cout << "Här borde jag inte komma in" << std::endl;
-            HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << '\n';
-        }
-    }*/
-    HajscoreFile.close();
 }
