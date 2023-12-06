@@ -198,6 +198,8 @@ bool Player::is_dead() const
 
 void Player::render_hud(sf::RenderWindow& window, int score, int time)
 {
+    weapon->render_hud(window);
+
     sf::Vector2u window_size = window.getSize();
     /*
     sf::RectangleShape rectangle(sf::Vector2f(0.8*window_size.x, 0.2*window_size.y));

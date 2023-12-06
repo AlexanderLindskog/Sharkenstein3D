@@ -10,7 +10,7 @@
 Game_Object::Game_Object(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
 : sprite{}, position_vec{sf::Vector2f(x,y)}, angle{theta},
   radius{game_data.stats.at(description.data_string).at("radius")},
-  expired{false}, game_data{game_data}
+  expired{false}, game_data{game_data}, data_desc{description}
 {
     if ( auto iter = game_data.textures.find(description.texture_string); iter != game_data.textures.end() )
     {

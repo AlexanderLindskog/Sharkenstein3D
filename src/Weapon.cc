@@ -1,4 +1,6 @@
 #include <memory>
+#include <iostream>
+#include <SFML/Graphics.hpp>
 
 #include "Weapon.h"
 #include "Game_Object.h"
@@ -9,6 +11,8 @@ Weapon::Weapon(std::shared_ptr<Game_Object> const& init_player, Data& game_data,
   game_data, description, init_player->get_angle()}, player_ptr{init_player},
   weapon_time{game_data.stats.at(description.data_string).at("weapon_time")}
 {
+    sprite.scale(12,12);
+
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     if (!player)
     {
@@ -19,4 +23,20 @@ Weapon::Weapon(std::shared_ptr<Game_Object> const& init_player, Data& game_data,
 void Weapon::set_expired()
 {
     expired = true;
+}
+
+void Weapon::render(sf::RenderWindow& window)
+{}
+
+void Weapon::render_hud(sf::RenderWindow& window)
+{
+    
+    sf::Vector2u window_size = window.getSize();
+    sf::FloatRect sprite_rect2 = sprite.getGlobalBounds();
+    sf::Vector2f sprite_size = sprite.getScale();
+    
+    sprite.setOrigin(sprite_size.x/ 2, sprite_size.y / 2);
+    sprite.setPosition(window_size.x - sprite_rect2.width, window_size.y - sprite_rect2.height*0.75);
+    sprite.setRotation(0);
+    window.draw(sprite);
 }

@@ -22,12 +22,12 @@ void Chainsaw::update(sf::Time const& t_delta,
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     // Position
     sf::Vector2f offset {};
-    offset.x = player->get_radius() * cos(player->get_angle() * M_PI / 180);
-    offset.y = player->get_radius() * sin(player->get_angle() * M_PI / 180); 
+    offset.x = player->get_radius()*cos(player->get_angle() * M_PI / 180);
+    offset.y = player->get_radius()*sin(player->get_angle() * M_PI / 180); 
     position_vec = player->get_position() + offset;
 
     angle = player->get_angle();
-
+    sprite.setScale(0.5f, 0.8f);
     // Duration
     if (weapon_time - t_delta.asSeconds() >= 0)
     {

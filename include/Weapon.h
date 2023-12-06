@@ -15,7 +15,8 @@ public:
     Weapon(std::shared_ptr<Game_Object> const&, Data&, Data_desc const&);
     virtual ~Weapon() = default;
     virtual void set_expired();
-    
+    void render(sf::RenderWindow&) override;
+    void render_hud(sf::RenderWindow&);
 protected:
     std::weak_ptr<Game_Object> player_ptr;
     float weapon_time;
