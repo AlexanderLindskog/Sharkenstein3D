@@ -86,7 +86,7 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
     if (typeid(*game_object) == typeid(Minipowerup))
     {
         weapon->set_expired();
-        weapon = std::make_shared<Minigun>(shared_from_this(), game_data, Data_desc {"rocket_launcher", "minigun"});
+        weapon = std::make_shared<Minigun>(shared_from_this(), game_data, Data_desc {"minigun", "minigun"});
         object_vector.push_back(weapon);
     }
 }
