@@ -9,13 +9,14 @@
 #include <iostream>
 
 Minigun::Minigun(std::shared_ptr<Game_Object> const& init_player, Data& game_data, Data_desc const& description)
-: Weapon{init_player, game_data, description}
+: Weapon{init_player, game_data, description}, ammo{500}
 {}
 
 void Minigun::update(sf::Time const& t_delta,
                      std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
     std::shared_ptr<Game_Object> player = player_ptr.lock();
+
     // Update position
     sf::Vector2f offset {};
     offset.x = radius * cos(player->get_angle() * M_PI / 180);
@@ -38,6 +39,11 @@ void Minigun::update(sf::Time const& t_delta,
         game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, Data_desc {"projectile", "bullet"}, angle));
         
         weapon_time = game_data.stats.at(data_desc.data_string).at("weapon_time");
+        
+        if (--ammo <= 0)
+        {
+            expired = true;
+        }
     }
 }
 
