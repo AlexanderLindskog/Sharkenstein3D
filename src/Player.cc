@@ -40,7 +40,7 @@ void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects
     {
         throw std::runtime_error("Attempted to use a null shared_ptr.");
     }
-    weapon = std::make_shared<Minigun>(player_shared, game_data, Data_desc {"rocket_launcher", "minigun"});
+    weapon = std::make_shared<Minigun>(player_shared, game_data, Data_desc {"minigun", "minigun"});
     game_objects.push_back(weapon);
 }
 

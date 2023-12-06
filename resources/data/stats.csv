@@ -4,7 +4,7 @@ grand_star,150,0,0,0,0,0
 chainpowerup,50,0,0,0,0,0
 explosion,50,0,0,0,1,0
 projectile,30,800,0,0,0,0
-bullet,1,2000,0,0,0,0
+bullet,1,20000,0,0,0,0
 melee,60,200,3,0,0.5,0
 range,40,200,2,1,0.5,0
 boss,80,200,10,1,1,0
