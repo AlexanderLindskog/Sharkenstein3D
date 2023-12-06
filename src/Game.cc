@@ -105,9 +105,7 @@ Game::Game()
 }
 
 void Game::handle(sf::Event const& event)
-{
-
-}
+{}
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
@@ -346,10 +344,9 @@ void Game::render(sf::RenderWindow& window)
     
     // HUD
     player->render_hud(window, score, clock.getElapsedTime().asMilliseconds());
+
     return;
 }
-
-
 
 
 void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)

@@ -18,6 +18,7 @@
 #include "Chainpowerup.h"
 #include "Chainsaw.h"
 #include "Data.h"
+#include "Minigun.h"
 
 Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
@@ -39,7 +40,7 @@ void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects
     {
         throw std::runtime_error("Attempted to use a null shared_ptr.");
     }
-    weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
+    weapon = std::make_shared<Minigun>(player_shared, game_data, Data_desc {"rocket_launcher", "minigun"});
     game_objects.push_back(weapon);
 }
 
@@ -142,8 +143,7 @@ void Player::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & 
 }
 
 void Player::get_next_movement(sf::Time const& t_delta)
-{   
-    int speed{1000};
+{
     next_movement.x = 0.f;
     next_movement.y = 0.f;
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))//W

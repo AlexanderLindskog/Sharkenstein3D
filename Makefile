@@ -20,7 +20,7 @@ CCFLAGS += -MMD -Wno-deprecated-declarations -Wall -Wextra -pedantic -std=c++17 
 LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-system
 
 # Object modules
-GAME_OBJECTS = Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o Enemy.o Melee.o Weapon.o Rocket_Launcher.o Power_Up.o Chainpowerup.o Chainsaw.o Explosion.o Range.o Boss.o
+GAME_OBJECTS = Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o Enemy.o Melee.o Weapon.o Rocket_Launcher.o Minigun.o Power_Up.o Chainpowerup.o Chainsaw.o Explosion.o Range.o Boss.o
 
 MAP = Map.o Map_Tile.o Hud.o
 
