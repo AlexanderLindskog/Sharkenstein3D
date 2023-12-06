@@ -19,6 +19,7 @@
 #include "Chainsaw.h"
 #include "Data.h"
 #include "Minigun.h"
+#include "Minipowerup.h"
 
 Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
@@ -40,7 +41,7 @@ void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects
     {
         throw std::runtime_error("Attempted to use a null shared_ptr.");
     }
-    weapon = std::make_shared<Minigun>(player_shared, game_data, Data_desc {"rocket_launcher", "minigun"});
+    weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
     game_objects.push_back(weapon);
 }
 
@@ -80,6 +81,12 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
     {
         weapon->set_expired();
         weapon = std::make_shared<Chainsaw>(shared_from_this(), game_data, Data_desc {"chainsaw", "chainsaw"});
+        object_vector.push_back(weapon);
+    }
+    if (typeid(*game_object) == typeid(Minipowerup))
+    {
+        weapon->set_expired();
+        weapon = std::make_shared<Minigun>(shared_from_this(), game_data, Data_desc {"rocket_launcher", "minigun"});
         object_vector.push_back(weapon);
     }
 }
@@ -274,9 +281,6 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     text.setCharacterSize(window_size.x/ 20);
     text.setPosition(0.7*window_size.x, 0);
     window.draw(text);
-
-
-
 }
 
 int Player::get_hp()

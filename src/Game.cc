@@ -31,6 +31,7 @@
 #include "Game_Over.h"
 #include "Hud.h"
 #include <typeinfo>
+#include "Minipowerup.h"
 
 
 unsigned const screenw {1280};
@@ -78,6 +79,10 @@ Game::Game()
             game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
             map_tile -> description = ' ';
             break;
+        case 'B':  // Boss
+            game_data.boss_spawn = sf::Vector2f(current_x, current_y);
+            map_tile -> description = ' ';
+            break;
         case 'P':  // Player
             player->set_position(current_x, current_y);
             map_tile -> description = ' ';
@@ -86,8 +91,8 @@ Game::Game()
             game_objects.push_back(std::make_shared<Chainpowerup>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
             map_tile -> description = ' ';
             break;
-        case 'B':  // Boss
-            game_data.boss_spawn = sf::Vector2f(current_x, current_y);
+        case 'm': // Minipoweup
+            game_objects.push_back(std::make_shared<Minipowerup>(current_x, current_y, game_data, Data_desc {"minipowerup", "minipowerup"}, 0));
             map_tile -> description = ' ';
             break;
         default:
