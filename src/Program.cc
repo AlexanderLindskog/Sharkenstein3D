@@ -29,17 +29,18 @@ void Program::start()
     std::shared_ptr<State> active_state = states.top();
     while (prog_is_running)
     {
-        // handle delen
-        sf::Event event {};
-
+        // musik delen
         if (states.top() != active_state)
         {
             music.stop();
             states.top()->play_music(music);
         }
 
+        // updatera aktiv state
         active_state = states.top();
 
+        // handle delen
+        sf::Event event {};
         while ( window.pollEvent(event) )
         {
             if ( event.type == sf::Event::Closed )
