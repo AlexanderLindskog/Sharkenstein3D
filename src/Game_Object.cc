@@ -59,11 +59,16 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
     {   
         float middle_sprite_x {640 + ort_len/perp_len * 640};
 
-        if (len_to_wall.at(std::clamp(static_cast<int>(middle_sprite_x + sprite_col), 0, 1279)) > perp_len / 256)
-        {
+        if (len_to_wall.at(std::clamp(static_cast<int>(middle_sprite_x + sprite_col), 0, 1279)) > perp_len / 256 && perp_len / 256 < 15)
+        {   
+            sf::Color color {255,255,255};
+            color.r *= (1 - perp_len / (15 * 256));
+            color.g *= (1 - perp_len / (15 * 256));
+            color.b *= (1 - perp_len / (15 * 256));
+            
             float texture_x = (sprite_col + half_sprite_width) / (2 * half_sprite_width) * texture_size.x;
-            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, draw_end - sprite_height), sf::Vector2f(texture_x, 0)));
-            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, draw_end), sf::Vector2f(texture_x, texture_size.y)));
+            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, draw_end - sprite_height), color, sf::Vector2f(texture_x, 0)));
+            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, draw_end), color, sf::Vector2f(texture_x, texture_size.y)));
         }
     }
     
