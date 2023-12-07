@@ -350,9 +350,17 @@ void Game::render(sf::RenderWindow& window)
 
     //game_objects.at(i)->render(window, based_vect, map.len_to_wall);
     //Implementation av minimap.
+
+    sf::RectangleShape black_box;
+    black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
+    black_box.setPosition(sf::Vector2f(1280 * 0.7, 0));
+    black_box.setFillColor(sf::Color::Black);
+    window.draw(black_box);
+
     view.setCenter(player->get_position());
     view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));
     window.setView(view);
+    
     map.render_map_2D(window);
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
     window.setView(window.getDefaultView());

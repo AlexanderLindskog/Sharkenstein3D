@@ -97,6 +97,7 @@ void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Ob
     float rotation_multiplier {1};
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
     {
+        //För att kunna rotera långsammare
         rotation_multiplier = 0.5f;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
