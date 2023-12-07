@@ -15,7 +15,6 @@ Game_Object::Game_Object(float const x, float const y, Data& game_data, Data_des
     if ( auto iter = game_data.textures.find(description.texture_string); iter != game_data.textures.end() )
     {
         set_up_sprite(iter->second);
-        //set_up_sprite(game_data.textures["no_texture"]);
     }
     else
     {
@@ -25,10 +24,10 @@ Game_Object::Game_Object(float const x, float const y, Data& game_data, Data_des
 
 void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
 {   
-        sprite.setTexture(texture);
-        sprite.setPosition(position_vec);
-        sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
-        sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    sprite.setTexture(texture);
+    sprite.setPosition(position_vec);
+    sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
+    sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
     return;
 }
 
