@@ -75,8 +75,8 @@ TEST_CASE("Kollision med spelare och enemy")
     game_objects.push_back(star);
     game_data.stars = 2;
     player->set_stars_left(game_data);
-    //player->update(sf::seconds(game_data.stats["player"]["invincibllity"] + 1.0f), game_objects);
     player->handle_collision(star.get(),game_objects);
+    
     CHECK(player->get_stars_left() == game_data.stars - 1);
 
 
