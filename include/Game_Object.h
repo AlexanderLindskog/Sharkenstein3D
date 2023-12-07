@@ -34,6 +34,7 @@ protected:
     float radius;
     bool expired;
     Data& game_data;
+    Data_desc const description;
 };
 
 #endif

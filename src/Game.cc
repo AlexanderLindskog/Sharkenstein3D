@@ -99,6 +99,7 @@ Game::Game()
             break;
         }
     }
+    
     player->set_stars_left(game_data);
 
     map.build_texture();
@@ -114,7 +115,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
 
     //FPS-counter
-    std::cout << 1 / t_delta.asSeconds() << std::endl;
+    //std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -331,7 +332,8 @@ void Game::render(sf::RenderWindow& window)
     for (auto iterator : game_object_list)
     {
         sf::Vector2f current_pos{iterator.second->get_position() - player->get_position()};
-        sf::Vector2f based_vect{current_pos.x * cos_var-current_pos.y * sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
+        sf::Vector2f based_vect{current_pos.x * cos_var - current_pos.y * sin_var, 
+                                current_pos.x * sin_var + current_pos.y * cos_var};
         iterator.second->render(window, based_vect, map.len_to_wall);
     }
 
