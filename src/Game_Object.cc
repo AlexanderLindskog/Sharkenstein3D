@@ -51,14 +51,9 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
     float draw_midpoint {static_cast<float>(0.5 * 720)};
     float draw_end {draw_midpoint + line_height / 2};
     
-    sf::Vector2u texture_size = sprite.getTexture()->getSize();
+    sf::Vector2u texture_size = game_data.textures.at(description.texture_string).getSize();
 
-    sprite.setPosition(sf::Vector2f(640 + ort_len/perp_len * 640, 360));
-    sprite.setScale((1024 * radius * 2) / (perp_len * texture_size.x),
-                    (1024 * radius * 2) / (perp_len * texture_size.y));
     
-    sf::Vector2f texture_scale = sprite.getScale();
-
     for (int sprite_col = -half_sprite_width; sprite_col < half_sprite_width; sprite_col++)
     {   
         float middle_screen_x {640 + ort_len/perp_len * 640};
@@ -71,8 +66,6 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
         }
     }
     
-    sprite.setRotation(0);
-
     sf::RenderStates states;
     states.texture = &game_data.textures.at(description.texture_string);
 
