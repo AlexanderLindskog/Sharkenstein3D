@@ -41,28 +41,29 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
     float perp_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
     float ort_len {static_cast<float>(1/std::sqrt(2)*(-based_vect.x + based_vect.y))};
     
-    float sprite_height {128};
-    float half_sprite_width {128};
+    float sprite_height {(1280 / 2) * game_data.stats.at(data_desc.data_string).at("sprite_height") / perp_len};
+    float half_sprite_width {(1280 / 4) * game_data.stats.at(data_desc.data_string).at("sprite_width") / perp_len};
+    float float_point {2 * game_data.stats.at(data_desc.data_string).at("float_point") / perp_len * 256};
 
-    sprite_height = (1280 / 2) * sprite_height / perp_len;
-    half_sprite_width = (1280 / 4) * half_sprite_width / perp_len;
+    //sprite_height = (1280 / 2) * sprite_height / perp_len;
+    //half_sprite_width = (1280 / 4) * half_sprite_width / perp_len;
 
     float line_height {static_cast<float>((1280 / 2) / perp_len * 256)};
     float draw_midpoint {static_cast<float>(0.5 * 720)};
-    float draw_end {draw_midpoint + line_height / 2};
+    float draw_end {draw_midpoint + line_height / 2 - float_point};
     
     sf::Vector2u texture_size = game_data.textures.at(data_desc.texture_string).getSize();
 
     
     for (int sprite_col = -half_sprite_width; sprite_col < half_sprite_width; sprite_col++)
     {   
-        float middle_screen_x {640 + ort_len/perp_len * 640};
+        float middle_sprite_x {640 + ort_len/perp_len * 640};
 
-        if (len_to_wall.at(std::clamp(static_cast<int>(middle_screen_x + sprite_col), 0, 1279)) > perp_len / 256)
+        if (len_to_wall.at(std::clamp(static_cast<int>(middle_sprite_x + sprite_col), 0, 1279)) > perp_len / 256)
         {
             float texture_x = (sprite_col + half_sprite_width) / (2 * half_sprite_width) * texture_size.x;
-            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_screen_x + sprite_col, draw_end - sprite_height), sf::Vector2f(texture_x, 0)));
-            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_screen_x + sprite_col, draw_end), sf::Vector2f(texture_x, texture_size.y)));
+            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, draw_end - sprite_height), sf::Vector2f(texture_x, 0)));
+            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, draw_end), sf::Vector2f(texture_x, texture_size.y)));
         }
     }
     
