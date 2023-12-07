@@ -1,6 +1,6 @@
 *,radius,speed,hp,weapon_time,invincibility,angular_velocity,sprite_height,sprite_width,float_point
 star,50,0,0,0,0,0,128,128,64
-grand_star,150,0,0,0,0,0,150,150,30
+grand_star,150,0,0,0,0,0,150,150,40
 chainpowerup,50,0,0,0,0,0,128,128,0
 explosion,50,0,0,0,1,0,128,128,0
 projectile,30,800,0,0,0,0,128,128,0

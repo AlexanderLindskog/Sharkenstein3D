@@ -9,7 +9,7 @@
 #include "Data.h"
 
 Map::Map(std::map<std::string,sf::Texture>& textures)
-: map_tiles{}, textures{textures}, col_nr{}, row_nr{}, lines{sf::Lines, 1280*2}, sprite{}, texture_2D{}, size{}
+: map_tiles{}, textures{textures}, col_nr{}, row_nr{}, wall_lines{sf::Lines, 1280*2}, door_lines{sf::Lines, 1280*2}, sprite{}, texture_2D{}, size{}
 {
     std::fstream map_file {};
     std::string line {};
@@ -101,7 +101,9 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
 
     sf::RenderStates states;
     states.texture = &textures["brick"];
-    window.draw(lines,states);
+    window.draw(wall_lines, states);
+    states.texture = &textures["stone_roof"];
+    window.draw(door_lines, states);
     return;
 }
 
@@ -136,7 +138,8 @@ float Map::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
 void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &direction_vec, sf::Vector2f &plane_vec)
 {   
     y_vector.clear();
-    lines.clear();
+    wall_lines.clear();
+    door_lines.clear();
     len_to_wall.clear(); 
     
     // Lista med alla linjer som ska ritas ut
@@ -189,7 +192,7 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
         float distance_wall {};
 
         int side {};
-        int tile_texture{};
+        std::string tile_texture{};
         while(1)
         {
             if(side_dist_x < side_dist_y)
@@ -204,9 +207,14 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                 map_y += step_y;
                 side = 1;
             }
-            if (map_tiles.at(map_x + col_nr * map_y)->description != ' ')
+            if (map_tiles.at(map_x + col_nr * map_y)->description == 'W')
             {
-                tile_texture = 1;
+                tile_texture = "wall";
+                break;
+            }
+            else if (map_tiles.at(map_x + col_nr * map_y)->description != ' ')
+            {
+                tile_texture = "door";
                 break;
             }
             
@@ -236,8 +244,10 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                 color.b = 200 * (1 - distance_wall / fade_dist);
             }
         }
+        
         draw_start = drawstart(distance_wall);
         draw_end = drawend(distance_wall);
+        
         len_to_wall.push_back(distance_wall);
         len_to_wall.push_back(distance_wall);
 
@@ -266,15 +276,28 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
             tex_x = 64 - tex_x - 1;            
         }
 
-        // Väggar
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
-                     color,sf::Vector2f(tex_x,0.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_end+2),
-                     color,sf::Vector2f(tex_x,64.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
-                     color,sf::Vector2f(tex_x,0.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end+2),
-                     color,sf::Vector2f(tex_x,64.f))); 
+        if (tile_texture == "door") // Dörrar
+        {
+            door_lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            door_lines.append(sf::Vertex(sf::Vector2f(x, draw_end+2),
+                        color,sf::Vector2f(tex_x,64.f)));
+            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end+2),
+                        color,sf::Vector2f(tex_x,64.f))); 
+        }
+        else // Väggar
+        {
+            wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_end+2),
+                        color,sf::Vector2f(tex_x,64.f)));
+            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end+2),
+                        color,sf::Vector2f(tex_x,64.f))); 
+        }
     }
     return;
 }

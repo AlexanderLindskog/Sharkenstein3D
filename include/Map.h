@@ -43,7 +43,8 @@ public:
     sf::Sprite floor_ceil_sprite;
     sf::Image floor_ceil_image;
     sf::Color pixel_color;
-    sf::VertexArray lines;
+    sf::VertexArray wall_lines;
+    sf::VertexArray door_lines;
     std::vector<float> len_to_wall;
     sf::Sprite sprite;
 
