@@ -17,8 +17,11 @@ public:
     void update(sf::Time const&,
                 std::vector<std::shared_ptr<Game_Object>>&) override;
     virtual std::string get_type_name() override;
+    void animate(sf::Time const&);
 private:
     int ammo;
+    sf::IntRect uvRect;
+    int blink;
 };
 
 #endif

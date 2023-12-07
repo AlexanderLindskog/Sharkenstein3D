@@ -388,6 +388,7 @@ void Game::load_textures()
     add_texture("rocket_launcher", "resources/images/animation.png");
     add_texture("chainsaw", "resources/images/hudchainsaw.png");
     add_texture("chainpowerup", "resources/images/chainpowerup.png");
+    add_texture("minigun", "resources/images/minigun2.png");
     add_texture("no_texture", "resources/images/no_texture.png");
     add_texture("wood_floor","resources/images/spruce_planks.png");
     add_texture("stone_roof","resources/images/blackstone.png");
