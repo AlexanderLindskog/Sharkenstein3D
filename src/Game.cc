@@ -31,6 +31,7 @@
 #include "Game_Over.h"
 #include "Hud.h"
 #include <typeinfo>
+#include "Minipowerup.h"
 
 
 unsigned const screenw {1280};
@@ -78,6 +79,10 @@ Game::Game()
             game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
             map_tile -> description = ' ';
             break;
+        case 'B':  // Boss
+            game_data.boss_spawn = sf::Vector2f(current_x, current_y);
+            map_tile -> description = ' ';
+            break;
         case 'P':  // Player
             player->set_position(current_x, current_y);
             map_tile -> description = ' ';
@@ -86,8 +91,8 @@ Game::Game()
             game_objects.push_back(std::make_shared<Chainpowerup>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
             map_tile -> description = ' ';
             break;
-        case 'B':  // Boss
-            game_data.boss_spawn = sf::Vector2f(current_x, current_y);
+        case 'm': // Minipoweup
+            game_objects.push_back(std::make_shared<Minipowerup>(current_x, current_y, game_data, Data_desc {"minipowerup", "minipowerup"}, 0));
             map_tile -> description = ' ';
             break;
         default:
@@ -106,9 +111,7 @@ Game::Game()
 }
 
 void Game::handle(sf::Event const& event)
-{
-
-}
+{}
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
@@ -348,10 +351,9 @@ void Game::render(sf::RenderWindow& window)
     
     // HUD
     player->render_hud(window, score, clock.getElapsedTime().asMilliseconds());
+
     return;
 }
-
-
 
 
 void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
@@ -388,6 +390,7 @@ void Game::load_textures()
     add_texture("rocket_launcher", "resources/images/animation.png");
     add_texture("chainsaw", "resources/images/hudchainsaw.png");
     add_texture("chainpowerup", "resources/images/chainpowerup.png");
+    add_texture("minigun", "resources/images/minigun2.png");
     add_texture("no_texture", "resources/images/no_texture.png");
     add_texture("wood_floor","resources/images/spruce_planks.png");
     add_texture("stone_roof","resources/images/blackstone.png");
