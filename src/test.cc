@@ -6,6 +6,7 @@
 #include "Map.h"
 #include "Data.h"
 #include "Melee.h"
+#include "Star.h"
 
 TEST_CASE("Kollision med spelare och enemy")
 {
@@ -51,6 +52,9 @@ TEST_CASE("Kollision med spelare och enemy")
         }
     }
 
+
+
+
     Map map {game_data.textures};
     std::vector<std::shared_ptr<Game_Object>> game_objects {};
 
@@ -66,4 +70,15 @@ TEST_CASE("Kollision med spelare och enemy")
     player->handle_collision(melee.get(),game_objects);
 
     CHECK(player->get_hp() == game_data.stats["player"]["hp"] - 1); //One less than previosly
+
+    std::shared_ptr<Star> star = std::make_shared<Star>(0, 0, game_data, Data_desc {"no_texture", "star"}, 0);
+    game_objects.push_back(star);
+    game_data.stars = 2;
+    player->set_stars_left(game_data);
+    //player->update(sf::seconds(game_data.stats["player"]["invincibllity"] + 1.0f), game_objects);
+    player->handle_collision(star.get(),game_objects);
+    CHECK(player->get_stars_left() == game_data.stars - 1);
+
+
+
 }
