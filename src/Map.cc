@@ -280,22 +280,22 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
         {
             door_lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
                         color,sf::Vector2f(tex_x,0.f)));
-            door_lines.append(sf::Vertex(sf::Vector2f(x, draw_end+2),
+            door_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                         color,sf::Vector2f(tex_x,64.f)));
             door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
                         color,sf::Vector2f(tex_x,0.f)));
-            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end+2),
+            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
                         color,sf::Vector2f(tex_x,64.f))); 
         }
         else // Väggar
         {
             wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
                         color,sf::Vector2f(tex_x,0.f)));
-            wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_end+2),
+            wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                         color,sf::Vector2f(tex_x,64.f)));
             wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
                         color,sf::Vector2f(tex_x,0.f)));
-            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end+2),
+            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
                         color,sf::Vector2f(tex_x,64.f))); 
         }
     }
