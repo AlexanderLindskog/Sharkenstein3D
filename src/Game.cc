@@ -320,7 +320,14 @@ void Game::render(sf::RenderWindow& window)
     {
         // ska den ritas ut, dvs ligger den i fov konen
         sf::Vector2f current_pos{iterator->get_position() - player->get_position()};
-        sf::Vector2f based_vect{current_pos.x * cos_var-current_pos.y * sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
+        sf::Vector2f based_vect{current_pos.x * cos_var - current_pos.y * sin_var, 
+                                current_pos.x * sin_var + current_pos.y * cos_var};
+
+        float straight_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
+        
+        based_vect.x += game_data.stats.at(iterator->get_data_string()).at("radius");
+        based_vect.y += game_data.stats.at(iterator->get_data_string()).at("radius");
+
         if (based_vect.x > 0 && based_vect.y > 0)
         {
             game_object_list.push_back( make_pair(current_pos.x * current_pos.x
@@ -337,6 +344,7 @@ void Game::render(sf::RenderWindow& window)
         sf::Vector2f current_pos{iterator.second->get_position() - player->get_position()};
         sf::Vector2f based_vect{current_pos.x * cos_var - current_pos.y * sin_var, 
                                 current_pos.x * sin_var + current_pos.y * cos_var};
+
         iterator.second->render(window, based_vect, map.len_to_wall);
     }
 

@@ -94,13 +94,18 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
 void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
     // Rotation
+    float rotation_multiplier {1};
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
+    {
+        rotation_multiplier = 0.5f;
+    }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
     {
-        angle -= angular_velocity * t_delta.asSeconds();
+        angle -= angular_velocity * rotation_multiplier * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
     {
-        angle += angular_velocity * t_delta.asSeconds();
+        angle += angular_velocity * rotation_multiplier * t_delta.asSeconds();
     }
 
     // Movement

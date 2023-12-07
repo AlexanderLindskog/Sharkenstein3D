@@ -26,6 +26,7 @@ public:
     virtual void map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> &);
     virtual void set_up_sprite(sf::Texture&, float = 1);
     virtual std::string get_type_name() = 0;
+    std::string get_data_string();
 
 protected:
     sf::Sprite sprite;
