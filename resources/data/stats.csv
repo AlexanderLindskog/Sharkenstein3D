@@ -1,4 +1,4 @@
-*,radius,speed,hp,weapon_time,invincibility,angular_velocity,sprite_height,sprite_width,float_point
+*,radius,speed,hp,weapon_time,invincibility,angular_velocity,sprite_width,sprite_height,float_point
 star,50,0,0,0,0,0,128,128,64
 grand_star,150,0,0,0,0,0,150,150,40
 chainpowerup,50,0,0,0,0,0,128,128,0
@@ -9,7 +9,7 @@ bullet,2,5000,0,0,0,0,32,32,0
 melee,60,200,3,0,0.5,0,200,200,0
 range,40,200,2,1,0.5,0,200,200,0
 boss,80,200,10,1,1,0,256,256,0
-rocket_launcher,50,0,0,0.5,0,0,400,250,0
-minigun,50,0,0,0.02,0,0,400,250,0
-chainsaw,150,0,0,20,0,0,400,250,0
+rocket_launcher,50,0,0,0.5,0,0,1.2,1.8,0
+minigun,50,0,0,0.02,0,0,1,1,0
+chainsaw,150,0,0,20,0,0,0.5,1,0
 player,60,800,3000,0,1,150,0,0,0
