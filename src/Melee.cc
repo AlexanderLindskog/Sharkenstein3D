@@ -2,7 +2,6 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
-#include <typeinfo>
 #include "Projectile.h"
 #include "Player.h"
 #include "Chainpowerup.h"

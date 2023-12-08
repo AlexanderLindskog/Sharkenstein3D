@@ -5,7 +5,6 @@
 #include <sstream>
 #include <cmath>
 #include <vector>
-#include <typeinfo>
 #include <memory>
 #include "Map.h"
 #include "Melee.h"
@@ -57,12 +56,12 @@ int Player::get_stars_left()
 
 void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
-    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
+    if((dynamic_cast<Enemy*>(game_object) || dynamic_cast<Projectile*>(game_object)) && invincibility_frame <= 0)
     {
         hp -= 1;
         invincibility_frame = game_data.stats.at("player").at("invincibility");
     } 
-    if (typeid(*game_object) == typeid(Star))
+    if (dynamic_cast<Star*>(game_object))
     {
         if (stars_left == 1)
         {
@@ -77,13 +76,13 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
             won_game = true;
         }
     }
-    if (typeid(*game_object) == typeid(Chainpowerup))
+    if (dynamic_cast<Chainpowerup*>(game_object))
     {
         weapon->set_expired();
         weapon = std::make_shared<Chainsaw>(shared_from_this(), game_data, Data_desc {"chainsaw", "chainsaw"});
         object_vector.push_back(weapon);
     }
-    if (typeid(*game_object) == typeid(Minipowerup))
+    if (dynamic_cast<Minipowerup*>(game_object))
     {
         weapon->set_expired();
         weapon = std::make_shared<Minigun>(shared_from_this(), game_data, Data_desc {"minigun", "minigun"});

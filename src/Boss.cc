@@ -2,7 +2,6 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
-#include <typeinfo>
 #include "Projectile.h"
 #include "Player.h"
 #include "Map.h"
@@ -21,7 +20,7 @@ Boss::Boss(Data& game_data, Data_desc const& description,
 
 void Boss::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
-    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainsaw))
+    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object))
     {
         if (hp != 1)
         {

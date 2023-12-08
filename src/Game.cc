@@ -2,7 +2,6 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 #include <iostream>
-#include <typeinfo>
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -30,7 +29,6 @@
 #include "Data.h"
 #include "Game_Over.h"
 #include "Hud.h"
-#include <typeinfo>
 #include "Minipowerup.h"
 
 
@@ -150,19 +148,19 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         if (game_objects.at(i)->is_expired())
         { 
-            if (typeid(*game_objects.at(i)) == typeid(Melee))
+            if (dynamic_cast<Melee*>(game_objects.at(i).get()))
             {
                 score += 100.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Range))
+            else if (dynamic_cast<Range*>(game_objects.at(i).get()))
             {
                 score += 200.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Boss))
+            else if (dynamic_cast<Boss*>(game_objects.at(i).get()))
             {
                 score += 500.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Star))
+            else if (dynamic_cast<Star*>(game_objects.at(i).get()))
             {
                 auto unlock_doors = game_data.doors.find(game_data.stars - player->get_stars_left());
                 
