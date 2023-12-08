@@ -211,8 +211,21 @@ bool Player::is_dead() const
 
 void Player::render_hud(sf::RenderWindow& window, int score, int time)
 {
+    // Render the weapon sprite 
     weapon->render_hud(window);
 
+    // Give screen red hue when player takes damage
+    if(invincibility_frame>0)
+    {
+        sf::RectangleShape rectangle;
+        rectangle.setSize(sf::Vector2f(1280, 720));
+        rectangle.setPosition(0, 0);
+        rectangle.setFillColor(sf::Color{255,0,0,
+                                         invincibility_frame/game_data.stats.at("player").at("invincibility")*255.f});
+        window.draw(rectangle);
+    }
+
+    // Render the text part of the HUD
     sf::Vector2u window_size = window.getSize();
     /*
     sf::RectangleShape rectangle(sf::Vector2f(0.8*window_size.x, 0.2*window_size.y));
@@ -287,6 +300,7 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     text.setCharacterSize(window_size.x/ 20);
     text.setPosition(0.7*window_size.x, 0);
     window.draw(text);
+
 }
 
 int Player::get_hp()
