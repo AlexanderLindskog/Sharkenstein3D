@@ -60,7 +60,7 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
     if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
     {
         hp -= 1;
-        invincibility_frame = 1;
+        invincibility_frame = game_data.stats.at("player").at("invincibility");
     } 
     if (typeid(*game_object) == typeid(Star))
     {
