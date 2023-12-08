@@ -17,7 +17,7 @@
 class Player : public Mortal, public std::enable_shared_from_this<Player>
 {
 public:
-    Player(float const, float const, Data&, Data_desc const&, float const, Map const&);
+    Player(float const, float const, Data&, Data_desc const&, float const, Map&);
 
     void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
     void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
@@ -30,6 +30,7 @@ public:
     void set_position(float const, float const);
     void render_hud(sf::RenderWindow&, int, int);
     int get_hp();
+    int get_stars_left();
     virtual std::string get_type_name() override;
 protected:
     int stars_left;
@@ -37,7 +38,7 @@ protected:
     std::shared_ptr<Weapon> weapon;
     sf::Vector2f next_movement;
     bool won_game;
-    Map map;
+    Map& map;
     sf::Font font;
 };
 

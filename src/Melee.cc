@@ -13,7 +13,7 @@
 #include <memory>
 
 Melee::Melee(float const x, float const y, Data& game_data, Data_desc const& description, 
-             float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
+             float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
 : Enemy{x, y, game_data, description, theta, p_ptr, map}
 {
 }
@@ -24,14 +24,9 @@ void Melee::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 } 
 
 void Melee::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
-                              sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, bool player_is_seen)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
-}
-
-bool Melee::n_terms(int const n)
-{
-    return n == 0;
 }
 
 void Melee::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)

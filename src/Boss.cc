@@ -14,7 +14,7 @@
 #include "Chainsaw.h"
 
 Boss::Boss(Data& game_data, Data_desc const& description,
-           float const& theta, std::shared_ptr<Player> const& p_ptr, Map const& map)
+           float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
 : Enemy{game_data.boss_spawn.x, game_data.boss_spawn.y, game_data, description, theta, p_ptr, map}
 {
 }
@@ -49,7 +49,7 @@ void Boss::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obje
 }
 
 void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
-                              sf::Vector2f const distance_vec, float const distance_vec_lenght, int const n)
+                              sf::Vector2f const distance_vec, float const distance_vec_lenght, bool player_is_seen)
 {
     if (hp == 8 || hp == 3)
     {
@@ -66,7 +66,7 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
         {
             speed = 50;
         }
-        if (!n_terms(n))
+        if (distance_vec_lenght > 1500 || !player_is_seen)
         {
             position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
         }
@@ -74,17 +74,6 @@ void Boss::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_pt
     }
 }    
 
-bool Boss::n_terms(int const n)
-{
-    if (hp >= 6)
-    {
-        return n == 0;
-    }
-    else
-    {
-        return n >= 1;
-    }
-}
 
 void Boss::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
@@ -93,11 +82,11 @@ void Boss::use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector)
         for (int i {-1}; i <= 1; ++i)
         {
             sf::Vector2f offset {};
-            offset.x = 2 * radius * cos((angle + i * 30) * M_PI / 180 + M_PI_2);
-            offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180 + M_PI_2);
+            offset.x = 2 * radius * cos((angle + i * 30) * M_PI / 180);
+            offset.y = 2 * radius * sin((angle + i * 30) * M_PI / 180);
             offset += position_vec;
 
-            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "projectile"}, angle + 90 + i * 15));
+            object_vector.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "projectile"}, angle + i * 15));
         }
         
         weapon_cooldown = game_data.stats.at(get_type_name()).at("weapon_time");

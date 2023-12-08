@@ -19,11 +19,17 @@
 #include "Chainsaw.h"
 #include "Data.h"
 
-Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map const& map)
+Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
   angular_velocity{game_data.stats.at(description.data_string).at("angular_velocity")},
   weapon{}, next_movement{}, won_game{false}, map{map}, font {}
-{}
+{
+    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    {
+        std::cout << "Error loading font" << std::endl;
+        return;
+    }
+}
 
 void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
@@ -35,16 +41,16 @@ void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects
     }
     weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
     game_objects.push_back(weapon);
-    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
-    {
-        std::cout << "Error loading font" << std::endl;
-        return;
-    }
 }
 
 void Player::set_stars_left(Data const& game_data)
 {
     stars_left = game_data.stars;
+}
+
+int Player::get_stars_left()
+{
+    return stars_left;
 }
 
 void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)

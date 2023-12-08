@@ -13,19 +13,24 @@
 class Enemy : public Mortal
 {
 public:
-    Enemy(float const, float const, Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map const &);
+    Enemy(float const, float const, Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
     virtual ~Enemy() = default;
 
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
     virtual void search(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> & object_vector);
-    virtual bool n_terms(int const) = 0;
-    virtual void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const, int const) = 0;
+    virtual void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const, bool); //VARFÖR = 0????
     virtual void set_angle(sf::Vector2f const&);
     virtual void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) = 0;
 protected:
     std::weak_ptr<Player> player_ptr;
-    Map map;
+    Map& map;
     float weapon_cooldown;
+    std::vector<sf::Vector2f> ray_dir {};
+    std::vector<float> distance_wall {};
+    sf::Vector2f plane_vec {};
+    sf::Vector2f player_last_seen_at{};
+    std::vector<float> distance_vec {};
+    float len(sf::Vector2f const);
 };
 
 #endif
