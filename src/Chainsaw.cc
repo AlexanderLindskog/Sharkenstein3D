@@ -13,9 +13,6 @@ Chainsaw::Chainsaw(std::shared_ptr<Game_Object> const& init_player, Data& game_d
 {
 }
 
-void Chainsaw::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
-{}
-
 void Chainsaw::update(sf::Time const& t_delta,
                      std::vector<std::shared_ptr<Game_Object>>& game_objects)
 {
@@ -43,3 +40,13 @@ std::string Chainsaw::get_type_name()
 {
     return "chainsaw";
 }
+
+/* Chainsaw is useless with map_collision but it is a requirement
+void Chainsaw::map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+{   
+    if( map.has_collided(get_position().x, get_position().y, get_radius()) )
+    {   
+        expired = true;
+    }
+}
+*/
