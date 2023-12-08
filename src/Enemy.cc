@@ -16,7 +16,7 @@
 Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta,
              std::shared_ptr<Player> const& p_ptr, Map& map)
 : Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map}, player_last_seen_at{position_vec},
-  weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
+         weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
 {}
 
 void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
@@ -153,19 +153,24 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
             distance_wall.push_back((side_dist_y-delta_y)*256);
         }
     }
+
+    bool player_seen {distance_wall.at(0) > distance_vec.at(0) && distance_wall.at(2) > distance_vec.at(2)};
     
-    if (distance_wall.at(0) > distance_vec.at(0) && distance_wall.at(2) > distance_vec.at(2)) //Spelaren är sedd
+    if (player_seen) //Spelaren är sedd
     {
         player_last_seen_at = position_vec+direction_vec*enemy_player_len;
-        get_next_movement(t_delta, object_vector, direction_vec*enemy_player_len, distance_vec.at(1), true);
+        if (enemy_player_len > radius + 0.8f * player->get_radius())
+        {
+            get_next_movement(t_delta, object_vector, direction_vec*enemy_player_len, distance_vec.at(1), player_seen);
+        }
     }
-    else
+    else  //Spelaren är inte sedd
     {
         sf::Vector2f move_to {player_last_seen_at - position_vec};
-        if (len(move_to) > radius/2) //om hajen är sedd innan men inte sedd nu?
+        if (len(move_to) > t_delta.asSeconds() * speed) //om spelaren är sedd innan men inte sedd nu?
         {
-            get_next_movement(t_delta, object_vector, move_to, len(move_to), false); //Borde gå ett deltasteg
-        }    
+            get_next_movement(t_delta, object_vector, move_to, len(move_to), player_seen); //Borde gå ett deltasteg
+        }
     }
     return;
 }

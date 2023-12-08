@@ -21,6 +21,7 @@ public:
 private:
     bool prog_is_running;
     sf::RenderWindow window;
+    sf::RenderWindow window_debug;
     std::stack<std::shared_ptr<State>> states;
     sf::Clock clock;
     sf::Music music;

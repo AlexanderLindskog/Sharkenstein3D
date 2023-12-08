@@ -20,12 +20,13 @@ public:
     virtual bool has_collided(Game_Object* const) const;
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &);
     virtual void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) = 0;
-    virtual void render(sf::RenderWindow &);
+    virtual void render(sf::RenderWindow &, sf::Vector2f, std::vector<float>);
     virtual float get_radius();
     virtual bool is_expired() const;
     virtual void map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> &);
     virtual void set_up_sprite(sf::Texture&, float = 1);
     virtual std::string get_type_name() = 0;
+    std::string get_data_string();
 
 protected:
     sf::Sprite sprite;
@@ -34,7 +35,7 @@ protected:
     float radius;
     bool expired;
     Data& game_data;
-    Data_desc data_desc;
+    Data_desc const data_desc;
 };
 
 #endif

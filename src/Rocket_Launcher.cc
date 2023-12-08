@@ -24,8 +24,8 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     // Update position
     sf::Vector2f offset {};
-    offset.x = radius * cos(player->get_angle() * M_PI / 180 + M_PI / 2);
-    offset.y = radius * sin(player->get_angle() * M_PI / 180 + M_PI / 2); 
+    offset.x = radius * cos(player->get_angle() * M_PI / 180);
+    offset.y = radius * sin(player->get_angle() * M_PI / 180); 
     position_vec = player->get_position() + offset;
 
     // Angle

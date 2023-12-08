@@ -27,7 +27,7 @@ void Chainsaw::update(sf::Time const& t_delta,
     position_vec = player->get_position() + offset;
 
     angle = player->get_angle();
-    sprite.setScale(0.5f, 0.8f);
+
     // Duration
     if (weapon_time - t_delta.asSeconds() >= 0)
     {
