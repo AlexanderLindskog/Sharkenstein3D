@@ -11,7 +11,11 @@ Weapon::Weapon(std::shared_ptr<Game_Object> const& init_player, Data& game_data,
   game_data, description, init_player->get_angle()}, player_ptr{init_player},
   weapon_time{game_data.stats.at(description.data_string).at("weapon_time")}
 {
-    sprite.scale(12,12);
+    float sprite_height {game_data.stats.at(description.data_string).at("sprite_height")};
+    float sprite_width {game_data.stats.at(description.data_string).at("sprite_width")};
+
+    sf::Vector2f texture_size {sprite.getTexture()->getSize()};
+    sprite.setScale(sprite_width / texture_size.x, sprite_height / texture_size.y);
 
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     if (!player)
