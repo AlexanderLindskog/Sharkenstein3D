@@ -462,4 +462,8 @@ void Game::load_sounds()
     {
         throw std::logic_error("Could not load exlposion.ogg");
     }
+    if (!game_data.sounds["damage"].loadFromFile("resources/minecraft_damage.ogg"))
+    {
+        throw std::logic_error("Could not load minecraft_damage.ogg");
+    }
 }

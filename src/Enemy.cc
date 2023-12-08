@@ -3,6 +3,7 @@
 #include "Player.h"
 #include "Map.h"
 #include "Projectile.h"
+#include  "Bullet.h"
 #include <cmath>
 #include <vector>
 #include <string>
@@ -22,7 +23,7 @@ Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& des
 void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
 {
     
-    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainsaw))
+    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainsaw) || typeid(*game_object) == typeid(Bullet))
     {
         if (hp != 1)
         {
