@@ -32,7 +32,7 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     size.y = map_tiles.back()->y;
 
     texture_image_floor.loadFromFile("resources/images/floor1.png");
-    texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
+    texture_image_ceil.loadFromFile("resources/images/spruce_planks.png");
     floor_ceil_image.create(1280, 720);
 
     y_vector.reserve(screen_width);
@@ -337,41 +337,49 @@ void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vecto
         {
             floor_vec = floor_vec + 2.f * 256.f * floor_step;
             
-            if (y < y_vector.at(x))
+            // Only render floor and ceiling within view-distance (fade_dist)
+            // and infront of walls
+            if (row_distance > fade_dist || y < y_vector.at(x))
             {
                 continue;
             }
             
-            sf::Vector2f tex_cord_floor { 63*(static_cast<int>(floor_vec.x) % 256) / 256.f,
-                                          63*(static_cast<int>(floor_vec.y) % 256) / 256.f};
-            
-            //Skapa texur för golv och tak ifall inuti view-distance (fade_dist)
-            if (row_distance < fade_dist)
+            // Texture coordinates to get pixel color for ceil and floor render
+            sf::Vector2i tex_cord_floor {(64*(static_cast<int>(floor_vec.x) % 256)) / 256,
+                                         (64*(static_cast<int>(floor_vec.y) % 256)) / 256};
+            // Make sure tex_cord_floor is in range [0,64) (z % 256 can be in range (-256,256))
+            if (tex_cord_floor.x < 0)
             {
-                //Skapa texturen för golvet.
-                pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-
-                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
-                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
-                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
-
-                floor_ceil_image.setPixel(x    , y    , pixel_color);
-                floor_ceil_image.setPixel(x    , y + 1, pixel_color);
-                floor_ceil_image.setPixel(x + 1, y    , pixel_color);
-                floor_ceil_image.setPixel(x + 1, y + 1, pixel_color);
-
-                //Skapa texturen för taket.
-                pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-
-                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
-                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
-                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
-
-                floor_ceil_image.setPixel(x    , screen_height - y - 1, pixel_color);
-                floor_ceil_image.setPixel(x    , screen_height - y - 2, pixel_color);
-                floor_ceil_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
-                floor_ceil_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
+                tex_cord_floor.x += 64;
             }
+            if (tex_cord_floor.y < 0)
+            {
+                tex_cord_floor.y += 64;
+            }
+
+            // Create texture for floor
+            pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+
+            pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
+            pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
+            pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
+
+            floor_ceil_image.setPixel(x    , y    , pixel_color);
+            floor_ceil_image.setPixel(x    , y + 1, pixel_color);
+            floor_ceil_image.setPixel(x + 1, y    , pixel_color);
+            floor_ceil_image.setPixel(x + 1, y + 1, pixel_color);
+
+            // Create texture for ceiling
+            pixel_color = texture_image_ceil.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+
+            pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
+            pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
+            pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
+
+            floor_ceil_image.setPixel(x    , screen_height - y - 1, pixel_color);
+            floor_ceil_image.setPixel(x    , screen_height - y - 2, pixel_color);
+            floor_ceil_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
+            floor_ceil_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
         }
     }
 }

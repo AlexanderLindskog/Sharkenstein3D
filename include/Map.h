@@ -38,7 +38,7 @@ public:
     int wall_height = 256;
     int fade_dist = 15;
     sf::Image texture_image_floor;
-    sf::Image texture_image_ciel;
+    sf::Image texture_image_ceil;
     sf::Texture floor_ceil_text;
     sf::Sprite floor_ceil_sprite;
     sf::Image floor_ceil_image;
