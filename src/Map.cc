@@ -31,11 +31,13 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     size.x = map_tiles.back()->x;
     size.y = map_tiles.back()->y;
 
-    texture_image_floor.loadFromFile("resources/images/spruce_planks.png");
+    texture_image_floor.loadFromFile("resources/images/floor1.png");
     texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
     floor_ceil_image.create(1280, 720);
 
     y_vector.reserve(screen_width);
+
+    wall_render_texture.create(1280, 720);
 }
 
 void Map::build_texture()
@@ -99,11 +101,20 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     floor_ceil_sprite.setTexture(floor_ceil_text);
     window.draw(floor_ceil_sprite);
 
+    wall_render_texture.clear(sf::Color(0,0,0,0));
+
     sf::RenderStates states;
     states.texture = &textures["brick"];
-    window.draw(wall_lines, states);
-    states.texture = &textures["stone_roof"];
-    window.draw(door_lines, states);
+    wall_render_texture.draw(wall_lines, states);
+    //window.draw(wall_lines, states);
+    states.texture = &textures["door"];
+    
+    wall_render_texture.draw(door_lines, states);
+    wall_render_texture.display();
+    wall_sprite.setTexture(wall_render_texture.getTexture());
+    
+    window.draw(wall_sprite);
+    //window.draw(door_lines, states);
     return;
 }
 
@@ -331,11 +342,8 @@ void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vecto
                 continue;
             }
             
-            sf::Vector2i cell { static_cast<int>(std::floor(floor_vec.x / (256))),
-                                static_cast<int>(std::floor(floor_vec.y / (256)))};
-            
-            sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (256.f) - cell.x),
-                                          63*(floor_vec.y / (256.f) - cell.y)};
+            sf::Vector2f tex_cord_floor { 63*(static_cast<int>(floor_vec.x) % 256) / 256.f,
+                                          63*(static_cast<int>(floor_vec.y) % 256) / 256.f};
             
             //Skapa texur för golv och tak ifall inuti view-distance (fade_dist)
             if (row_distance < fade_dist)

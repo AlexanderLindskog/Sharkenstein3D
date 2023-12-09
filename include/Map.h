@@ -51,6 +51,8 @@ public:
 private:
     sf::RenderTexture texture_2D;
     sf::RenderTexture texture_2D_ceiling;
+    sf::RenderTexture wall_render_texture;
+    sf::Sprite wall_sprite;
     
     sf::Vector2i size;
 };

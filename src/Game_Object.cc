@@ -12,22 +12,15 @@ Game_Object::Game_Object(float const x, float const y, Data& game_data, Data_des
   radius{game_data.stats.at(description.data_string).at("radius")},
   expired{false}, game_data{game_data}, data_desc{description}
 {
-    if ( auto iter = game_data.textures.find(description.texture_string); iter != game_data.textures.end() )
-    {
-        set_up_sprite(iter->second);
-    }
-    else
-    {
-        set_up_sprite(game_data.textures["no_texture"]);
-    }
+    sprite_render_texture.create(1280,720);
 }
 
 void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
 {   
-    sprite.setTexture(texture);
-    sprite.setPosition(position_vec);
-    sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
-    sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
+    //sprite.setTexture(texture);
+    //sprite.setPosition(position_vec);
+    //sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
+    //sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
     return;
 }
 
@@ -51,13 +44,16 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
     
     sf::Vector2u texture_size = game_data.textures.at(data_desc.texture_string).getSize();
 
-    
+    bool can_be_seen {false};
+
     for (int sprite_col = -half_sprite_width; sprite_col < half_sprite_width; sprite_col++)
     {   
         float middle_sprite_x {640 + perpendicular_len/straight_len * 640};
 
         if (len_to_wall.at(std::clamp(static_cast<int>(middle_sprite_x + sprite_col), 0, 1279)) > straight_len / 256 && straight_len / 256 < 15)
         {   
+            can_be_seen = true;
+
             sf::Color color {255,255,255};
             color.r *= (1 - straight_len / (15 * 256));
             color.g *= (1 - straight_len / (15 * 256));
@@ -68,11 +64,23 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
             sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, line_bottom), color, sf::Vector2f(texture_x, texture_size.y)));
         }
     }
-    
-    sf::RenderStates states;
-    states.texture = &game_data.textures.at(data_desc.texture_string);
+        
+    if (can_be_seen == true)
+    {
+        sf::RenderStates states;
+        states.texture = &game_data.textures.at(data_desc.texture_string);
 
-    window.draw(sprite_lines, states);
+        sprite_render_texture.clear(sf::Color(0,0,0,0));
+
+        sprite_render_texture.draw(sprite_lines, states);
+        sprite_render_texture.display();
+
+        sprite.setTexture(sprite_render_texture.getTexture());
+        
+        window.draw(sprite);
+    }
+
+
 }
 
 sf::Vector2f Game_Object::get_position()

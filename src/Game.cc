@@ -37,14 +37,14 @@ unsigned const screenh {720};
 
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
-  view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
+  view{sf::Vector2f(screenw/2, screenh/2), sf::Vector2f(screenw, screenh)}, 
   score{}, clock{}
 {   
     load_textures();
     load_stats();
     load_sounds();
 
-    view.zoom(4.f);
+    view.zoom(1.f);
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
@@ -116,7 +116,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
 
     //FPS-counter
-    //std::cout << 1 / t_delta.asSeconds() << std::endl;
+    std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check and handle collisions
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -305,6 +305,7 @@ void Game::render_debug(sf::RenderWindow& window)
 
 void Game::render(sf::RenderWindow& window)
 {   
+    window.setView(view);
     map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
     
     // Loopa över alla game_objects och rita dem som är ok
@@ -349,18 +350,24 @@ void Game::render(sf::RenderWindow& window)
     //game_objects.at(i)->render(window, based_vect, map.len_to_wall);
     //Implementation av minimap.
 
+    
     sf::RectangleShape black_box;
     black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
     black_box.setPosition(sf::Vector2f(1280 * 0.7, 0));
     black_box.setFillColor(sf::Color::Black);
     window.draw(black_box);
+    
 
     view.setCenter(player->get_position());
     view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));
+    view.zoom(4.f);
     window.setView(view);
     
     map.render_map_2D(window);
+    
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
+    view.zoom(0.25f);
+    view.setCenter(screenw / 2, screenh / 2);
     window.setView(window.getDefaultView());
     
     // HUD
@@ -394,11 +401,11 @@ void Game::load_textures()
     add_texture("star", "resources/images/star.png");
     add_texture("grand_star", "resources/images/grand_star.png");
     add_texture("cobble", "resources/images/cobblestone.png");
-    add_texture("brick", "resources/images/bricks.png");
+    add_texture("brick", "resources/images/Wall1.png");
     add_texture("player", "resources/images/shooter.png");
     add_texture("explosion", "resources/images/explosion.png");
-    add_texture("melee", "resources/images/shark.png");
-    add_texture("range", "resources/images/range.png");
+    add_texture("melee", "resources/images/newmelee.png");
+    add_texture("range", "resources/images/newrange.png");
     add_texture("boss", "resources/images/stifler_square.png");
     add_texture("projectile", "resources/images/missile.png");
     add_texture("rocket_launcher", "resources/images/animation.png");
@@ -411,6 +418,8 @@ void Game::load_textures()
     add_texture("stone_roof","resources/images/blackstone.png");
     add_texture("wood_wall", "resources/images/acacia_trapdoor.png");
     add_texture("blomma", "resources/images/tinted_glass.png");
+    add_texture("door", "resources/images/door3d.png");
+    add_texture("floor1", "resources/images/floor1.png");
     add_texture("1", "resources/images/door1.png");
     add_texture("2", "resources/images/door2.png");
     add_texture("3", "resources/images/door3.png");

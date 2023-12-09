@@ -30,6 +30,7 @@ public:
 
 protected:
     sf::Sprite sprite;
+    sf::RenderTexture sprite_render_texture;
     sf::Vector2f position_vec;
     float angle;
     float radius;

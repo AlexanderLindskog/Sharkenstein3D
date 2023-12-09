@@ -11,8 +11,7 @@
 
 Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true}, 
-    window{sf::VideoMode(screenw, screenh), "Hajar ibland oss"},
-    window_debug{sf::VideoMode(screenw, screenh), "Hajar ibland oss, men i 3D"},
+    window{sf::VideoMode(sf::VideoMode::getDesktopMode().width, sf::VideoMode::getDesktopMode().height), "Hajar ibland oss", sf::Style::Fullscreen},
     states{},
     clock{},
     music{}
@@ -59,16 +58,7 @@ void Program::start()
         active_state->render(window);
 
         window.display();
-
         
-        if (std::shared_ptr<Game> game_debug = std::dynamic_pointer_cast<Game>(active_state))
-        {
-            window_debug.clear();
-            game_debug->render_debug(window_debug);
-            window_debug.display();
-        }
-        
-
         // delen som ger nästa state
         active_state->get_next_state(states);
     }
