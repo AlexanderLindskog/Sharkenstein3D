@@ -35,9 +35,9 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
     float straight_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
     float perpendicular_len {static_cast<float>(1/std::sqrt(2)*(-based_vect.x + based_vect.y))};
     
-    float sprite_height {(1280 / 2) * game_data.stats.at(data_desc.data_string).at("sprite_height") / straight_len};
-    float half_sprite_width {(1280 / 4) * game_data.stats.at(data_desc.data_string).at("sprite_width") / straight_len};
-    float float_point {2 * game_data.stats.at(data_desc.data_string).at("float_point") / straight_len * 256};
+    float sprite_height {(1280 / 2) * instance_stats.at("sprite_height") / straight_len};
+    float half_sprite_width {(1280 / 4) * instance_stats.at("sprite_width") / straight_len};
+    float float_point {2 * instance_stats.at("float_point") / straight_len * 256};
 
     float line_height {static_cast<float>((1280 / 2) / straight_len * 256)};
     float middle_screen_y {static_cast<float>(0.5 * 720)};

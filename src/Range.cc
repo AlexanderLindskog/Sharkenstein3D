@@ -39,7 +39,7 @@ void Range::use_weapon(Game_Object_Vector & object_vector)
     {
         return;
     }
-    weapon_cooldown = game_data.stats.at(get_type_name()).at("weapon_time");
+    weapon_cooldown = instance_stats.at("weapon_time");
 
     sf::Vector2f offset {};
     offset.x = 2 * radius * cos(angle * M_PI / 180);

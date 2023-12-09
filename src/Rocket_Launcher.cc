@@ -9,7 +9,7 @@
 #include <iostream>
 
 Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
-: Weapon{init_player, game_data, description}, uvRect{}, switch_time {game_data.stats.at(description.data_string).at("weapon_time")/3}
+: Weapon{init_player, game_data, description}, uvRect{}, switch_time {instance_stats.at("weapon_time")/3}
 {
     //Antimation
     sf::Texture const& texture {game_data.textures.at(description.texture_string)};
@@ -43,7 +43,7 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
         projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
         game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, Data_desc {"projectile", "projectile"}, angle));
         
-        weapon_time = game_data.stats.at(data_desc.data_string).at("weapon_time");
+        weapon_time = instance_stats.at("weapon_time");
     }
 
     //Animation

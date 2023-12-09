@@ -16,7 +16,7 @@
 Enemy::Enemy(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta,
              std::shared_ptr<Player> const& p_ptr, Map& map)
 : Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map}, player_last_seen_at{position_vec},
-         weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
+         weapon_cooldown{instance_stats.at("weapon_time")}
 {}
 
 void Enemy::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)

@@ -22,7 +22,7 @@
 
 Player::Player(float const x, float const y, Data const& game_data, Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
-  angular_velocity{game_data.stats.at(description.data_string).at("angular_velocity")},
+  angular_velocity{instance_stats.at("angular_velocity")},
   weapon{}, next_movement{}, won_game{false}, map{map}, font {}
 {
     if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
@@ -59,7 +59,7 @@ void Player::handle_collision(Game_Object* game_object, Game_Object_Vector & obj
     if((dynamic_cast<Enemy*>(game_object) || dynamic_cast<Projectile*>(game_object)) && invincibility_frame <= 0)
     {
         hp -= 1;
-        invincibility_frame = game_data.stats.at("player").at("invincibility");
+        invincibility_frame = instance_stats.at("invincibility");
     } 
     if (dynamic_cast<Star*>(game_object))
     {
@@ -220,7 +220,7 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
         rectangle.setSize(sf::Vector2f(1280, 720));
         rectangle.setPosition(0, 0);
         rectangle.setFillColor(sf::Color{255,0,0,
-                                         invincibility_frame/game_data.stats.at("player").at("invincibility")*255.f});
+                                         invincibility_frame/instance_stats.at("invincibility")*255.f});
         window.draw(rectangle);
     }
 

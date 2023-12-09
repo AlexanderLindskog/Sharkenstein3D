@@ -324,8 +324,8 @@ void Game::render(sf::RenderWindow& window)
 
         float straight_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
         
-        based_vect.x += game_data.stats.at(iterator->get_data_string()).at("radius");
-        based_vect.y += game_data.stats.at(iterator->get_data_string()).at("radius");
+        based_vect.x += iterator->get_radius();
+        based_vect.y += iterator->get_radius();
 
         if (based_vect.x > 0 && based_vect.y > 0)
         {

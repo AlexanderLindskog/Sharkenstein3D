@@ -6,7 +6,7 @@
 #include "Data.h"
 
 Explosion::Explosion(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
-: Static{x, y, game_data, description, theta}, time_alive{game_data.stats.at(description.data_string).at("invincibility")}, explosion_sound{}
+: Static{x, y, game_data, description, theta}, time_alive{instance_stats.at("invincibility")}, explosion_sound{}
 {
     explosion_sound.setBuffer(game_data.sounds.at("explosion"));
     explosion_sound.play();

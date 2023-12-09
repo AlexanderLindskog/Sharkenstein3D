@@ -9,7 +9,7 @@
 Weapon::Weapon(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
 : Dynamic{init_player->get_position().x, init_player->get_position().y,
   game_data, description, init_player->get_angle()}, player_ptr{init_player},
-  weapon_time{game_data.stats.at(description.data_string).at("weapon_time")}
+  weapon_time{instance_stats.at("weapon_time")}
 {
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     if (!player)
@@ -29,8 +29,8 @@ void Weapon::render(sf::RenderWindow &, sf::Vector2f, std::vector<float>)
 
 void Weapon::render_hud(sf::RenderWindow& window)
 {
-    float scale_width {game_data.stats.at(data_desc.data_string).at("sprite_width")};
-    float scale_height {game_data.stats.at(data_desc.data_string).at("sprite_height")};
+    float scale_width {instance_stats.at("sprite_width")};
+    float scale_height {instance_stats.at("sprite_height")};
 
     sf::Vector2u window_size = window.getSize();
     sf::Vector2f texture_size {sprite.getTexture()->getSize()};
