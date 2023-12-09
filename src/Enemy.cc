@@ -13,13 +13,13 @@
 #include <limits>
 #include <math.h>
 
-Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta,
+Enemy::Enemy(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta,
              std::shared_ptr<Player> const& p_ptr, Map& map)
 : Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map}, player_last_seen_at{position_vec},
          weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
 {}
 
-void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
+void Enemy::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {
     
     if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object))
@@ -47,7 +47,7 @@ void Enemy::set_angle(sf::Vector2f const& vec)
     }
 }
 
-void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Enemy::search(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     
     std::shared_ptr<Player> player = player_ptr.lock();
@@ -180,7 +180,7 @@ float Enemy::len(sf::Vector2f const vect)
     return std::sqrt(vect.x*vect.x + vect.y * vect.y);
 }
 
-void Enemy::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
+void Enemy::get_next_movement(sf::Time const& t_delta, Game_Object_Vector & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, bool)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;

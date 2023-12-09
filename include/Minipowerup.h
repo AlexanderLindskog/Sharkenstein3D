@@ -7,7 +7,7 @@
 class Minipowerup : public Power_Up
 {
 public:
-    Minipowerup(float const, float const, Data&, Data_desc const&, float const&);
+    Minipowerup(float const, float const, Data const&, Data_desc const&, float const&);
     ~Minipowerup() = default;
 
     virtual std::string get_type_name() override;

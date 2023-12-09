@@ -6,12 +6,12 @@
 #include <iostream>
 #include <memory>
 
-Star::Star(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
+Star::Star(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
 : Static{x, y, game_data, description, theta}
 {   
 }
 
-void Star::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Star::handle_collision(Game_Object* game_object, Game_Object_Vector & object_vector)
 {
     if (dynamic_cast<Player*>(game_object))
     {

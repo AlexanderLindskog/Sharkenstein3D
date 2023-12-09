@@ -10,17 +10,17 @@
 #include "Range.h"
 #include "Data.h"
 
-Projectile::Projectile(float const x, float const y, Data& game_data, Data_desc const& description, float const& angle)
+Projectile::Projectile(float const x, float const y, Data const& game_data, Data_desc const& description, float const& angle)
 : Dynamic(x, y, game_data, description, angle)
 {}
 
-void Projectile::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Projectile::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     position_vec.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
     position_vec.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
 }
 
-void Projectile::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Projectile::handle_collision(Game_Object* game_object, Game_Object_Vector & object_vector)
 {
     if(dynamic_cast<Enemy*>(game_object) || dynamic_cast<Player*>(game_object))
     {
@@ -29,7 +29,7 @@ void Projectile::handle_collision(Game_Object* game_object, std::vector<std::sha
     }
 }
 
-void Projectile::map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Projectile::map_collision(Map& map, Game_Object_Vector & object_vector)
 {   
     if( map.has_collided(get_position().x, get_position().y, get_radius() ) == true)
     {   

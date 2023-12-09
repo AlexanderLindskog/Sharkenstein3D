@@ -7,10 +7,11 @@
 #include <iostream>
 #include <memory>
 
-Game_Object::Game_Object(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
-: sprite{}, position_vec{sf::Vector2f(x,y)}, angle{theta},
-  radius{game_data.stats.at(description.data_string).at("radius")},
-  expired{false}, game_data{game_data}, data_desc{description}
+Game_Object::Game_Object(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
+: data_desc{description}, game_data{game_data}, instance_stats{game_data.stats.at(data_desc.data_string)},
+  sprite{}, position_vec{sf::Vector2f(x,y)}, angle{theta},
+  radius{instance_stats.at("radius")},
+  expired{false}
 {
     sprite_render_texture.create(1280,720);
 }
@@ -24,7 +25,7 @@ void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
     return;
 }
 
-void Game_Object::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
+void Game_Object::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {}
 
 void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vector<float> len_to_wall)
@@ -109,7 +110,7 @@ bool Game_Object::is_expired() const
     return expired;
 }
 
-void Game_Object::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & game_objects)
+void Game_Object::map_collision(Map& map,Game_Object_Vector & game_objects)
 {
     return;
 }

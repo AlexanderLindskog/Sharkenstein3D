@@ -11,11 +11,11 @@
 class Minigun : public Weapon
 {
 public:
-    Minigun(std::shared_ptr<Game_Object> const&, Data&, Data_desc const&);
+    Minigun(std::shared_ptr<Game_Object> const&, Data const&, Data_desc const&);
     ~Minigun() = default;
 
     void update(sf::Time const&,
-                std::vector<std::shared_ptr<Game_Object>>&) override;
+                Game_Object_Vector&) override;
     virtual std::string get_type_name() override;
     void animate(sf::Time const&);
 private:

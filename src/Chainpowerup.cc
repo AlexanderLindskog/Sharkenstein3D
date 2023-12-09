@@ -3,7 +3,7 @@
 #include <string>
 #include "Data.h"
 
-Chainpowerup::Chainpowerup(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
+Chainpowerup::Chainpowerup(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
 : Power_Up{x, y, game_data, description, theta}
 {}
 

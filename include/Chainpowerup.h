@@ -7,7 +7,7 @@
 class Chainpowerup : public Power_Up
 {
 public:
-    Chainpowerup(float const, float const, Data&, Data_desc const&, float const&);
+    Chainpowerup(float const, float const, Data const&, Data_desc const&, float const&);
     ~Chainpowerup() = default;
 
     virtual std::string get_type_name() override;

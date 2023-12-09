@@ -113,7 +113,7 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
-    std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
+    Game_Object_Vector new_game_objects {};
 
     //FPS-counter
     std::cout << 1 / t_delta.asSeconds() << std::endl;

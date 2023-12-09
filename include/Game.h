@@ -35,7 +35,7 @@ private:
     Data game_data;
     Map map;
     std::shared_ptr<Player> player;
-    std::vector<std::shared_ptr<Game_Object>> game_objects;
+    Game_Object_Vector game_objects;
     sf::View view;
     int score;
     sf::Clock clock;

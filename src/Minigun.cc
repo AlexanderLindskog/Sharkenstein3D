@@ -8,17 +8,17 @@
 #include "Data.h"
 #include <iostream>
 
-Minigun::Minigun(std::shared_ptr<Game_Object> const& init_player, Data& game_data, Data_desc const& description)
+Minigun::Minigun(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
 : Weapon{init_player, game_data, description}, ammo{500}, uvRect{}, blink{1}
 {
     //Antimation
-    sf::Texture& texture {game_data.textures.at(description.texture_string)};
+    sf::Texture const& texture {game_data.textures.at(description.texture_string)};
     uvRect.width = texture.getSize().x;
     uvRect.height = texture.getSize().y / 2;
 }
 
 void Minigun::update(sf::Time const& t_delta,
-                     std::vector<std::shared_ptr<Game_Object>>& game_objects)
+                     Game_Object_Vector& game_objects)
 {
     std::shared_ptr<Game_Object> player = player_ptr.lock();
 

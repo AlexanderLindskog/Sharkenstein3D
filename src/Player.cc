@@ -20,7 +20,7 @@
 #include "Minigun.h"
 #include "Minipowerup.h"
 
-Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map& map)
+Player::Player(float const x, float const y, Data const& game_data, Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
   angular_velocity{game_data.stats.at(description.data_string).at("angular_velocity")},
   weapon{}, next_movement{}, won_game{false}, map{map}, font {}
@@ -32,7 +32,7 @@ Player::Player(float const x, float const y, Data& game_data, Data_desc const& d
     }
 }
 
-void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
+void Player::init_weapon(Game_Object_Vector& game_objects)
 {
     std::shared_ptr<Game_Object> player_shared = shared_from_this();
     
@@ -54,7 +54,7 @@ int Player::get_stars_left()
     return stars_left;
 }
 
-void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Player::handle_collision(Game_Object* game_object, Game_Object_Vector & object_vector)
 {
     if((dynamic_cast<Enemy*>(game_object) || dynamic_cast<Projectile*>(game_object)) && invincibility_frame <= 0)
     {
@@ -90,7 +90,7 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
     }
 }
 
-void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Player::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     // Rotation
     float rotation_multiplier {1};
@@ -133,7 +133,7 @@ void Player::set_position(float const x, float const y)
     position_vec.y = y;
 }
 
-void Player::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & game_objects)
+void Player::map_collision(Map& map,Game_Object_Vector & game_objects)
 {   
     
     if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)
@@ -158,22 +158,22 @@ void Player::get_next_movement(sf::Time const& t_delta)
 {
     next_movement.x = 0.f;
     next_movement.y = 0.f;
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))//W
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
         next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))//D
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
         next_movement.x += cos(2 * M_PI * angle / 360 + M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 + M_PI_2);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))//A
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
     {
         next_movement.x += cos(2 * M_PI * angle / 360  + M_PI);
         next_movement.y += sin(2 * M_PI * angle / 360  + M_PI);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))//D
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
         next_movement.x += cos(2 * M_PI * angle / 360);
         next_movement.y += sin(2 * M_PI * angle / 360);
