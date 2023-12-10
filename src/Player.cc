@@ -76,16 +76,10 @@ void Player::handle_collision(Game_Object* game_object, Game_Object_Vector & obj
             won_game = true;
         }
     }
-    if (dynamic_cast<Chainpowerup*>(game_object))
+    if (Power_Up* power_up = dynamic_cast<Power_Up*>(game_object))
     {
         weapon->set_expired();
-        weapon = std::make_shared<Chainsaw>(shared_from_this(), game_data, Data_desc {"chainsaw", "chainsaw"});
-        object_vector.push_back(weapon);
-    }
-    if (dynamic_cast<Minipowerup*>(game_object))
-    {
-        weapon->set_expired();
-        weapon = std::make_shared<Minigun>(shared_from_this(), game_data, Data_desc {"minigun", "minigun"});
+        weapon = power_up->get_weapon(shared_from_this());
         object_vector.push_back(weapon);
     }
 }

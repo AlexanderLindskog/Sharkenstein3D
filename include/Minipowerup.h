@@ -11,6 +11,7 @@ public:
     ~Minipowerup() = default;
 
     virtual std::string get_type_name() override;
+    std::shared_ptr<Weapon> get_weapon(std::shared_ptr<Game_Object> const&) override;
 protected:
 
 };

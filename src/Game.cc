@@ -30,6 +30,7 @@
 #include "Game_Over.h"
 #include "Hud.h"
 #include "Minipowerup.h"
+#include "Shotgunpowerup.h"
 
 
 unsigned const screenw {1280};
@@ -91,6 +92,10 @@ Game::Game()
             break;
         case 'm': // Minipoweup
             game_objects.push_back(std::make_shared<Minipowerup>(current_x, current_y, game_data, Data_desc {"minipowerup", "minipowerup"}, 0));
+            map_tile -> description = ' ';
+            break;
+        case 's': // Shotgunpowerup
+            game_objects.push_back(std::make_shared<Shotgunpowerup>(current_x, current_y, game_data, Data_desc {"shotgunpowerup", "shotgunpowerup"}, 0));
             map_tile -> description = ' ';
             break;
         default:
@@ -413,6 +418,8 @@ void Game::load_textures()
     add_texture("chainpowerup", "resources/images/chainpowerup.png");
     add_texture("minigun", "resources/images/minigun2.png");
     add_texture("minipowerup", "resources/images/minipowerup.png");
+    add_texture("shotgun", "resources/images/shotgun.png");
+    add_texture("shotgunpowerup", "resources/images/shotgunpowerup.png");
     add_texture("no_texture", "resources/images/no_texture.png");
     add_texture("wood_floor","resources/images/spruce_planks.png");
     add_texture("stone_roof","resources/images/blackstone.png");
