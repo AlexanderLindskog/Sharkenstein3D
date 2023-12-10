@@ -10,7 +10,8 @@
 #include "Range.h"
 #include "Data.h"
 
-Bullet::Bullet(float const x, float const y, Data& game_data, Data_desc const& description, float const& angle)
+
+Bullet::Bullet(float const x, float const y, Data const& game_data, Data_desc const& description, float const& angle)
 : Dynamic(x, y, game_data, description, angle)
 {}
 
