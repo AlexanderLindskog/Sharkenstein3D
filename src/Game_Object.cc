@@ -9,7 +9,7 @@
 
 Game_Object::Game_Object(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
 : data_desc{description}, game_data{game_data}, instance_stats{game_data.stats.at(data_desc.data_string)},
-  sprite{}, position_vec{sf::Vector2f(x,y)}, angle{theta},
+  sprite{}, sprite_render_texture{}, position_vec{sf::Vector2f(x,y)}, angle{theta},
   radius{instance_stats.at("radius")},
   expired{false}
 {

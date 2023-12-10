@@ -25,11 +25,7 @@ protected:
     std::weak_ptr<Player> player_ptr;
     Map& map;
     float weapon_cooldown;
-    std::vector<sf::Vector2f> ray_dir {};
-    std::vector<float> distance_wall {};
-    sf::Vector2f plane_vec {};
-    sf::Vector2f player_last_seen_at{};
-    std::vector<float> distance_vec {};
+    sf::Vector2f player_last_seen_at;
     float len(sf::Vector2f const);
 };
 

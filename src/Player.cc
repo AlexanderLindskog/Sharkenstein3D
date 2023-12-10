@@ -214,13 +214,13 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     weapon->render_hud(window);
 
     // Give screen red hue when player takes damage
-    if(invincibility_frame>0)
+    if(invincibility_frame > 0)
     {
         sf::RectangleShape rectangle;
         rectangle.setSize(sf::Vector2f(1280, 720));
         rectangle.setPosition(0, 0);
         rectangle.setFillColor(sf::Color{255,0,0,
-                                         invincibility_frame/instance_stats.at("invincibility")*255.f});
+                                         sf::Uint8(invincibility_frame/instance_stats.at("invincibility")*255.f)});
         window.draw(rectangle);
     }
 
