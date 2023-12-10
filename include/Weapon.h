@@ -12,7 +12,7 @@
 class Weapon : public Dynamic
 {
 public:
-    Weapon(std::shared_ptr<Game_Object> const&, Data&, Data_desc const&);
+    Weapon(std::shared_ptr<Game_Object> const&, Data const&, Data_desc const&);
     virtual ~Weapon() = default;
     virtual void set_expired();
     void render(sf::RenderWindow &, sf::Vector2f, std::vector<float>) override;

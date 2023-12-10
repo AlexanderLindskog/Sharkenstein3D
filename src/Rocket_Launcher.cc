@@ -8,24 +8,24 @@
 #include "Data.h"
 #include <iostream>
 
-Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, Data& game_data, Data_desc const& description)
-: Weapon{init_player, game_data, description}, uvRect{}, switch_time {game_data.stats.at(description.data_string).at("weapon_time")/3}
+Rocket_Launcher::Rocket_Launcher(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
+: Weapon{init_player, game_data, description}, uvRect{}, switch_time {instance_stats.at("weapon_time")/3}
 {
     //Antimation
-    sf::Texture& texture {game_data.textures.at(description.texture_string)};
+    sf::Texture const& texture {game_data.textures.at(description.texture_string)};
     uvRect.width = texture.getSize().x / 3;
     uvRect.height = texture.getSize().y / 2;
     weapon_time = switch_time*2;
 }
 
 void Rocket_Launcher::update(sf::Time const& t_delta,
-                     std::vector<std::shared_ptr<Game_Object>>& game_objects)
+                     Game_Object_Vector& game_objects)
 {
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     // Update position
     sf::Vector2f offset {};
-    offset.x = radius * cos(player->get_angle() * M_PI / 180 + M_PI / 2);
-    offset.y = radius * sin(player->get_angle() * M_PI / 180 + M_PI / 2); 
+    offset.x = radius * cos(player->get_angle() * M_PI / 180);
+    offset.y = radius * sin(player->get_angle() * M_PI / 180); 
     position_vec = player->get_position() + offset;
 
     // Angle
@@ -43,7 +43,7 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
         projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
         game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, Data_desc {"projectile", "projectile"}, angle));
         
-        weapon_time = game_data.stats.at(data_desc.data_string).at("weapon_time");
+        weapon_time = instance_stats.at("weapon_time");
     }
 
     //Animation

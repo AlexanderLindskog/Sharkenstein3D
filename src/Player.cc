@@ -6,7 +6,6 @@
 #include <sstream>
 #include <cmath>
 #include <vector>
-#include <typeinfo>
 #include <memory>
 #include "Map.h"
 #include "Melee.h"
@@ -23,9 +22,9 @@
 #include "Minigun.h"
 #include "Minipowerup.h"
 
-Player::Player(float const x, float const y, Data& game_data, Data_desc const& description, float const theta, Map& map)
+Player::Player(float const x, float const y, Data const& game_data, Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
-  angular_velocity{game_data.stats.at(description.data_string).at("angular_velocity")},
+  angular_velocity{instance_stats.at("angular_velocity")},
   weapon{}, next_movement{}, won_game{false}, map{map}, font {}, damage_sound {}
 {
     if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
@@ -35,7 +34,7 @@ Player::Player(float const x, float const y, Data& game_data, Data_desc const& d
     }
 }
 
-void Player::init_weapon(std::vector<std::shared_ptr<Game_Object>>& game_objects)
+void Player::init_weapon(Game_Object_Vector& game_objects)
 {
     std::shared_ptr<Game_Object> player_shared = shared_from_this();
     
@@ -57,16 +56,17 @@ int Player::get_stars_left()
     return stars_left;
 }
 
-void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Player::handle_collision(Game_Object* game_object, Game_Object_Vector & object_vector)
 {
-    if((typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Boss) || typeid(*game_object) == typeid(Projectile)) && invincibility_frame <= 0)
+    if((dynamic_cast<Enemy*>(game_object) || dynamic_cast<Projectile*>(game_object)) && invincibility_frame <= 0)
     {
         hp -= 1;
         invincibility_frame = 1;
         damage_sound.setBuffer(game_data.sounds.at("damage"));
         damage_sound.play();
+        invincibility_frame = instance_stats.at("invincibility");
     } 
-    if (typeid(*game_object) == typeid(Star))
+    if (dynamic_cast<Star*>(game_object))
     {
         if (stars_left == 1)
         {
@@ -81,30 +81,30 @@ void Player::handle_collision(Game_Object* game_object, std::vector<std::shared_
             won_game = true;
         }
     }
-    if (typeid(*game_object) == typeid(Chainpowerup))
+    if (Power_Up* power_up = dynamic_cast<Power_Up*>(game_object))
     {
         weapon->set_expired();
-        weapon = std::make_shared<Chainsaw>(shared_from_this(), game_data, Data_desc {"chainsaw", "chainsaw"});
-        object_vector.push_back(weapon);
-    }
-    if (typeid(*game_object) == typeid(Minipowerup))
-    {
-        weapon->set_expired();
-        weapon = std::make_shared<Minigun>(shared_from_this(), game_data, Data_desc {"minigun", "minigun"});
+        weapon = power_up->get_weapon(shared_from_this());
         object_vector.push_back(weapon);
     }
 }
 
-void Player::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Player::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     // Rotation
+    float rotation_multiplier {1};
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
+    {
+        //För att kunna rotera långsammare
+        rotation_multiplier = 0.5f;
+    }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
     {
-        angle -= angular_velocity * t_delta.asSeconds();
+        angle -= angular_velocity * rotation_multiplier * t_delta.asSeconds();
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
     {
-        angle += angular_velocity * t_delta.asSeconds();
+        angle += angular_velocity * rotation_multiplier * t_delta.asSeconds();
     }
 
     // Movement
@@ -132,7 +132,7 @@ void Player::set_position(float const x, float const y)
     position_vec.y = y;
 }
 
-void Player::map_collision(Map& map,std::vector<std::shared_ptr<Game_Object>> & game_objects)
+void Player::map_collision(Map& map,Game_Object_Vector & game_objects)
 {   
     
     if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)
@@ -157,22 +157,22 @@ void Player::get_next_movement(sf::Time const& t_delta)
 {
     next_movement.x = 0.f;
     next_movement.y = 0.f;
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))//W
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
         next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))//D
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
         next_movement.x += cos(2 * M_PI * angle / 360 + M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 + M_PI_2);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))//A
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
     {
         next_movement.x += cos(2 * M_PI * angle / 360  + M_PI);
         next_movement.y += sin(2 * M_PI * angle / 360  + M_PI);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))//D
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
         next_movement.x += cos(2 * M_PI * angle / 360);
         next_movement.y += sin(2 * M_PI * angle / 360);
@@ -209,8 +209,21 @@ bool Player::is_dead() const
 
 void Player::render_hud(sf::RenderWindow& window, int score, int time)
 {
+    // Render the weapon sprite 
     weapon->render_hud(window);
 
+    // Give screen red hue when player takes damage
+    if(invincibility_frame > 0)
+    {
+        sf::RectangleShape rectangle;
+        rectangle.setSize(sf::Vector2f(1280, 720));
+        rectangle.setPosition(0, 0);
+        rectangle.setFillColor(sf::Color{255,0,0,
+                                         sf::Uint8(invincibility_frame/instance_stats.at("invincibility")*255.f)});
+        window.draw(rectangle);
+    }
+
+    // Render the text part of the HUD
     sf::Vector2u window_size = window.getSize();
     /*
     sf::RectangleShape rectangle(sf::Vector2f(0.8*window_size.x, 0.2*window_size.y));
@@ -283,8 +296,9 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     ss << "Time: " << minutes_string << ":" << seconds_string << ":" << milliseconds_string;
     text.setString(ss.str());
     text.setCharacterSize(window_size.x/ 20);
-    text.setPosition(0.7*window_size.x, 0);
+    text.setPosition(0.7*window_size.x, 0.3*window_size.y);
     window.draw(text);
+
 }
 
 int Player::get_hp()

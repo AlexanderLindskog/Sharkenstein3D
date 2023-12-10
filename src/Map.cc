@@ -9,7 +9,7 @@
 #include "Data.h"
 
 Map::Map(std::map<std::string,sf::Texture>& textures)
-: map_tiles{}, textures{textures}, col_nr{}, row_nr{}, lines{sf::Lines, 1280*2}, sprite{}, texture_2D{}, size{}
+: map_tiles{}, textures{textures}, col_nr{}, row_nr{}, wall_lines{sf::Lines, 1280*2}, door_lines{sf::Lines, 1280*2}, sprite{}, texture_2D{}, size{}
 {
     std::fstream map_file {};
     std::string line {};
@@ -31,11 +31,13 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     size.x = map_tiles.back()->x;
     size.y = map_tiles.back()->y;
 
-    texture_image_floor.loadFromFile("resources/images/spruce_planks.png");
-    texture_image_ciel.loadFromFile("resources/images/spruce_planks.png");
+    texture_image_floor.loadFromFile("resources/images/floor1.png");
+    texture_image_ceil.loadFromFile("resources/images/spruce_planks.png");
     floor_ceil_image.create(1280, 720);
 
     y_vector.reserve(screen_width);
+
+    wall_render_texture.create(1280, 720);
 }
 
 void Map::build_texture()
@@ -99,9 +101,20 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     floor_ceil_sprite.setTexture(floor_ceil_text);
     window.draw(floor_ceil_sprite);
 
+    wall_render_texture.clear(sf::Color(0,0,0,0));
+
     sf::RenderStates states;
     states.texture = &textures["brick"];
-    window.draw(lines,states);
+    wall_render_texture.draw(wall_lines, states);
+    //window.draw(wall_lines, states);
+    states.texture = &textures["door"];
+    
+    wall_render_texture.draw(door_lines, states);
+    wall_render_texture.display();
+    wall_sprite.setTexture(wall_render_texture.getTexture());
+    
+    window.draw(wall_sprite);
+    //window.draw(door_lines, states);
     return;
 }
 
@@ -136,7 +149,8 @@ float Map::scalar_prod(sf::Vector2f const vect1, sf::Vector2f const vect2)
 void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &direction_vec, sf::Vector2f &plane_vec)
 {   
     y_vector.clear();
-    lines.clear();
+    wall_lines.clear();
+    door_lines.clear();
     len_to_wall.clear(); 
     
     // Lista med alla linjer som ska ritas ut
@@ -189,7 +203,7 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
         float distance_wall {};
 
         int side {};
-        int tile_texture{};
+        std::string tile_texture{};
         while(1)
         {
             if(side_dist_x < side_dist_y)
@@ -204,9 +218,14 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                 map_y += step_y;
                 side = 1;
             }
-            if (map_tiles.at(map_x + col_nr * map_y)->description != ' ')
+            if (map_tiles.at(map_x + col_nr * map_y)->description == 'W')
             {
-                tile_texture = 1;
+                tile_texture = "wall";
+                break;
+            }
+            else if (map_tiles.at(map_x + col_nr * map_y)->description != ' ')
+            {
+                tile_texture = "door";
                 break;
             }
             
@@ -236,8 +255,10 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                 color.b = 200 * (1 - distance_wall / fade_dist);
             }
         }
+        
         draw_start = drawstart(distance_wall);
         draw_end = drawend(distance_wall);
+        
         len_to_wall.push_back(distance_wall);
         len_to_wall.push_back(distance_wall);
 
@@ -266,15 +287,28 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
             tex_x = 64 - tex_x - 1;            
         }
 
-        // Väggar
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
-                     color,sf::Vector2f(tex_x,0.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x, draw_end+2),
-                     color,sf::Vector2f(tex_x,64.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
-                     color,sf::Vector2f(tex_x,0.f)));
-        lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end+2),
-                     color,sf::Vector2f(tex_x,64.f))); 
+        if (tile_texture == "door") // Dörrar
+        {
+            door_lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            door_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
+                        color,sf::Vector2f(tex_x,64.f)));
+            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
+                        color,sf::Vector2f(tex_x,64.f))); 
+        }
+        else // Väggar
+        {
+            wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
+                        color,sf::Vector2f(tex_x,64.f)));
+            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
+                        color,sf::Vector2f(tex_x,0.f)));
+            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
+                        color,sf::Vector2f(tex_x,64.f))); 
+        }
     }
     return;
 }
@@ -303,44 +337,49 @@ void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vecto
         {
             floor_vec = floor_vec + 2.f * 256.f * floor_step;
             
-            if (y < y_vector.at(x))
+            // Only render floor and ceiling within view-distance (fade_dist)
+            // and infront of walls
+            if (row_distance > fade_dist || y < y_vector.at(x))
             {
                 continue;
             }
             
-            sf::Vector2i cell { static_cast<int>(std::floor(floor_vec.x / (256))),
-                                static_cast<int>(std::floor(floor_vec.y / (256)))};
-            
-            sf::Vector2f tex_cord_floor { 63*(floor_vec.x / (256.f) - cell.x),
-                                          63*(floor_vec.y / (256.f) - cell.y)};
-            
-            //Skapa texur för golv och tak ifall inuti view-distance (fade_dist)
-            if (row_distance < fade_dist)
+            // Texture coordinates to get pixel color for ceil and floor render
+            sf::Vector2i tex_cord_floor {(64*(static_cast<int>(floor_vec.x) % 256)) / 256,
+                                         (64*(static_cast<int>(floor_vec.y) % 256)) / 256};
+            // Make sure tex_cord_floor is in range [0,64) (z % 256 can be in range (-256,256))
+            if (tex_cord_floor.x < 0)
             {
-                //Skapa texturen för golvet.
-                pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-
-                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
-                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
-                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
-
-                floor_ceil_image.setPixel(x    , y    , pixel_color);
-                floor_ceil_image.setPixel(x    , y + 1, pixel_color);
-                floor_ceil_image.setPixel(x + 1, y    , pixel_color);
-                floor_ceil_image.setPixel(x + 1, y + 1, pixel_color);
-
-                //Skapa texturen för taket.
-                pixel_color = texture_image_ciel.getPixel(tex_cord_floor.x, tex_cord_floor.y);
-
-                pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
-                pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
-                pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
-
-                floor_ceil_image.setPixel(x    , screen_height - y - 1, pixel_color);
-                floor_ceil_image.setPixel(x    , screen_height - y - 2, pixel_color);
-                floor_ceil_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
-                floor_ceil_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
+                tex_cord_floor.x += 64;
             }
+            if (tex_cord_floor.y < 0)
+            {
+                tex_cord_floor.y += 64;
+            }
+
+            // Create texture for floor
+            pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+
+            pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
+            pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
+            pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
+
+            floor_ceil_image.setPixel(x    , y    , pixel_color);
+            floor_ceil_image.setPixel(x    , y + 1, pixel_color);
+            floor_ceil_image.setPixel(x + 1, y    , pixel_color);
+            floor_ceil_image.setPixel(x + 1, y + 1, pixel_color);
+
+            // Create texture for ceiling
+            pixel_color = texture_image_ceil.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+
+            pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
+            pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
+            pixel_color.b = pixel_color.b * (1 - row_distance / (fade_dist * 1));
+
+            floor_ceil_image.setPixel(x    , screen_height - y - 1, pixel_color);
+            floor_ceil_image.setPixel(x    , screen_height - y - 2, pixel_color);
+            floor_ceil_image.setPixel(x + 1, screen_height - y - 1, pixel_color);
+            floor_ceil_image.setPixel(x + 1, screen_height - y - 2, pixel_color);
         }
     }
 }

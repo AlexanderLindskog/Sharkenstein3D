@@ -10,7 +10,7 @@
 class Dynamic : public Game_Object
 {
 public:
-    Dynamic(float const, float const, Data&, Data_desc const&, float const& = 0);
+    Dynamic(float const, float const, Data const&, Data_desc const&, float const& = 0);
     virtual ~Dynamic() = default;
 
 protected:

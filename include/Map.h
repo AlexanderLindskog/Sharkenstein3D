@@ -38,18 +38,21 @@ public:
     int wall_height = 256;
     int fade_dist = 15;
     sf::Image texture_image_floor;
-    sf::Image texture_image_ciel;
+    sf::Image texture_image_ceil;
     sf::Texture floor_ceil_text;
     sf::Sprite floor_ceil_sprite;
     sf::Image floor_ceil_image;
     sf::Color pixel_color;
-    sf::VertexArray lines;
+    sf::VertexArray wall_lines;
+    sf::VertexArray door_lines;
     std::vector<float> len_to_wall;
     sf::Sprite sprite;
 
 private:
     sf::RenderTexture texture_2D;
     sf::RenderTexture texture_2D_ceiling;
+    sf::RenderTexture wall_render_texture;
+    sf::Sprite wall_sprite;
     
     sf::Vector2i size;
 };

@@ -2,7 +2,6 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 #include <iostream>
-#include <typeinfo>
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -30,8 +29,8 @@
 #include "Data.h"
 #include "Game_Over.h"
 #include "Hud.h"
-#include <typeinfo>
 #include "Minipowerup.h"
+#include "Shotgunpowerup.h"
 
 
 unsigned const screenw {1280};
@@ -39,14 +38,14 @@ unsigned const screenh {720};
 
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
-  view{sf::Vector2f(100.f,100.f),sf::Vector2f(screenw,screenh)}, 
+  view{sf::Vector2f(screenw/2, screenh/2), sf::Vector2f(screenw, screenh)}, 
   score{}, clock{}
 {   
     load_textures();
     load_stats();
     load_sounds();
 
-    view.zoom(4.f);
+    view.zoom(1.f);
 
     // en ruta 64*4 = 256
     //Skapar en spelare, sätter position senare
@@ -95,6 +94,10 @@ Game::Game()
             game_objects.push_back(std::make_shared<Minipowerup>(current_x, current_y, game_data, Data_desc {"minipowerup", "minipowerup"}, 0));
             map_tile -> description = ' ';
             break;
+        case 's': // Shotgunpowerup
+            game_objects.push_back(std::make_shared<Shotgunpowerup>(current_x, current_y, game_data, Data_desc {"shotgunpowerup", "shotgunpowerup"}, 0));
+            map_tile -> description = ' ';
+            break;
         default:
             if (isdigit(map_tile->description))
             {
@@ -104,6 +107,7 @@ Game::Game()
             break;
         }
     }
+    
     player->set_stars_left(game_data);
 
     map.build_texture();
@@ -114,7 +118,7 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
-    std::vector<std::shared_ptr<Game_Object>> new_game_objects {};
+    Game_Object_Vector new_game_objects {};
 
     //FPS-counter
     std::cout << 1 / t_delta.asSeconds() << std::endl;
@@ -149,19 +153,19 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     {
         if (game_objects.at(i)->is_expired())
         { 
-            if (typeid(*game_objects.at(i)) == typeid(Melee))
+            if (dynamic_cast<Melee*>(game_objects.at(i).get()))
             {
                 score += 100.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Range))
+            else if (dynamic_cast<Range*>(game_objects.at(i).get()))
             {
                 score += 200.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Boss))
+            else if (dynamic_cast<Boss*>(game_objects.at(i).get()))
             {
                 score += 500.0;
             }
-            else if (typeid(*game_objects.at(i)) == typeid(Star))
+            else if (dynamic_cast<Star*>(game_objects.at(i).get()))
             {
                 auto unlock_doors = game_data.doors.find(game_data.stars - player->get_stars_left());
                 
@@ -306,6 +310,7 @@ void Game::render_debug(sf::RenderWindow& window)
 
 void Game::render(sf::RenderWindow& window)
 {   
+    window.setView(view);
     map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
     
     // Loopa över alla game_objects och rita dem som är ok
@@ -319,7 +324,14 @@ void Game::render(sf::RenderWindow& window)
     {
         // ska den ritas ut, dvs ligger den i fov konen
         sf::Vector2f current_pos{iterator->get_position() - player->get_position()};
-        sf::Vector2f based_vect{current_pos.x * cos_var-current_pos.y * sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
+        sf::Vector2f based_vect{current_pos.x * cos_var - current_pos.y * sin_var, 
+                                current_pos.x * sin_var + current_pos.y * cos_var};
+
+        float straight_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
+        
+        based_vect.x += iterator->get_radius();
+        based_vect.y += iterator->get_radius();
+
         if (based_vect.x > 0 && based_vect.y > 0)
         {
             game_object_list.push_back( make_pair(current_pos.x * current_pos.x
@@ -334,17 +346,33 @@ void Game::render(sf::RenderWindow& window)
     for (auto iterator : game_object_list)
     {
         sf::Vector2f current_pos{iterator.second->get_position() - player->get_position()};
-        sf::Vector2f based_vect{current_pos.x * cos_var-current_pos.y * sin_var, current_pos.x*sin_var + current_pos.y*cos_var};
+        sf::Vector2f based_vect{current_pos.x * cos_var - current_pos.y * sin_var, 
+                                current_pos.x * sin_var + current_pos.y * cos_var};
+
         iterator.second->render(window, based_vect, map.len_to_wall);
     }
 
     //game_objects.at(i)->render(window, based_vect, map.len_to_wall);
     //Implementation av minimap.
+
+    
+    sf::RectangleShape black_box;
+    black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
+    black_box.setPosition(sf::Vector2f(1280 * 0.7, 0));
+    black_box.setFillColor(sf::Color::Black);
+    window.draw(black_box);
+    
+
     view.setCenter(player->get_position());
     view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));
+    view.zoom(4.f);
     window.setView(view);
+    
     map.render_map_2D(window);
+    
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
+    view.zoom(0.25f);
+    view.setCenter(screenw / 2, screenh / 2);
     window.setView(window.getDefaultView());
     
     // HUD
@@ -378,22 +406,27 @@ void Game::load_textures()
     add_texture("star", "resources/images/star.png");
     add_texture("grand_star", "resources/images/grand_star.png");
     add_texture("cobble", "resources/images/cobblestone.png");
-    add_texture("brick", "resources/images/bricks.png");
+    add_texture("brick", "resources/images/Wall1.png");
     add_texture("player", "resources/images/shooter.png");
     add_texture("explosion", "resources/images/explosion.png");
-    add_texture("melee", "resources/images/shark.png");
-    add_texture("range", "resources/images/range.png");
+    add_texture("melee", "resources/images/newmelee.png");
+    add_texture("range", "resources/images/newrange.png");
     add_texture("boss", "resources/images/stifler_square.png");
     add_texture("projectile", "resources/images/missile.png");
     add_texture("rocket_launcher", "resources/images/animation.png");
-    add_texture("chainsaw", "resources/images/hudchainsaw.png");
+    add_texture("chainsaw", "resources/images/chainsaw.png");
     add_texture("chainpowerup", "resources/images/chainpowerup.png");
     add_texture("minigun", "resources/images/minigun2.png");
+    add_texture("minipowerup", "resources/images/minipowerup.png");
+    add_texture("shotgun", "resources/images/shotgun.png");
+    add_texture("shotgunpowerup", "resources/images/shotgunpowerup.png");
     add_texture("no_texture", "resources/images/no_texture.png");
     add_texture("wood_floor","resources/images/spruce_planks.png");
     add_texture("stone_roof","resources/images/blackstone.png");
     add_texture("wood_wall", "resources/images/acacia_trapdoor.png");
     add_texture("blomma", "resources/images/tinted_glass.png");
+    add_texture("door", "resources/images/door3d.png");
+    add_texture("floor1", "resources/images/floor1.png");
     add_texture("1", "resources/images/door1.png");
     add_texture("2", "resources/images/door2.png");
     add_texture("3", "resources/images/door3.png");

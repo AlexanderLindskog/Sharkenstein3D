@@ -14,16 +14,16 @@
 #include <limits>
 #include <math.h>
 
-Enemy::Enemy(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta,
+Enemy::Enemy(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta,
              std::shared_ptr<Player> const& p_ptr, Map& map)
-: Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map}, player_last_seen_at{position_vec},
-         weapon_cooldown{game_data.stats.at(description.data_string).at("weapon_time")}
+: Mortal{x, y, game_data, description, theta}, player_ptr{p_ptr}, map{map},
+         weapon_cooldown{instance_stats.at("weapon_time")}, player_last_seen_at{position_vec}
 {}
 
-void Enemy::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & game_objects)
+void Enemy::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {
     
-    if(typeid(*game_object) == typeid(Projectile) || typeid(*game_object) == typeid(Chainsaw) || typeid(*game_object) == typeid(Bullet))
+    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object) || dynamic_cast<Bullet*>(game_object))
     {
         if (hp != 1)
         {
@@ -48,7 +48,7 @@ void Enemy::set_angle(sf::Vector2f const& vec)
     }
 }
 
-void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Enemy::search(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     
     std::shared_ptr<Player> player = player_ptr.lock();
@@ -63,15 +63,13 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
 
     //Normering
     direction_vec = direction_vec / len(direction_vec);
-    float player_radius =  player -> get_radius();
 
-    
-     // Vektor som är ortagonal mot riktnings vektorn, ger slutpunkt för reys från hajen senare.
+    // Vektor som är ortagonal mot riktnings vektorn, ger slutpunkt för reys från hajen senare.
     float angle = std::atan2(direction_vec.y,direction_vec.x);
     sf::Vector2f plane_vec {static_cast<float>(-std::sin(angle)),static_cast<float>(std::cos(angle))};
-    ray_dir = {};
-    distance_vec = {};
-    distance_wall = {};
+    std::vector<sf::Vector2f> ray_dir {};
+    std::vector<float> distance_vec {};
+    std::vector<float> distance_wall {};
 
 
     for(int x {-1}; x<=1; x+=1)
@@ -154,19 +152,24 @@ void Enemy::search(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Obj
             distance_wall.push_back((side_dist_y-delta_y)*256);
         }
     }
+
+    bool player_seen {distance_wall.at(0) > distance_vec.at(0) && distance_wall.at(2) > distance_vec.at(2)};
     
-    if (distance_wall.at(0) > distance_vec.at(0) && distance_wall.at(2) > distance_vec.at(2)) //Spelaren är sedd
+    if (player_seen) //Spelaren är sedd
     {
         player_last_seen_at = position_vec+direction_vec*enemy_player_len;
-        get_next_movement(t_delta, object_vector, direction_vec*enemy_player_len, distance_vec.at(1), true);
+        if (enemy_player_len > radius + 0.8f * player->get_radius())
+        {
+            get_next_movement(t_delta, object_vector, direction_vec*enemy_player_len, distance_vec.at(1), player_seen);
+        }
     }
-    else
+    else  //Spelaren är inte sedd
     {
         sf::Vector2f move_to {player_last_seen_at - position_vec};
-        if (len(move_to) > radius/2) //om hajen är sedd innan men inte sedd nu?
+        if (len(move_to) > t_delta.asSeconds() * speed) //om spelaren är sedd innan men inte sedd nu?
         {
-            get_next_movement(t_delta, object_vector, move_to, len(move_to), false); //Borde gå ett deltasteg
-        }    
+            get_next_movement(t_delta, object_vector, move_to, len(move_to), player_seen); //Borde gå ett deltasteg
+        }
     }
     return;
 }
@@ -176,7 +179,7 @@ float Enemy::len(sf::Vector2f const vect)
     return std::sqrt(vect.x*vect.x + vect.y * vect.y);
 }
 
-void Enemy::get_next_movement(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector,
+void Enemy::get_next_movement(sf::Time const& t_delta, Game_Object_Vector & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, bool)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
