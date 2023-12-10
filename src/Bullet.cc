@@ -23,7 +23,7 @@ void Bullet::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Ob
 
 void Bullet::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
 {
-    if(typeid(*game_object) == typeid(Melee) || typeid(*game_object) == typeid(Range) || typeid(*game_object) == typeid(Boss))
+    if(dynamic_cast<Enemy*>(game_object))
     {
         expired = true;
         object_vector.push_back(std::make_shared<Explosion>(position_vec.x, position_vec.y, game_data, Data_desc {"explosion", "bullet_explosion"}, 0));
