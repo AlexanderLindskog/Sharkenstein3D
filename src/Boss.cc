@@ -91,10 +91,10 @@ std::string Boss::get_type_name()
     return "boss";
 }
 
-void Boss::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vector<float> len_to_wall)
+void Boss::render(sf::RenderWindow & window, sf::Vector2f based_vect, float player_angle, std::vector<float> len_to_wall)
 {   
-    sf::VertexArray sprite_lines{sf::Lines};
-    
+    Game_Object::render(window, based_vect, player_angle, len_to_wall);
+
     float straight_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
     float perpendicular_len {static_cast<float>(1/std::sqrt(2)*(-based_vect.x + based_vect.y))};
     
@@ -105,44 +105,6 @@ void Boss::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vecto
     float line_height {static_cast<float>((1280 / 2) / straight_len * 256)};
     float middle_screen_y {static_cast<float>(0.5 * 720)};
     float line_bottom {middle_screen_y + line_height / 2 - float_point};
-    
-    sf::Vector2u texture_size = game_data.textures.at(data_desc.texture_string).getSize();
-
-    bool can_be_seen {false};
-
-    for (int sprite_col = -half_sprite_width; sprite_col < half_sprite_width; sprite_col++)
-    {   
-        float middle_sprite_x {640 + perpendicular_len/straight_len * 640};
-
-        if (len_to_wall.at(std::clamp(static_cast<int>(middle_sprite_x + sprite_col), 0, 1279)) > straight_len / 256 && straight_len / 256 < 15)
-        {   
-            can_be_seen = true;
-
-            sf::Color color {255,255,255};
-            color.r *= (1 - straight_len / (15 * 256));
-            color.g *= (1 - straight_len / (15 * 256));
-            color.b *= (1 - straight_len / (15 * 256));
-
-            float texture_x = (sprite_col + half_sprite_width) / (2 * half_sprite_width) * texture_size.x;
-            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, line_bottom - sprite_height), color, sf::Vector2f(texture_x, 0)));
-            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, line_bottom), color, sf::Vector2f(texture_x, texture_size.y)));
-        }
-    }
-        
-    if (can_be_seen == true)
-    {
-        sf::RenderStates states;
-        states.texture = &game_data.textures.at(data_desc.texture_string);
-
-        sprite_render_texture.clear(sf::Color(0,0,0,0));
-
-        sprite_render_texture.draw(sprite_lines, states);
-        sprite_render_texture.display();
-
-        sprite.setTexture(sprite_render_texture.getTexture());
-        
-        window.draw(sprite);
-    }
 
     float middle_sprite_x {640 + perpendicular_len/straight_len * 640};
     sf::RectangleShape rectangle1;
