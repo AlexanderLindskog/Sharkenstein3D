@@ -7,6 +7,11 @@
 #include <vector>
 #include <tuple>
 
+/*
+ * The state that shows the previous highscores
+ * This can be entered from the main menu or after the player has won the game 
+ */
+
 class Hajscore : public State
 {
 public:

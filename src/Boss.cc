@@ -11,22 +11,23 @@
 #include "Data.h"
 #include "Star.h"
 #include "Chainsaw.h"
+#include "Bullet.h"
 
 Boss::Boss(Data const& game_data, Data_desc const& description,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
 : Enemy{game_data.boss_spawn.x, game_data.boss_spawn.y, game_data, description, theta, p_ptr, map}
-{
-}
+{}
 
 void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {
-    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object))
+    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object) || dynamic_cast<Bullet*>(game_object))
     {
-        if (hp != 1)
+        if (hp != 1 && invincibility_frame <= 0)
         {
             hp -= 1;
+            invincibility_frame = 0.5;
         }
-        else
+        else if (hp == 1 && invincibility_frame <= 0)
         {
             game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, Data_desc {"grand_star", "grand_star"}, 0));
             expired = true;
@@ -37,6 +38,7 @@ void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_
 void Boss::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     weapon_cooldown -= t_delta.asSeconds();
+    invincibility_frame -= t_delta.asSeconds();
     search(t_delta, object_vector);
 }
 
@@ -87,4 +89,75 @@ void Boss::use_weapon(Game_Object_Vector & object_vector)
 std::string Boss::get_type_name() 
 {
     return "boss";
+}
+
+void Boss::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vector<float> len_to_wall)
+{   
+    sf::VertexArray sprite_lines{sf::Lines};
+    
+    float straight_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
+    float perpendicular_len {static_cast<float>(1/std::sqrt(2)*(-based_vect.x + based_vect.y))};
+    
+    float sprite_height {(1280 / 2) * instance_stats.at("sprite_height") / straight_len};
+    float half_sprite_width {(1280 / 4) * instance_stats.at("sprite_width") / straight_len};
+    float float_point {2 * instance_stats.at("float_point") / straight_len * 256};
+
+    float line_height {static_cast<float>((1280 / 2) / straight_len * 256)};
+    float middle_screen_y {static_cast<float>(0.5 * 720)};
+    float line_bottom {middle_screen_y + line_height / 2 - float_point};
+    
+    sf::Vector2u texture_size = game_data.textures.at(data_desc.texture_string).getSize();
+
+    bool can_be_seen {false};
+
+    for (int sprite_col = -half_sprite_width; sprite_col < half_sprite_width; sprite_col++)
+    {   
+        float middle_sprite_x {640 + perpendicular_len/straight_len * 640};
+
+        if (len_to_wall.at(std::clamp(static_cast<int>(middle_sprite_x + sprite_col), 0, 1279)) > straight_len / 256 && straight_len / 256 < 15)
+        {   
+            can_be_seen = true;
+
+            sf::Color color {255,255,255};
+            color.r *= (1 - straight_len / (15 * 256));
+            color.g *= (1 - straight_len / (15 * 256));
+            color.b *= (1 - straight_len / (15 * 256));
+
+            float texture_x = (sprite_col + half_sprite_width) / (2 * half_sprite_width) * texture_size.x;
+            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, line_bottom - sprite_height), color, sf::Vector2f(texture_x, 0)));
+            sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, line_bottom), color, sf::Vector2f(texture_x, texture_size.y)));
+        }
+    }
+        
+    if (can_be_seen == true)
+    {
+        sf::RenderStates states;
+        states.texture = &game_data.textures.at(data_desc.texture_string);
+
+        sprite_render_texture.clear(sf::Color(0,0,0,0));
+
+        sprite_render_texture.draw(sprite_lines, states);
+        sprite_render_texture.display();
+
+        sprite.setTexture(sprite_render_texture.getTexture());
+        
+        window.draw(sprite);
+    }
+
+    float middle_sprite_x {640 + perpendicular_len/straight_len * 640};
+    sf::RectangleShape rectangle1;
+
+    rectangle1.setSize(sf::Vector2f(2*half_sprite_width, sprite_height*0.1f));
+    rectangle1.setOrigin(sf::Vector2f(half_sprite_width, sprite_height*0.05f));
+    rectangle1.setPosition(middle_sprite_x, line_bottom-sprite_height);
+    rectangle1.setFillColor(sf::Color{0,0,0});
+
+    sf::RectangleShape rectangle2;
+    rectangle2.setSize(sf::Vector2f(2*half_sprite_width*(hp/10.f),sprite_height*0.1f));
+    rectangle2.setOrigin(sf::Vector2f(half_sprite_width, sprite_height*0.05f));
+    rectangle2.setPosition(middle_sprite_x, line_bottom-sprite_height);
+    rectangle2.setFillColor(sf::Color{255,0,0});
+
+    window.draw(rectangle1);
+    window.draw(rectangle2);
 }

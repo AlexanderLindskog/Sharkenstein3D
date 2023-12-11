@@ -161,7 +161,7 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
     int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
     
     // wall casting
-    for (int x {0}; x <= screen_width; x+=2)
+    for (int x {0}; x <= screen_width; x+=1)
     {   
         float camera_x {static_cast<float>(x*2.0 / screen_width - 1)};
         sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
@@ -260,10 +260,10 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
         draw_end = drawend(distance_wall);
         
         len_to_wall.push_back(distance_wall);
-        len_to_wall.push_back(distance_wall);
+        //len_to_wall.push_back(distance_wall);
 
         y_vector.push_back(draw_end - 1);
-        y_vector.push_back(draw_end - 1);
+        //y_vector.push_back(draw_end - 1);
 
         // Hitta den relativa textur kordinaten
         float wall_x{};
@@ -293,10 +293,12 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                         color,sf::Vector2f(tex_x,0.f)));
             door_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                         color,sf::Vector2f(tex_x,64.f)));
+            /*
             door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
                         color,sf::Vector2f(tex_x,0.f)));
             door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
-                        color,sf::Vector2f(tex_x,64.f))); 
+                        color,sf::Vector2f(tex_x,64.f)));
+            */
         }
         else // Väggar
         {
@@ -304,10 +306,12 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                         color,sf::Vector2f(tex_x,0.f)));
             wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                         color,sf::Vector2f(tex_x,64.f)));
+            /*
             wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
                         color,sf::Vector2f(tex_x,0.f)));
             wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
                         color,sf::Vector2f(tex_x,64.f))); 
+            */
         }
     }
     return;

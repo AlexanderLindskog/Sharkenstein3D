@@ -9,8 +9,12 @@
 #include <memory>
 
 Chainsaw::Chainsaw(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
-: Weapon{init_player, game_data, description}
+: Weapon{init_player, game_data, description}, uvRect{}, blink{1}
 {
+    //Antimation
+    sf::Texture const& texture {game_data.textures.at(description.texture_string)};
+    uvRect.width = texture.getSize().x;
+    uvRect.height = texture.getSize().y / 2;
     chainsaw_sound.setBuffer(game_data.sounds.at("chainsaw_start_sound"));
     chainsaw_sound.play();
 }
@@ -36,11 +40,31 @@ void Chainsaw::update(sf::Time const& t_delta,
     {
         expired = true;
     }
+    //Animation
+    Chainsaw::animate(t_delta);
 }
 
 std::string Chainsaw::get_type_name() 
 {
     return "chainsaw";
+}
+
+void Chainsaw::animate(sf::Time const& t_delta)
+{
+    sf::Vector2u current_image {};
+    if (blink == 1)
+    {
+        current_image.y = 1;
+        blink = 0;
+    }
+    else
+    {
+        current_image.y = 0;
+        blink = 1;
+    }
+    uvRect.left = 0;
+    uvRect.top = current_image.y * uvRect.height;
+    sprite.setTextureRect(uvRect);
 }
 
 /* Chainsaw is useless with map_collision but it is a requirement

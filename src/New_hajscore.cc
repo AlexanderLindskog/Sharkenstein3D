@@ -40,7 +40,7 @@ void New_hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void New_hajscore::render(sf::RenderWindow& window)
 {
-    sf::Vector2u size = window.getSize();
+    sf::Vector2u size{1280,720};
     std::stringstream ss;
     ss << "Your score: " << incoming_score;
     score_text.setString(ss.str());
@@ -85,7 +85,7 @@ void New_hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
 
 void New_hajscore::load_text()
 {
-    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
     {
         std::cout << "Error loading font" << std::endl;
         return;
@@ -129,7 +129,7 @@ void New_hajscore::save_data()
 
     hajscores = temp_hajscores;
  
-    std::ofstream HajscoreFile("resources/hajscore.csv");
+    std::ofstream HajscoreFile("resources/data/hajscore.csv");
     if (hajscores.size() > 0)
     {
         for (unsigned long int i = 0; i < hajscores.size(); i++)
@@ -147,10 +147,10 @@ void New_hajscore::save_data()
 
 void New_hajscore::load_data()
 {
-    std::ifstream ip("resources/hajscore.csv");
+    std::ifstream ip("resources/data/hajscore.csv");
     if(!ip.is_open()) 
     {
-        std::ofstream HajscoreFile("resources/hajscore.csv");
+        std::ofstream HajscoreFile("resources/data/hajscore.csv");
         HajscoreFile.close();
         return;
     }
