@@ -40,7 +40,7 @@ void New_hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void New_hajscore::render(sf::RenderWindow& window)
 {
-    sf::Vector2u size = window.getSize();
+    sf::Vector2u size{1280,720};
     std::stringstream ss;
     ss << "Your score: " << incoming_score;
     score_text.setString(ss.str());

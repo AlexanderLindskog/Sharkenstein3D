@@ -25,7 +25,7 @@ void Hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Hajscore::render(sf::RenderWindow& window)
 {
-    sf::Vector2u size = window.getSize();
+    sf::Vector2u size{1280,720};
     score_text.setString("Hajscore");
     unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
     score_text.setCharacterSize(size.y / 6);
