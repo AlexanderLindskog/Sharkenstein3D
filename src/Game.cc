@@ -406,6 +406,7 @@ void Game::load_textures()
     add_texture("star", "resources/images/star.png");
     add_texture("grand_star", "resources/images/grand_star.png");
     add_texture("cobble", "resources/images/cobblestone.png");
+    add_texture("cobble_with_star","resources/images/cobble_star.png");
     add_texture("brick", "resources/images/Wall1.png");
     add_texture("player", "resources/images/shooter.png");
     add_texture("explosion", "resources/images/explosion.png");

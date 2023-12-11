@@ -11,6 +11,10 @@ Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Text
         break;
     case 'V':
         break;
+
+    case 'S':
+        sprite.setTexture(textures["cobble_with_star"]);
+        break;
     default:
         if (isdigit(description))
         {
