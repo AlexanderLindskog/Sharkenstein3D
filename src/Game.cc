@@ -499,4 +499,8 @@ void Game::load_sounds()
     {
         throw std::logic_error("Could not load minecraft_damage.ogg");
     }
+    if (!game_data.sounds["chainsaw_start_sound"].loadFromFile("resources/chainsaw_start_sound.ogg"))
+    {
+        throw std::logic_error("Could not load chainsaw_start_sound.ogg");
+    }
 }

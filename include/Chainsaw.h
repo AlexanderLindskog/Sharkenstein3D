@@ -18,6 +18,7 @@ public:
     //virtual void map_collision(Map& map, Game_Object_Vector &) override;
 
 private:
+    sf::Sound chainsaw_sound;
 };
 
 #endif
