@@ -16,8 +16,7 @@
 Boss::Boss(Data const& game_data, Data_desc const& description,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
 : Enemy{game_data.boss_spawn.x, game_data.boss_spawn.y, game_data, description, theta, p_ptr, map}
-{
-}
+{}
 
 void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {
