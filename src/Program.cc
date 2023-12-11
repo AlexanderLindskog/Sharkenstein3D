@@ -67,5 +67,11 @@ void Program::start()
         
         // Check if the active state should be changed
         active_state->get_next_state(states);
+        
+        if (states.empty())
+        {
+            prog_is_running = false;
+            window.close();
+        }
     }
 }

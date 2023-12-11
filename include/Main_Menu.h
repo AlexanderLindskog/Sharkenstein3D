@@ -27,16 +27,10 @@ private:
 
     // The button that changes the state to where you can se the previous highscores
     Button haj_score;
-
-    // The font used for text diplayed in the main menu
-    sf::Font font;
-
-    // The sf::text object that explains the how the game is played.
-    sf::Text description;
-
-    // Function that initializes description
-    void set_up_text();
-    
+    Button background;
+    Button credits;
+    Button exit_game;
+    Button description;    
 };
 
 #endif // MAIN_MENU
