@@ -12,7 +12,7 @@
 class Game_Object
 {
 public:
-    Game_Object(float const, float const, Data&, Data_desc const&, float const& = 0.f);
+    Game_Object(float const, float const, Data const&, Data_desc const&, float const& = 0.f);
     virtual ~Game_Object() = default;
 
     virtual float get_angle();
@@ -29,13 +29,17 @@ public:
     std::string get_data_string();
 
 protected:
+    Data_desc const data_desc;
+    Data const& game_data;
+    std::map<std::string,float> const& instance_stats;
     sf::Sprite sprite;
+    sf::RenderTexture sprite_render_texture;
     sf::Vector2f position_vec;
     float angle;
     float radius;
     bool expired;
-    Data& game_data;
-    Data_desc const data_desc;
 };
+
+typedef std::vector<std::shared_ptr<Game_Object>> Game_Object_Vector;
 
 #endif
