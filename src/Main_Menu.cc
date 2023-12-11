@@ -3,6 +3,7 @@
 #include "Game.h"
 #include "Hajscore.h"
 #include "Main_Menu.h"
+#include "Credits.h"
 #include <iostream>
 
 using namespace std;
@@ -38,20 +39,19 @@ void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
         haj_score.handle_click(click);
         game.handle_click(click);
         exit_game.handle_click(click);
+        credits.handle_click(click);
     }
 }
 
 void Main_Menu::render(sf::RenderWindow& window)
 {   
     window.setView(view);
-    
+    std::cout << "kom hit" << std::endl;
     // Set the positio of the text, and draw it
 
     // draw the buttons
     game.render(window);
-    haj_score.render(window);
     background.render(window);
-    game.render(window);
     haj_score.render(window);
     credits.render(window);
     exit_game.render(window);
@@ -64,6 +64,10 @@ void Main_Menu::get_next_state(std::stack<std::shared_ptr<State>>& states)
     if (haj_score.is_pressed())
     {
         states.push(std::make_shared<Hajscore>());
+    }
+    else if (credits.is_pressed())
+    {
+        states.push(std::make_shared<Credits>());
     }
     else if (game.is_pressed())
     {
