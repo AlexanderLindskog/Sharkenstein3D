@@ -19,6 +19,9 @@ public:
 private:
     Button game;
     Button haj_score;
+    sf::Font font;
+    sf::Text description;
+    void set_up_text();
 };
 
 #endif // MAIN_MENU

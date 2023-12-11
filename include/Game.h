@@ -24,6 +24,7 @@ public:
     void handle(sf::Event const&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
+    void render_debug(sf::RenderWindow&);
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
     void load_textures();
     void load_stats();
@@ -34,7 +35,7 @@ private:
     Data game_data;
     Map map;
     std::shared_ptr<Player> player;
-    std::vector<std::shared_ptr<Game_Object>> game_objects;
+    Game_Object_Vector game_objects;
     sf::View view;
     int score;
     sf::Clock clock;

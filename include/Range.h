@@ -12,12 +12,12 @@
 class Range : public Enemy
 {
 public:
-    Range(float const, float const, Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
+    Range(float const, float const, Data const&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
     ~Range() = default;
 
-    void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
-    void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const,bool) override;
-    void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) override;
+    void update(sf::Time const&, Game_Object_Vector &) override;
+    void get_next_movement(sf::Time const&, Game_Object_Vector &, sf::Vector2f const, float const,bool) override;
+    void use_weapon(Game_Object_Vector & object_vector) override;
     virtual std::string get_type_name() override;
 private:
     

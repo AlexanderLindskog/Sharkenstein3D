@@ -9,6 +9,8 @@ Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Text
     case 'W':
         sprite.setTexture(textures["brick"]);
         break;
+    case 'V':
+        break;
     default:
         if (isdigit(description))
         {
