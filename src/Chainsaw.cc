@@ -1,5 +1,6 @@
 #include "Chainsaw.h"
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "Weapon.h"
 #include <string>
 #include <vector>
@@ -10,6 +11,8 @@
 Chainsaw::Chainsaw(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
 : Weapon{init_player, game_data, description}
 {
+    chainsaw_sound.setBuffer(game_data.sounds.at("chainsaw_start_sound"));
+    chainsaw_sound.play();
 }
 
 void Chainsaw::update(sf::Time const& t_delta,

@@ -4,7 +4,7 @@
 
 #include "Minigun.h"
 #include "Weapon.h"
-#include "Projectile.h"
+#include "Bullet.h"
 #include "Data.h"
 #include <iostream>
 
@@ -38,10 +38,10 @@ void Minigun::update(sf::Time const& t_delta,
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
     {
-        sf::Vector2f projectile_offset {position_vec};
-        projectile_offset.x += 2 * radius * cos(angle * M_PI / 180);
-        projectile_offset.y += 2 * radius * sin(angle * M_PI / 180);
-        game_objects.push_back(std::make_shared<Projectile>(projectile_offset.x, projectile_offset.y, game_data, Data_desc {"projectile", "bullet"}, angle));
+        sf::Vector2f bullet_offset {position_vec};
+        bullet_offset.x += 2 * radius * cos(angle * M_PI / 180);
+        bullet_offset.y += 2 * radius * sin(angle * M_PI / 180);
+        game_objects.push_back(std::make_shared<Bullet>(bullet_offset.x, bullet_offset.y, game_data, Data_desc {"projectile", "bullet"}, angle));
         
         weapon_time = instance_stats.at("weapon_time");
         

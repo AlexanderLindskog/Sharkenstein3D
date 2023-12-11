@@ -13,7 +13,7 @@ void State::play_music(sf::Music & music)
     {
         throw std::logic_error("Failed to load music for state");
     }
-    music.setVolume(70.f);
+    music.setVolume(40.f);
     music.play();
     music.setLoop(true);
 }

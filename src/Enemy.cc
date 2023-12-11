@@ -3,6 +3,7 @@
 #include "Player.h"
 #include "Map.h"
 #include "Projectile.h"
+#include  "Bullet.h"
 #include <cmath>
 #include <vector>
 #include <string>
@@ -22,7 +23,7 @@ Enemy::Enemy(float const x, float const y, Data const& game_data, Data_desc cons
 void Enemy::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {
     
-    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object))
+    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object) || dynamic_cast<Bullet*>(game_object))
     {
         if (hp != 1)
         {
