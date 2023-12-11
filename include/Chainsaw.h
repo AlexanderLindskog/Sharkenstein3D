@@ -17,7 +17,10 @@ public:
     virtual std::string get_type_name() override;
     //virtual void map_collision(Map& map, Game_Object_Vector &) override;
 
+    void animate(sf::Time const&);
 private:
+    sf::IntRect uvRect;
+    int blink;
     sf::Sound chainsaw_sound;
 };
 

@@ -45,7 +45,7 @@ void Shotgun::update(sf::Time const& t_delta,
         
         for (int i {-3}; i <= 3; ++i)
         {
-            game_objects.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"projectile", "projectile"}, angle + i * 5));
+            game_objects.push_back(std::make_shared<Projectile>(offset.x, offset.y, game_data, Data_desc {"bullet", "bullet"}, angle + i * 5));
         }
         weapon_time = instance_stats.at("weapon_time");
         

@@ -8,6 +8,11 @@
 #include <vector>
 #include <memory>
 
+/*  
+ * Virtual class that represents the different states of the game
+ * children: Main_Menu, Game, Hajscore, New_highscore,Game_Over
+ */
+
 class State
 {
 public:
