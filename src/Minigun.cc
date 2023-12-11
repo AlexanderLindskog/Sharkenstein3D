@@ -7,6 +7,8 @@
 #include "Bullet.h"
 #include "Data.h"
 #include <iostream>
+#include <string>
+#include <sstream>
 
 Minigun::Minigun(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
 : Weapon{init_player, game_data, description}, ammo{500}, uvRect{}, blink{1}
@@ -75,4 +77,11 @@ void Minigun::animate(sf::Time const& t_delta)
     uvRect.left = 0;
     uvRect.top = current_image.y * uvRect.height;
     sprite.setTextureRect(uvRect);
+}
+
+std::string Minigun::get_status()
+{
+    std::stringstream ss {};
+    ss << "Ammo left: " << ammo;
+    return ss.str();
 }
