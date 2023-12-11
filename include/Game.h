@@ -13,6 +13,12 @@
 #include "Player.h"
 #include "Data.h"
 
+/*  
+ * The main game
+ * Has ownership over all the game objects and the map, has meber functions
+ * to initialize the game based on external data-files.  
+ */
+
 class Game : public State
 {
 public:
@@ -24,21 +30,34 @@ public:
     void handle(sf::Event const&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
-    void render_debug(sf::RenderWindow&);
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
+
+
+private:
+    // Struct that contains all the game data
+    Data game_data;
+
+    // Class that represents the static game map
+    Map map;
+
+    // Special pointer to the Player class
+    std::shared_ptr<Player> player;
+
+    // Vector containing all gameobjects, ie everything that isn't the map
+    Game_Object_Vector game_objects;
+
+    sf::View view;
+    
+    // The players score
+    int score;
+    sf::Clock clock;
+
+    // Helper functions that initializes and load the textures and
+    // sounds used in the game
     void load_textures();
     void load_stats();
     void load_sounds();
     void add_texture(std::string, std::string);
-
-private:
-    Data game_data;
-    Map map;
-    std::shared_ptr<Player> player;
-    Game_Object_Vector game_objects;
-    sf::View view;
-    int score;
-    sf::Clock clock;
 };
 
 #endif // GAME

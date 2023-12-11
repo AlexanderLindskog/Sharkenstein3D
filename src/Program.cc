@@ -16,29 +16,36 @@ Program::Program(unsigned const screenw, unsigned const screenh) :
     states{},
     clock{},
     music{}
-{
+{   
+    // Decide where the window is placed on the screen
     sf::Vector2i origin {0, 0};
     window.setPosition(origin);
+
+    // Creates the main menu for the game
     states.push(std::make_shared<Main_Menu>());
+
+    // Plays the music for the corresponding state
     states.top()->play_music(music);
 }
 
 void Program::start()
 {
+    // Pointer to the state that is currently active
     std::shared_ptr<State> active_state = states.top();
+
     while (prog_is_running)
     {
-        // musik delen
+        // Handle the music
         if (states.top() != active_state)
         {
             music.stop();
             states.top()->play_music(music);
         }
 
-        // updatera aktiv state
+        // Update active state
         active_state = states.top();
 
-        // handle delen
+        // Close the progam when the "kryss-knapp" is pressed
         sf::Event event {};
         while ( window.pollEvent(event) )
         {
@@ -50,20 +57,15 @@ void Program::start()
             active_state->handle(event);
         }
 
-        //sf::View view {{sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)}};
-        //window.setView(view);
-
-        // update delen
+        // Update the active state
         active_state->update(window, clock.restart());
 
-        // display delen
+        // Display
         window.clear();
-
         active_state->render(window);
-
         window.display();
         
-        // delen som ger nästa state
+        // Check if the active state should be changed
         active_state->get_next_state(states);
     }
 }

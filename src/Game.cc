@@ -32,7 +32,7 @@
 #include "Minipowerup.h"
 #include "Shotgunpowerup.h"
 
-
+// The default size of the screen
 unsigned const screenw {1280};
 unsigned const screenh {720};
 
@@ -41,44 +41,44 @@ Game::Game()
   view{sf::Vector2f(screenw/2, screenh/2), sf::Vector2f(screenw, screenh)}, 
   score{}, clock{}
 {   
+    // Load and initialize the texture, stats, and sound that are used 
     load_textures();
     load_stats();
     load_sounds();
 
-    view.zoom(1.f);
-
-    // en ruta 64*4 = 256
-    //Skapar en spelare, sätter position senare
+    
+    //Create a player, set the position later based on the map file
     player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "player"}, 0, map);
     game_objects.push_back(player);
     player->init_weapon(game_objects);
 
-    //test_shark = std::make_shared<Melee>(0, 0, game_data, Data_desc {"melee", "melee"}, 0, player, map);
-    //game_objects.push_back(test_shark);
-    
-
-    // Spawn Game_Objects from Map
+    // Spawn Game_Objects from the Map
     for (auto const& map_tile : map.map_tiles)
     {   
+        // The position of the current object in the game world
         float current_x {((map_tile -> x) + 0.5f)*4*64};
         float current_y {((map_tile -> y) + 0.5f)*4*64};
 
+        // Depending on what map_tile was read create a diffrent game object on the corresponding position
         switch (map_tile -> description)
         {
         case 'S':  // Star
-            game_objects.push_back(std::make_shared<Star>(current_x, current_y, game_data, Data_desc {"star", "star"}, 0));
+            game_objects.push_back(
+                std::make_shared<Star>(current_x, current_y, game_data, Data_desc {"star", "star"}, 0));
             ++game_data.stars;
             map_tile -> description = ' ';
             break;
-        case 'M':  // Melee
-            game_objects.push_back(std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
+        case 'M':  // Melee shark
+            game_objects.push_back(
+                std::make_shared<Melee>(current_x, current_y, game_data, Data_desc {"melee", "melee"}, 0, player, map));
             map_tile -> description = ' ';
             break;
-        case 'R':  // Range
-            game_objects.push_back(std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
+        case 'R':  // Range shark
+            game_objects.push_back(
+                std::make_shared<Range>(current_x, current_y, game_data, Data_desc {"range", "range"}, 0, player, map));
             map_tile -> description = ' ';
             break;
-        case 'B':  // Boss
+        case 'B':  // Boss shark spawn position
             game_data.boss_spawn = sf::Vector2f(current_x, current_y);
             map_tile -> description = ' ';
             break;
@@ -87,18 +87,22 @@ Game::Game()
             map_tile -> description = ' ';
             break;
         case 'C': // Chainpowerup
-            game_objects.push_back(std::make_shared<Chainpowerup>(current_x, current_y, game_data, Data_desc {"chainpowerup", "chainpowerup"}, 0));
+            game_objects.push_back(
+                std::make_shared<Chainpowerup>(current_x, current_y, game_data,  Data_desc {"chainpowerup", "chainpowerup"}, 0));
             map_tile -> description = ' ';
             break;
         case 'm': // Minipoweup
-            game_objects.push_back(std::make_shared<Minipowerup>(current_x, current_y, game_data, Data_desc {"minipowerup", "minipowerup"}, 0));
+            game_objects.push_back(
+                std::make_shared<Minipowerup>(current_x, current_y, game_data, Data_desc {"minipowerup", "minipowerup"}, 0));
             map_tile -> description = ' ';
             break;
         case 's': // Shotgunpowerup
-            game_objects.push_back(std::make_shared<Shotgunpowerup>(current_x, current_y, game_data, Data_desc {"shotgunpowerup", "shotgunpowerup"}, 0));
+            game_objects.push_back(
+                std::make_shared<Shotgunpowerup>(current_x, current_y, game_data, Data_desc {"shotgunpowerup", "shotgunpowerup"}, 0));
             map_tile -> description = ' ';
             break;
         default:
+            // Add door
             if (isdigit(map_tile->description))
             {
                 int door_number {std::stoi(std::string(1, map_tile->description))}; 
@@ -108,8 +112,10 @@ Game::Game()
         }
     }
     
+    // Set the number of stars the player has to collect for the boss to spawn
     player->set_stars_left(game_data);
 
+    // Generate a texture for the minimap 
     map.build_texture();
 }
 
@@ -118,25 +124,29 @@ void Game::handle(sf::Event const& event)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
+    // All the new game objects that are created during the update are stored here
+    // and later appended to the main list of game_objects
     Game_Object_Vector new_game_objects {};
 
     //FPS-counter
     std::cout << 1 / t_delta.asSeconds() << std::endl;
 
-    // Check and handle collisions
+    // Check for and handle collisions between all game objects
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
     {
         for (unsigned j { i + 1 }; j < game_objects.size(); ++j)
         {
+            // If any two game objects has collided
             if (game_objects.at(i)->has_collided(game_objects.at(j).get()))
             {
+                // Let the two game object handle the collision, take the other game object as input 
                 game_objects.at(i)->handle_collision(game_objects.at(j).get(), new_game_objects);
                 game_objects.at(j)->handle_collision(game_objects.at(i).get(), new_game_objects);
             }
         }
     }
    
-    // Update time related and create new objects
+    // Update time related functiosn and create new objects
     for (auto game_object : game_objects)
     {
         game_object->update(t_delta, new_game_objects);
@@ -148,7 +158,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
         game_object->map_collision(map, new_game_objects);
     }
 
-    // Delete game objects
+    // Delete game objects that are expired, and update the player score
     for (unsigned i { 0 }; i < game_objects.size();)
     {
         if (game_objects.at(i)->is_expired())
@@ -189,147 +199,31 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     }
 
     // Add new objects to objects
-    game_objects.insert(game_objects.end(),
-                        new_game_objects.begin(),
-                        new_game_objects.end());
+    game_objects.insert(game_objects.end(),new_game_objects.begin(),new_game_objects.end());
 
     return;
 }
 
-
-void Game::render_debug(sf::RenderWindow& window)
-{       
-    view.setCenter(player->get_position());
-    window.setView(view);
-
-    // Map
-    map.render_map_2D(window);
-
-
-    /////////////////////////////////////////////////////////////
-    
-    // Rita ut några av raycasting raysen
-    sf::VertexArray lines(sf::Lines);
-    float player_rot = player -> get_angle();
-    sf::Vector2f player_pos_vec= player ->get_position();
-
-    // Vektor som pekar i den riktning som spelaren tittar
-    sf::Vector2f direction_vec {static_cast<float>(std::cos(player_rot * M_PI / 180)),
-                                static_cast<float>(std::sin(player_rot * M_PI / 180))};
-    
-    // Vektor som är ortagonal mot riktnings vektorn, ger kamera planet.
-    sf::Vector2f plane_vec {static_cast<float>(- std::sin(player_rot * M_PI / 180)),
-                            static_cast<float>(std::cos(player_rot * M_PI / 180))};
-
-    //Beräkar rutan spelaren befinner sig i
-    int player_x { static_cast<int>(std::floor(player_pos_vec.x / (64*4)))};
-    int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
-    
-    // Loopar över 
-    for (int x {0}; x <= 1280; x += 128)
-    {
-        float camera_x {static_cast<float>(x*2.0 / 1280 - 1)};
-        sf::Vector2f ray_dir {direction_vec + camera_x * plane_vec };
-
-        int map_x {player_x};
-        int map_y {player_y};
-
-        float delta_x {std::abs(1/ray_dir.x)};
-        float delta_y {std::abs(1/ray_dir.y)};
-
-        int step_x {};
-        int step_y {};
-
-        float side_dist_x {};
-        float side_dist_y {};
-
-        if (ray_dir.x < 0)
-        {
-            step_x = -1;
-            side_dist_x = (player_pos_vec.x/256 - map_x) * delta_x;
-        }
-        else
-        {
-            step_x = 1;
-            side_dist_x = (-player_pos_vec.x/256 + map_x + 1.0) * delta_x;
-
-        }
-        if (ray_dir.y < 0)
-        {
-            step_y = -1;
-            side_dist_y = (player_pos_vec.y/256 - map_y) * delta_y;
-        }
-        else
-        {
-            step_y = 1;
-            side_dist_y = (-player_pos_vec.y/256 + map_y + 1.0) * delta_y;
-        }
-
-        float distance_wall {};
-
-        int side {};
-        while(1)
-        {
-            if(side_dist_x < side_dist_y)
-            {
-                side_dist_x += delta_x;
-                map_x += step_x;
-                side = 0;
-            }
-            else
-            {
-                side_dist_y += delta_y;
-                map_y += step_y;
-                side = 1;
-            }
-                if (map.map_tiles.at(map_x + map.col_nr * map_y)->description != ' ')
-            {
-                break;
-            }
-        }
-        if (side == 0)
-        {
-            distance_wall = side_dist_x - delta_x;     
-        }
-        else
-        {
-            distance_wall = side_dist_y - delta_y;
-        }
-        lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x, player_pos_vec.y), sf::Color::Blue));
-        lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + 256*distance_wall*ray_dir.x , player_pos_vec.y+ 256*distance_wall*ray_dir.y ), sf::Color::Blue));  
-    }
-
-    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x, player_pos_vec.y), sf::Color::Red));
-    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + 50*direction_vec.x, player_pos_vec.y+50*direction_vec.y ), sf::Color::Red));
-    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + 50*direction_vec.x+ 50*plane_vec.x, player_pos_vec.y+50*direction_vec.y + 50*plane_vec.y), sf::Color::Red));
-    lines.append(sf::Vertex(sf::Vector2f(player_pos_vec.x + 50*direction_vec.x- 50*plane_vec.x, player_pos_vec.y+50*direction_vec.y - 50*plane_vec.y), sf::Color::Red));
-
-    window.draw(lines);
-}
-    /////////////////////////////////////////////////////////////
-
 void Game::render(sf::RenderWindow& window)
 {   
-    //window.setView(view);
-
+    // Render the walls, floor and ceiling
     map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
     
-    // Loopa över alla game_objects och rita dem som är ok
-    // förberäkna vissa saker
+    // Only render the game objects that are in the players fov (90 degrees)
+    // do some calculations that are the same for every instans 
     float cos_var {static_cast<float>(std::cos(M_PI_4 - player->get_angle() * M_PI / 180))};
     float sin_var {static_cast<float>(std::sin(M_PI_4 - player->get_angle() * M_PI / 180))};
     
+    // All the game_objects that are in the fov-cone are added to this list
     std::list< std::pair< float, std::shared_ptr<Game_Object> > > game_object_list;
 
     for ( auto iterator : game_objects)
     {
-        // ska den ritas ut, dvs ligger den i fov konen
+        // Do some linear alegra to decide if the object is in the fov 
         sf::Vector2f current_pos{iterator->get_position() - player->get_position()};
         sf::Vector2f based_vect{current_pos.x * cos_var - current_pos.y * sin_var, 
                                 current_pos.x * sin_var + current_pos.y * cos_var};
 
-        float straight_len {static_cast<float>(1/std::sqrt(2)*(based_vect.x + based_vect.y))};
-        
         based_vect.x += iterator->get_radius();
         based_vect.y += iterator->get_radius();
 
@@ -341,9 +235,11 @@ void Game::render(sf::RenderWindow& window)
         }
     }
 
+    // The list is sorted so the object furthes away is first, and the closest last
     game_object_list.sort();
     game_object_list.reverse();
 
+    // Render the individual game objects from furthes away to closest
     for (auto iterator : game_object_list)
     {
         sf::Vector2f current_pos{iterator.second->get_position() - player->get_position()};
@@ -352,11 +248,8 @@ void Game::render(sf::RenderWindow& window)
 
         iterator.second->render(window, based_vect, map.len_to_wall);
     }
-
-    //game_objects.at(i)->render(window, based_vect, map.len_to_wall);
-    //Implementation av minimap.
-
     
+    // Render the mini-map
     sf::RectangleShape black_box;
     black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
     black_box.setPosition(sf::Vector2f(1280 * 0.7, 0));
@@ -377,7 +270,7 @@ void Game::render(sf::RenderWindow& window)
 
     window.setView(view);
     
-    // HUD
+    // Render the HUD
     player->render_hud(window, score, clock.getElapsedTime().asMilliseconds());
 
     return;
@@ -386,16 +279,19 @@ void Game::render(sf::RenderWindow& window)
 
 void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {
+    // If escape is pressed, return to the main menu
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
     {
         states.pop();
     }
+    // When the player wins, go to the screen where new highscores are entered
     if (player->has_won())
     {
         sf::Time time1 = clock.getElapsedTime();
         states.pop();
         states.push(std::make_shared<New_hajscore>(score - (int) time1.asSeconds() + 100*player->get_hp()));
     }
+    // When a player dies go to the game over screen
     if (player->is_dead())
     {
         states.pop();
@@ -403,6 +299,7 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
     }
 }
 
+// Load all the textures used for diffrent game_objectsSa
 void Game::load_textures()
 {   
     add_texture("star", "resources/images/star.png");
@@ -440,6 +337,8 @@ void Game::load_textures()
     add_texture("9", "resources/images/door9.png");
 }
 
+// Add a texture key and a corresponding texture to game_data.textures, if not possible
+// add the no_texture image to the key
 void Game::add_texture(std::string texture_key, std::string texture_source)
 {
     if( !game_data.textures[texture_key].loadFromFile(texture_source) )
@@ -448,6 +347,7 @@ void Game::add_texture(std::string texture_key, std::string texture_source)
     }
 }
 
+// Read all the stats for game_objects for the stats.csv file
 void Game::load_stats()
 {
     std::ifstream input_file {"resources/data/stats.csv"};
@@ -491,6 +391,7 @@ void Game::load_stats()
     input_file.close();
 }
 
+// Load all the game sounds to the game_data struct
 void Game::load_sounds()
 {
     if (!game_data.sounds["explosion"].loadFromFile("resources/sounds/explosion2.ogg"))

@@ -25,9 +25,14 @@ void Main_Menu::handle(sf::Event const& event)
 void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
 {
     window.setView(view);
+    
+    // Check if any of the buttons on the menu has been pressed.
     if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
     {
+        // Where in the window did the player click
         sf::Vector2f click {window.mapPixelToCoords(sf::Mouse::getPosition(window))};
+
+        // Check if the player clicked on any of the buttons
         haj_score.handle_click(click);
         game.handle_click(click);
     }
@@ -37,14 +42,18 @@ void Main_Menu::render(sf::RenderWindow& window)
 {   
     window.setView(view);
     
+    // Set the positio of the text, and draw it
     description.setPosition(sf::Vector2f(640,360));
+    window.draw(description);
+
+    // draw the buttons
     game.render(window);
     haj_score.render(window);
-    window.draw(description);
 }
 
 void Main_Menu::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {
+    // If any of the buttons has been pressed add a new state, to the state stack
     if (haj_score.is_pressed())
     {
         states.push(std::make_shared<Hajscore>());
@@ -55,6 +64,7 @@ void Main_Menu::get_next_state(std::stack<std::shared_ptr<State>>& states)
     }
 }
 
+// Function that helps to set up the description text
 void Main_Menu::set_up_text()
 {
     if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
