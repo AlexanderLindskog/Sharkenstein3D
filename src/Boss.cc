@@ -11,6 +11,7 @@
 #include "Data.h"
 #include "Star.h"
 #include "Chainsaw.h"
+#include "Bullet.h"
 
 Boss::Boss(Data const& game_data, Data_desc const& description,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
@@ -20,12 +21,12 @@ Boss::Boss(Data const& game_data, Data_desc const& description,
 
 void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {
-    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object))
+    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object) || dynamic_cast<Bullet*>(game_object))
     {
         if (hp != 1 && invincibility_frame <= 0)
         {
             hp -= 1;
-            invincibility_frame = 1;
+            invincibility_frame = 0.5;
         }
         else if (hp == 1 && invincibility_frame <= 0)
         {
