@@ -57,7 +57,7 @@ void Main_Menu::get_next_state(std::stack<std::shared_ptr<State>>& states)
 
 void Main_Menu::set_up_text()
 {
-    if (!font.loadFromFile("resources/SuperMario256.ttf")) 
+    if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
     std::cout << "Error loading font" << std::endl;
 
     description.setString(L"move:\t\t\tWASD\nturn:\t\t\t<-, ->\nturn slower:\tshift + <-, shift + ->\nshoot:\t\t\tspace");

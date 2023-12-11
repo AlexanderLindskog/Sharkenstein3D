@@ -493,15 +493,15 @@ void Game::load_stats()
 
 void Game::load_sounds()
 {
-    if (!game_data.sounds["explosion"].loadFromFile("resources/explosion2.ogg"))
+    if (!game_data.sounds["explosion"].loadFromFile("resources/sounds/explosion2.ogg"))
     {
         throw std::logic_error("Could not load exlposion.ogg");
     }
-    if (!game_data.sounds["damage"].loadFromFile("resources/minecraft_damage.ogg"))
+    if (!game_data.sounds["damage"].loadFromFile("resources/sounds/minecraft_damage.ogg"))
     {
         throw std::logic_error("Could not load minecraft_damage.ogg");
     }
-    if (!game_data.sounds["chainsaw_start_sound"].loadFromFile("resources/chainsaw_start_sound.ogg"))
+    if (!game_data.sounds["chainsaw_start_sound"].loadFromFile("resources/sounds/chainsaw_start_sound.ogg"))
     {
         throw std::logic_error("Could not load chainsaw_start_sound.ogg");
     }

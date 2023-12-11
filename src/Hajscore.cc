@@ -61,10 +61,10 @@ void Hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
 
 void Hajscore::load_data()
 {
-    std::ifstream ip("resources/hajscore.csv");
+    std::ifstream ip("resources/data/hajscore.csv");
     if(!ip.is_open()) 
     {
-        std::ofstream HajscoreFile("resources/hajscore.csv");
+        std::ofstream HajscoreFile("resources/data/hajscore.csv");
         HajscoreFile.close();
         return;
     }
@@ -90,7 +90,7 @@ void Hajscore::load_data()
 }
 void Hajscore::load_text()
 {
-    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
     {
         std::cout << "Error loading font" << std::endl;
         return;
