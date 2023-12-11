@@ -411,7 +411,7 @@ void Game::load_textures()
     add_texture("explosion", "resources/images/explosion.png");
     add_texture("melee", "resources/images/newmelee.png");
     add_texture("range", "resources/images/newrange.png");
-    add_texture("boss", "resources/images/stifler_square.png");
+    add_texture("boss", "resources/images/haj.png");
     add_texture("projectile", "resources/images/missile.png");
     add_texture("rocket_launcher", "resources/images/animation.png");
     add_texture("bullet", "resources/images/bullet.png");
