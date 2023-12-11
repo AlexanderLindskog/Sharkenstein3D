@@ -7,6 +7,11 @@
 #include <vector>
 #include <tuple>
 
+/*
+ * The state that shows the previous highscores
+ * This can be entered from the main menu or after the player has won the game 
+ */
+
 class Hajscore : public State
 {
 public:
@@ -23,6 +28,7 @@ private:
     std::vector<std::tuple<std::string, int>> hajscores;
     sf::Font font;
     sf::Text score_text;
+    sf::View view;
 };
 
 #endif // HAJSCORE

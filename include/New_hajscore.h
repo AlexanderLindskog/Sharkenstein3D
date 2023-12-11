@@ -7,6 +7,11 @@
 #include <vector>
 #include <tuple>
 
+/*
+ * The state you enter when you win the game
+ * The player enter their name, and their score + name is saved to a file 
+ */
+
 class New_hajscore : public State
 {
 public:

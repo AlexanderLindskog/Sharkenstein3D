@@ -27,7 +27,7 @@ Player::Player(float const x, float const y, Data const& game_data, Data_desc co
   angular_velocity{instance_stats.at("angular_velocity")},
   weapon{}, next_movement{}, won_game{false}, map{map}, font {}, damage_sound {}
 {
-    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
     {
         std::cout << "Error loading font" << std::endl;
         return;
@@ -224,7 +224,7 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     }
 
     // Render the text part of the HUD
-    sf::Vector2u window_size = window.getSize();
+    sf::Vector2u window_size {1280, 720};
     /*
     sf::RectangleShape rectangle(sf::Vector2f(0.8*window_size.x, 0.2*window_size.y));
     rectangle.setFillColor(sf::Color(100,250,50));
@@ -240,7 +240,8 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     ss << "HP: " << get_hp(); 
     text.setString(ss.str());
     text.setCharacterSize(window_size.y / 6);
-    text.setPosition(window_size.x*0.05, window_size.y *0.95 - 1.5*text.getLocalBounds().height);
+    text.setPosition(window_size.x*0.05, window_size.y * 0.95 - 1.5*text.getLocalBounds().height);
+    //text.setPosition(0, 0);
     window.draw(text);
     
     ss.str("");

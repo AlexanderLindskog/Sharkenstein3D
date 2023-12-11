@@ -11,7 +11,7 @@
 #include <sstream>
 
 Hajscore::Hajscore()
-: State {"offspring.ogg"}, hajscores{}, font{}, score_text{} 
+: State {"offspring.ogg"}, hajscores{}, font{}, score_text{}
 {
     Hajscore::load_data();
     Hajscore::load_text();
@@ -25,7 +25,7 @@ void Hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Hajscore::render(sf::RenderWindow& window)
 {
-    sf::Vector2u size = window.getSize();
+    sf::Vector2u size {1280,720};
     score_text.setString("Hajscore");
     unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
     score_text.setCharacterSize(size.y / 6);
@@ -61,10 +61,10 @@ void Hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
 
 void Hajscore::load_data()
 {
-    std::ifstream ip("resources/hajscore.csv");
+    std::ifstream ip("resources/data/hajscore.csv");
     if(!ip.is_open()) 
     {
-        std::ofstream HajscoreFile("resources/hajscore.csv");
+        std::ofstream HajscoreFile("resources/data/hajscore.csv");
         HajscoreFile.close();
         return;
     }
@@ -90,7 +90,7 @@ void Hajscore::load_data()
 }
 void Hajscore::load_text()
 {
-    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
     {
         std::cout << "Error loading font" << std::endl;
         return;
