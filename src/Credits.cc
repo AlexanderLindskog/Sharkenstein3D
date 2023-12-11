@@ -1,0 +1,73 @@
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+#include "Game.h"
+#include "Credits.h"
+#include "Main_Menu.h"
+#include <iostream>
+
+using namespace std;
+
+
+Credits::Credits()
+: State {"menu_music.ogg"},
+  exit_to_menu  {sf::Vector2f{500, 120}, sf::Vector2f{640, 250}, "resources/images/haj_score_button.png"},
+  font          {},
+  description   {},
+  view          {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)}
+{
+    set_up_text();
+}
+
+void Credits::handle(sf::Event const& event)
+{}
+
+void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
+{
+    window.setView(view);
+    
+    // Check if any of the buttons on the menu has been pressed.
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+    {
+        // Where in the window did the player click
+        sf::Vector2f click {window.mapPixelToCoords(sf::Mouse::getPosition(window))};
+
+        // Check if the player clicked on any of the buttons
+        exit_to_menu.handle_click(click);
+    }
+}
+
+void Credits::render(sf::RenderWindow& window)
+{   
+    window.setView(view);
+    
+    // Set the positio of the text, and draw it
+    description.setPosition(sf::Vector2f(640,360));
+    window.draw(description);
+
+    // draw the buttons
+    exit_to_menu.render(window);
+}
+
+void Credits::get_next_state(std::stack<std::shared_ptr<State>>& states)
+{
+    // If any of the buttons has been pressed add a new state, to the state stack
+    if (exit_to_menu.is_pressed())
+    {
+        states.pop();
+    }
+}
+
+// Function that helps to set up the description text
+void Credits::set_up_text()
+{
+    if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
+    std::cout << "Error loading font" << std::endl;
+
+    description.setString(L"Tack till Erik grupp 3!\n");
+    description.setFont(font);
+    description.setFillColor(sf::Color::White);
+    description.setOutlineColor(sf::Color::Red);
+    description.setOutlineThickness(2);
+    description.setPosition(0,0);
+    description.setOrigin(0,0);
+}
