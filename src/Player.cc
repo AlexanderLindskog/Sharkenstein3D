@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window/Keyboard.hpp>
+#include <SFML/Audio.hpp>
 #include <string>
 #include <iostream>
 #include <sstream>
@@ -12,6 +13,7 @@
 #include "Player.h"
 #include "Boss.h"
 #include "Projectile.h"
+#include "Bullet.h"
 #include "Rocket_Launcher.h"
 #include "Power_Up.h"
 #include "Chainpowerup.h"
@@ -23,7 +25,7 @@
 Player::Player(float const x, float const y, Data const& game_data, Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
   angular_velocity{instance_stats.at("angular_velocity")},
-  weapon{}, next_movement{}, won_game{false}, map{map}, font {}
+  weapon{}, next_movement{}, won_game{false}, map{map}, font {}, damage_sound {}
 {
     if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
     {
@@ -59,6 +61,9 @@ void Player::handle_collision(Game_Object* game_object, Game_Object_Vector & obj
     if((dynamic_cast<Enemy*>(game_object) || dynamic_cast<Projectile*>(game_object)) && invincibility_frame <= 0)
     {
         hp -= 1;
+        invincibility_frame = 1;
+        damage_sound.setBuffer(game_data.sounds.at("damage"));
+        damage_sound.play();
         invincibility_frame = instance_stats.at("invincibility");
     } 
     if (dynamic_cast<Star*>(game_object))

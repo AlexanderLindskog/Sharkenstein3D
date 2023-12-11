@@ -2,6 +2,7 @@
 #define PLAYER_H
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <string>
 #include <vector>
 #include <memory>
@@ -40,6 +41,7 @@ protected:
     bool won_game;
     Map& map;
     sf::Font font;
+    sf::Sound damage_sound;
 };
 
 #pragma GCC diagnostic pop
