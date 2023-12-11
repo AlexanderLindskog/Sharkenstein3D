@@ -21,6 +21,7 @@ public:
 private:
     sf::IntRect uvRect;
     int blink;
+    sf::Sound chainsaw_sound;
 };
 
 #endif
