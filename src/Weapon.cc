@@ -24,7 +24,7 @@ void Weapon::set_expired()
     expired = true;
 }
 
-void Weapon::render(sf::RenderWindow &, sf::Vector2f, std::vector<float>)
+void Weapon::render(sf::RenderWindow &, sf::Vector2f, float, std::vector<float>)
 {}
 
 void Weapon::render_hud(sf::RenderWindow& window)

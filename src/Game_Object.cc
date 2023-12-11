@@ -28,7 +28,7 @@ void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
 void Game_Object::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {}
 
-void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vector<float> len_to_wall)
+void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, float player_angle, std::vector<float> len_to_wall)
 {   
     sf::VertexArray sprite_lines{sf::Lines};
     
@@ -69,7 +69,16 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
     if (can_be_seen == true)
     {
         sf::RenderStates states;
-        states.texture = &game_data.textures.at(data_desc.texture_string);
+        float render_angle {std::fmod(player_angle-angle, 360)};
+        if (render_angle > 180)
+        {
+            render_angle -= 360;
+        }
+        else if (render_angle < -180)
+        {
+            render_angle += 360;
+        }
+        states.texture = get_texture(render_angle);
 
         sprite_render_texture.clear(sf::Color(0,0,0,0));
 
@@ -82,6 +91,11 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, std
     }
 
 
+}
+
+sf::Texture const* Game_Object::get_texture(float rotation)
+{
+    return &game_data.textures.at(data_desc.texture_string);
 }
 
 sf::Vector2f Game_Object::get_position()

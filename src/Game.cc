@@ -246,7 +246,7 @@ void Game::render(sf::RenderWindow& window)
         sf::Vector2f based_vect{current_pos.x * cos_var - current_pos.y * sin_var, 
                                 current_pos.x * sin_var + current_pos.y * cos_var};
 
-        iterator.second->render(window, based_vect, map.len_to_wall);
+        iterator.second->render(window, based_vect, player->get_angle(), map.len_to_wall);
     }
     
     // Render the mini-map
@@ -313,6 +313,14 @@ void Game::load_textures()
     add_texture("range", "resources/images/newrange.png");
     add_texture("boss", "resources/images/haj.png");
     add_texture("projectile", "resources/images/missile.png");
+    add_texture("missile_front", "resources/images/missile_front.png");
+    add_texture("missile_side_front_left", "resources/images/missile_side_front_left.png");
+    add_texture("missile_side_left", "resources/images/missile_side_left.png");
+    add_texture("missile_side_back_left", "resources/images/missile_side_back_left.png");
+    add_texture("missile_side_front_right", "resources/images/missile_side_front_right.png");
+    add_texture("missile_side_right", "resources/images/missile_side_right.png");
+    add_texture("missile_side_back_right", "resources/images/missile_side_back_right.png");
+    add_texture("missile_back", "resources/images/missile_back.png");
     add_texture("rocket_launcher", "resources/images/animation.png");
     add_texture("bullet", "resources/images/bullet.png");
     add_texture("chainsaw", "resources/images/chainsaw.png");
