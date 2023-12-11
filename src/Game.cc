@@ -313,6 +313,7 @@ void Game::load_textures()
     add_texture("boss", "resources/images/stifler_square.png");
     add_texture("projectile", "resources/images/missile.png");
     add_texture("rocket_launcher", "resources/images/animation.png");
+    add_texture("bullet", "resources/images/bullet.png");
     add_texture("chainsaw", "resources/images/chainsaw.png");
     add_texture("chainpowerup", "resources/images/chainpowerup.png");
     add_texture("minigun", "resources/images/minigun.png");
