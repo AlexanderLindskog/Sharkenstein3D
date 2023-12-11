@@ -17,7 +17,10 @@ public:
 
     virtual std::string get_type_name() override;
 
+    void animate(sf::Time const&);
 private:
+    sf::IntRect uvRect;
+    int blink;
 };
 
 #endif

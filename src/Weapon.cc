@@ -32,6 +32,8 @@ void Weapon::render_hud(sf::RenderWindow& window)
 {
     float scale_width {game_data.stats.at(data_desc.data_string).at("sprite_width")};
     float scale_height {game_data.stats.at(data_desc.data_string).at("sprite_height")};
+    float pos_offset_x {game_data.stats.at(data_desc.data_string).at("sprite_offset_x")};
+    float pos_offset_y {game_data.stats.at(data_desc.data_string).at("sprite_offset_y")};
 
     sf::Vector2u window_size = window.getSize();
     sf::Vector2f texture_size {sprite.getTexture()->getSize()};
@@ -41,7 +43,7 @@ void Weapon::render_hud(sf::RenderWindow& window)
     sf::Vector2f sprite_size = sprite.getScale();
 
     sprite.setOrigin(sprite_size.x/ 2, sprite_size.y / 2);
-    sprite.setPosition(window_size.x - sprite_rect2.width, window_size.y - sprite_rect2.height*0.75);
+    sprite.setPosition(window_size.x*pos_offset_x, window_size.y*pos_offset_y);
     sprite.setRotation(0);
     window.draw(sprite);
 }
