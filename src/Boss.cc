@@ -22,11 +22,12 @@ void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_
 {
     if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object))
     {
-        if (hp != 1)
+        if (hp != 1 && invincibility_frame <= 0)
         {
             hp -= 1;
+            invincibility_frame = 1;
         }
-        else
+        else if (hp == 1 && invincibility_frame <= 0)
         {
             game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, Data_desc {"grand_star", "grand_star"}, 0));
             expired = true;
@@ -37,6 +38,7 @@ void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_
 void Boss::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     weapon_cooldown -= t_delta.asSeconds();
+    invincibility_frame -= t_delta.asSeconds();
     search(t_delta, object_vector);
 }
 
