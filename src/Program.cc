@@ -12,7 +12,7 @@
 
 Program::Program(unsigned const screenw, unsigned const screenh) :
     prog_is_running{true}, 
-    window{sf::VideoMode(sf::VideoMode::getDesktopMode().width, sf::VideoMode::getDesktopMode().height), "Hajar ibland oss"},
+    window{sf::VideoMode(sf::VideoMode::getDesktopMode().width, sf::VideoMode::getDesktopMode().height), "Hajar ibland oss", sf::Style::Fullscreen},
     states{},
     clock{},
     music{}
