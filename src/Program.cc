@@ -50,6 +50,9 @@ void Program::start()
             active_state->handle(event);
         }
 
+        //sf::View view {{sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)}};
+        //window.setView(view);
+
         // update delen
         active_state->update(window, clock.restart());
 

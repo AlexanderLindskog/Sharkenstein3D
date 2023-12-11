@@ -310,7 +310,8 @@ void Game::render_debug(sf::RenderWindow& window)
 
 void Game::render(sf::RenderWindow& window)
 {   
-    window.setView(view);
+    //window.setView(view);
+
     map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
     
     // Loopa över alla game_objects och rita dem som är ok
@@ -362,7 +363,6 @@ void Game::render(sf::RenderWindow& window)
     black_box.setFillColor(sf::Color::Black);
     window.draw(black_box);
     
-
     view.setCenter(player->get_position());
     view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));
     view.zoom(4.f);
@@ -370,10 +370,12 @@ void Game::render(sf::RenderWindow& window)
     
     map.render_map_2D(window);
     
-    view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
     view.zoom(0.25f);
+    view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
+    
     view.setCenter(screenw / 2, screenh / 2);
-    window.setView(window.getDefaultView());
+
+    window.setView(view);
     
     // HUD
     player->render_hud(window, score, clock.getElapsedTime().asMilliseconds());

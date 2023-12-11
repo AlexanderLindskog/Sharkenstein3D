@@ -21,7 +21,7 @@ void Game_Over::update(sf::RenderWindow& window, sf::Time const& t_delta)
 {
     if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
     {
-        sf::Vector2f click {sf::Mouse::getPosition(window)};
+        sf::Vector2f click {window.mapPixelToCoords(sf::Mouse::getPosition(window))};
         
         restart_game.handle_click(click);        
         main_menu.handle_click(click);

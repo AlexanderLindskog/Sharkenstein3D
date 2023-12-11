@@ -34,7 +34,7 @@ void Weapon::render_hud(sf::RenderWindow& window)
     float pos_offset_x {game_data.stats.at(data_desc.data_string).at("sprite_offset_x")};
     float pos_offset_y {game_data.stats.at(data_desc.data_string).at("sprite_offset_y")};
 
-    sf::Vector2u window_size = window.getSize();
+    sf::Vector2u window_size {1280, 720};
     sf::Vector2f texture_size {sprite.getTexture()->getSize()};
     sprite.setScale(window_size.x * scale_width / texture_size.x, window_size.y * scale_height / texture_size.y);
 
