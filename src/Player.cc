@@ -27,7 +27,7 @@ Player::Player(float const x, float const y, Data const& game_data, Data_desc co
   angular_velocity{instance_stats.at("angular_velocity")},
   weapon{}, next_movement{}, won_game{false}, map{map}, font {}, damage_sound {}
 {
-    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
     {
         std::cout << "Error loading font" << std::endl;
         return;
