@@ -46,8 +46,6 @@ void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
 void Main_Menu::render(sf::RenderWindow& window)
 {   
     window.setView(view);
-    std::cout << "kom hit" << std::endl;
-    // Set the positio of the text, and draw it
 
     // draw the buttons
     game.render(window);
