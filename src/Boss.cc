@@ -142,17 +142,18 @@ void Boss::render(sf::RenderWindow & window, sf::Vector2f based_vect, std::vecto
         window.draw(sprite);
     }
 
+    float middle_sprite_x {640 + perpendicular_len/straight_len * 640};
     sf::RectangleShape rectangle1;
 
-    rectangle1.setSize(sf::Vector2f(1280/2, 720/20));
-    rectangle1.setOrigin(sf::Vector2f(1280/4,720/40));
-    rectangle1.setPosition(1280/2, 720*1/10);
+    rectangle1.setSize(sf::Vector2f(2*half_sprite_width, sprite_height*0.1f));
+    rectangle1.setOrigin(sf::Vector2f(half_sprite_width, sprite_height*0.05f));
+    rectangle1.setPosition(middle_sprite_x, line_bottom-sprite_height);
     rectangle1.setFillColor(sf::Color{0,0,0});
 
     sf::RectangleShape rectangle2;
-    rectangle2.setSize(sf::Vector2f(1280/2*hp/10, 720/20));
-    rectangle2.setOrigin(sf::Vector2f(1280/4,720/40));
-    rectangle2.setPosition(1280/2, 720*1/10);
+    rectangle2.setSize(sf::Vector2f(2*half_sprite_width*(hp/10.f),sprite_height*0.1f));
+    rectangle2.setOrigin(sf::Vector2f(half_sprite_width, sprite_height*0.05f));
+    rectangle2.setPosition(middle_sprite_x, line_bottom-sprite_height);
     rectangle2.setFillColor(sf::Color{255,0,0});
 
     window.draw(rectangle1);
