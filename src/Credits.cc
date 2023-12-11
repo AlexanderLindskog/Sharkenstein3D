@@ -10,7 +10,7 @@ using namespace std;
 
 Credits::Credits()
 : State {"menu_music.ogg"},
-  exit_to_menu  {sf::Vector2f{500, 120}, sf::Vector2f{640, 250}, "resources/images/haj_score_button.png"},
+  exit_to_menu  {sf::Vector2f{500, 120}, sf::Vector2f{640, 640}, "resources/images/return_menu.png"},
   font          {},
   description   {},
   view          {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)}
@@ -41,7 +41,7 @@ void Credits::render(sf::RenderWindow& window)
     window.setView(view);
     
     // Set the positio of the text, and draw it
-    description.setPosition(sf::Vector2f(640,360));
+    description.setPosition(sf::Vector2f(0,0));
     window.draw(description);
 
     // draw the buttons
@@ -63,7 +63,7 @@ void Credits::set_up_text()
     if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
     std::cout << "Error loading font" << std::endl;
 
-    description.setString(L"Tack till Erik grupp 3!\n");
+    description.setString(L"Tack till Erik grupp 3!");
     description.setFont(font);
     description.setFillColor(sf::Color::White);
     description.setOutlineColor(sf::Color::Red);
