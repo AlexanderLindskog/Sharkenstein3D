@@ -9,13 +9,17 @@
 #include "Data.h"
 
 Map::Map(std::map<std::string,sf::Texture>& textures)
-: map_tiles{}, textures{textures}, col_nr{}, row_nr{}, wall_lines{sf::Lines, 1280*2}, door_lines{sf::Lines, 1280*2}, sprite{}, texture_2D{}, size{}
+: map_tiles{}, col_nr{}, row_nr{0}, len_to_wall{}, textures{textures}, y_vector{},
+  floor_src_image{}, ceil_src_image{}, floor_ceil_image{}, floor_ceil_texture{}, floor_ceil_sprite{},
+  wall_lines{sf::Lines, 1280*2}, door_lines{sf::Lines, 1280*2}, wall_render_texture{}, wall_sprite{},
+  texture_2D{}, sprite_2D{}
 {
     std::fstream map_file {};
     std::string line {};
                       
     map_file.open("resources/data/map.txt", std::ios::in);
     
+    // Make tile map from textfile and calculate number of rows and columns
     while(std::getline(map_file,line))
     {
         col_nr = 0;
@@ -28,11 +32,8 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    size.x = map_tiles.back()->x;
-    size.y = map_tiles.back()->y;
-
-    texture_image_floor.loadFromFile("resources/images/floor1.png");
-    texture_image_ceil.loadFromFile("resources/images/spruce_planks.png");
+    floor_src_image.loadFromFile("resources/images/floor1.png");
+    ceil_src_image.loadFromFile("resources/images/spruce_planks.png");
     floor_ceil_image.create(1280, 720);
 
     y_vector.reserve(screen_width);
@@ -42,18 +43,18 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
 
 void Map::build_texture()
 {   
-    texture_2D.create((size.x + 1) * 256, (size.y + 1) * 256);
+    texture_2D.create(col_nr * 256, row_nr * 256);
     for (auto const& map_tile : map_tiles)
     {   
         texture_2D.draw(map_tile->sprite);
     }
     texture_2D.display();
-    sprite.setTexture(texture_2D.getTexture());
+    sprite_2D.setTexture(texture_2D.getTexture());
 }
 
 void Map::render_map_2D(sf::RenderWindow& window)
 {
-    window.draw(sprite);
+    window.draw(sprite_2D);
 }
 
 bool Map::has_collided(float x, float y, double radius)
@@ -97,8 +98,8 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     create_floor_ceil_sprite(player_pos_vec, direction_vec, plane_vec);
     
     //Rendera ut golv + tak som en sprite med framtagna texturen.
-    floor_ceil_text.loadFromImage(floor_ceil_image);
-    floor_ceil_sprite.setTexture(floor_ceil_text);
+    floor_ceil_texture.loadFromImage(floor_ceil_image);
+    floor_ceil_sprite.setTexture(floor_ceil_texture);
     window.draw(floor_ceil_sprite);
 
     wall_render_texture.clear(sf::Color(0,0,0,0));
@@ -228,7 +229,6 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                 tile_texture = "door";
                 break;
             }
-            
         }
 
         int draw_start{};
@@ -362,7 +362,7 @@ void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vecto
             }
 
             // Create texture for floor
-            pixel_color = texture_image_floor.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            sf::Color pixel_color {floor_src_image.getPixel(tex_cord_floor.x, tex_cord_floor.y)};
 
             pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
             pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));
@@ -374,7 +374,7 @@ void Map::create_floor_ceil_sprite(sf::Vector2f const& player_pos_vec, sf::Vecto
             floor_ceil_image.setPixel(x + 1, y + 1, pixel_color);
 
             // Create texture for ceiling
-            pixel_color = texture_image_ceil.getPixel(tex_cord_floor.x, tex_cord_floor.y);
+            pixel_color = ceil_src_image.getPixel(tex_cord_floor.x, tex_cord_floor.y);
 
             pixel_color.r = pixel_color.r * (1 - row_distance / (fade_dist * 1));
             pixel_color.g = pixel_color.g * (1 - row_distance / (fade_dist * 1));

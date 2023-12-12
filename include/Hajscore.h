@@ -28,7 +28,6 @@ private:
     std::vector<std::tuple<std::string, int>> hajscores;
     sf::Font font;
     sf::Text score_text;
-    sf::View view;
 };
 
 #endif // HAJSCORE

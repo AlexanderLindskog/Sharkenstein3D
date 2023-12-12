@@ -41,10 +41,10 @@ private:
     Button description_2;
     Button secret_1;
     Button secret_2;
-    sf::Sprite no_shark_sprite;
     sf::Texture no_shark_texture;
-    sf::Sprite sus_sprite;
+    sf::Sprite no_shark_sprite;
     sf::Texture sus_texture;
+    sf::Sprite sus_sprite;
     bool is_menu_1;
     bool is_secret_on_1;
     bool is_secret_on_2;

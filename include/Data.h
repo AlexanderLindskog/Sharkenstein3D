@@ -6,7 +6,8 @@
 #include <vector>
 #include <map>
 
-//Definerar Data här. Kanske finns bättre sätt, men näee orkar fan inte!
+const int screen_width = 1280;
+const int screen_height = 720;
 
 struct Data
 {

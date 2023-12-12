@@ -33,13 +33,9 @@
 #include "Shotgunpowerup.h"
 #include "Gib.h"
 
-// The default size of the screen
-unsigned const screenw {1280};
-unsigned const screenh {720};
-
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
-  view{sf::Vector2f(screenw/2, screenh/2), sf::Vector2f(screenw, screenh)}, 
+  view{sf::Vector2f(screen_width/2, screen_height/2), sf::Vector2f(screen_width, screen_height)}, 
   score{}, clock{}
 {   
     // Load and initialize the texture, stats, and sound that are used 
@@ -267,7 +263,7 @@ void Game::render(sf::RenderWindow& window)
     view.zoom(0.25f);
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
     
-    view.setCenter(screenw / 2, screenh / 2);
+    view.setCenter(screen_width / 2, screen_height / 2);
 
     window.setView(view);
     

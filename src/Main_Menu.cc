@@ -11,6 +11,7 @@ using namespace std;
 
 Main_Menu::Main_Menu()
 : State {"menu_music.ogg"},
+  view              {sf::Vector2f(640, 360), sf::Vector2f(1280, 720)},
   game_1            {sf::Vector2f{220, 76}, sf::Vector2f{1016, 263}, "resources/images/start_1.png"},
   game_2            {sf::Vector2f{160, 40}, sf::Vector2f{652, 462}, "resources/images/invisible_texture.png"},
   haj_score_1       {sf::Vector2f{220, 76}, sf::Vector2f{1016, 350}, "resources/images/hajscore_1.png"},
@@ -25,14 +26,13 @@ Main_Menu::Main_Menu()
   description_2     {sf::Vector2f{332, 200}, sf::Vector2f{1100, 320}, "resources/images/description_2.png"},
   secret_1          {sf::Vector2f{34, 36}, sf::Vector2f{448, 683}, "resources/images/invisible_texture.png"},
   secret_2          {sf::Vector2f{44, 38}, sf::Vector2f{652, 628}, "resources/images/invisible_texture.png"},
-  view              {sf::Vector2f(640, 360), sf::Vector2f(1280, 720)},
+  no_shark_texture  {},
+  no_shark_sprite   {},
+  sus_texture       {},
+  sus_sprite        {},
   is_menu_1         {true},
   is_secret_on_1    {false},
-  is_secret_on_2    {false},
-  no_shark_sprite   {},
-  no_shark_texture  {},
-  sus_sprite        {},
-  sus_texture       {}
+  is_secret_on_2    {false}
 {
     no_shark_texture.loadFromFile("resources/images/mainmenu_1_secret.png");
     no_shark_sprite.setTexture(no_shark_texture);

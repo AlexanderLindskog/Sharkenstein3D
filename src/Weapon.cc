@@ -9,7 +9,7 @@
 Weapon::Weapon(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
 : Dynamic{init_player->get_position().x, init_player->get_position().y,
   game_data, description, init_player->get_angle()}, player_ptr{init_player},
-  weapon_time{instance_stats.at("weapon_time")}, text {}, font {}
+  weapon_time{instance_stats.at("weapon_time")}, font {}, text {}
 {
     load_text();
     std::shared_ptr<Game_Object> player = player_ptr.lock();

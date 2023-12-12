@@ -12,11 +12,11 @@ using namespace std;
 
 
 Credits::Credits()
-: State {"theballadof.ogg"},
+: State         {"theballadof.ogg"},
+  view          {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)},
   exit_to_menu  {sf::Vector2f{500, 120}, sf::Vector2f{640, 640}, "resources/images/return_menu.png"},
   font          {},
-  description   {},
-  view          {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)}
+  description   {}
 {
     set_up_text();
 }
