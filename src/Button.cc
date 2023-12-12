@@ -39,3 +39,8 @@ bool Button::is_pressed()
     }
     return false;
 }
+
+void Button::set_is_pressed(bool is_pressed)
+{
+    pressed = is_pressed;
+}
