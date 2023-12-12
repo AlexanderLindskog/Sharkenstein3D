@@ -9,6 +9,7 @@
 #include <tuple>
 #include <vector>
 #include <sstream>
+#include <iomanip>
 
 Hajscore::Hajscore()
 : State {"offspring.ogg"}, hajscores{}, font{}, score_text{}
@@ -29,18 +30,74 @@ void Hajscore::render(sf::RenderWindow& window)
     //draw, repeat. 
     sf::Vector2u size {1280,720};
     score_text.setString("Hajscore");
-    unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
     score_text.setCharacterSize(size.y / 6);
+    unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
     unsigned int height = score_text.getLocalBounds().height / 2;
     score_text.setPosition(width, height);
+    height += score_text.getLocalBounds().height;
     window.draw(score_text);
-    
+ 
+    score_text.setCharacterSize(size.y / 12);
     for (unsigned int i = 0; i < hajscores.size(); i++)
     {
+        std::string name_string = std::get<0>(hajscores[i]);
         std::stringstream ss;
-        ss << std::get<1>(hajscores[i]);
-        std::string score_string = ss.str();
-        score_text.setString(std::get<0>(hajscores[i]) + " : " + score_string);
+        ss << name_string
+           << std::setfill(' ')
+           << std::setw(11 - name_string.size())
+           << ":"
+           << std::setw(5) 
+           << std::get<1>(hajscores[i]);
+        
+
+        int time {std::get<2>(hajscores[i])}; 
+        int minutes {};
+        int seconds {};
+        std::string minutes_string {"00"};
+        std::string seconds_string {"00"};
+        std::string milliseconds_string {"00"};
+        if (time > (1000*60))
+        {
+            minutes = time / (1000*60);
+            time -= (minutes*1000*60);
+            if (minutes < 10)
+            {
+                minutes_string = "0" + std::to_string(minutes);
+            }
+            else
+            {
+                minutes_string = std::to_string(minutes);
+            }
+        }
+        if (time > 1000)
+        {
+            seconds = time / 1000;
+            time -= seconds * 1000; 
+            if (seconds < 10)
+            {
+                seconds_string = "0" + std::to_string(seconds);
+            }
+            else
+            {
+                seconds_string = std::to_string(seconds);
+            }
+        }
+        if (time < 10)
+        {
+            milliseconds_string = "00" + std::to_string(time);
+        }
+        else if (time < 100)
+        {
+            milliseconds_string = "0" + std::to_string(time);
+        }
+        else
+        {
+            milliseconds_string = std::to_string(time);
+        }
+        ss << ", " << minutes_string << ":" << seconds_string << ":" << milliseconds_string;
+        score_text.setString(ss.str());
+
+
         height += score_text.getLocalBounds().height;
         width = size.x / 2 - score_text.getLocalBounds().width / 2;
 
@@ -73,7 +130,7 @@ void Hajscore::load_data()
     }
     std::string name {};
     std::string score {};
-    
+    std::string time {};
     //Only load the first 5 scores, if there is more than 5 scores.
     int i {0};
     while(ip.good())
@@ -84,8 +141,9 @@ void Hajscore::load_data()
         {
             return;
         }
-        getline(ip, score, '\n');
-        hajscores.push_back(std::make_tuple(name, stoi(score)));
+        getline(ip, score, ',');
+        getline(ip, time, '\n');
+        hajscores.push_back(std::make_tuple(name, stoi(score), stoi(time)));
         if (i == 5)
         {
             break;
@@ -94,7 +152,7 @@ void Hajscore::load_data()
 }
 void Hajscore::load_text()
 {
-    if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
+    if (!font.loadFromFile("resources/fonts/unispace_rg.ttf"))
     {
         std::cout << "Error loading font" << std::endl;
         return;

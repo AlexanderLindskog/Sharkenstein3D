@@ -289,7 +289,7 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
     {
         sf::Time time1 = clock.getElapsedTime();
         states.pop();
-        states.push(std::make_shared<New_hajscore>(score - (int) time1.asSeconds() + 100*player->get_hp()));
+        states.push(std::make_shared<New_hajscore>(score - (int) time1.asSeconds() + 100*player->get_hp(), time1.asMilliseconds()));
     }
     // When a player dies go to the game over screen
     if (player->is_dead())

@@ -25,7 +25,7 @@ public:
     void load_data();
     void load_text();
 private:
-    std::vector<std::tuple<std::string, int>> hajscores;
+    std::vector<std::tuple<std::string, int, int>> hajscores;
     sf::Font font;
     sf::Text score_text;
     sf::View view;
