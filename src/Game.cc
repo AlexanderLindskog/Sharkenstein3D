@@ -361,7 +361,7 @@ void Game::load_textures()
     add_texture("wood_floor","water_damaged_wood.png");
     add_texture("player", "no_texture.png");
     add_texture("wall", "wall.png");
-    add_texture("iron_door", "multiple_doors.png"); //single_door.png
+    add_texture("iron_door", "multiple_door.png"); //single_door.png
     add_texture("ceiling", "ceiling.png");
 }
 
