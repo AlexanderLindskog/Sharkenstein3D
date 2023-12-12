@@ -315,7 +315,7 @@ void Game::load_textures()
 {   
     add_texture("star", "star.png");
     add_texture("grand_star", "grand_star.png");
-    add_texture("brick", "test_tile9.png");
+    add_texture("brick", "wall.png");
     add_texture("explosion", "explosion.png");
     add_texture("melee", "melee.png");
     add_texture("range", "range.png");
@@ -359,9 +359,10 @@ void Game::load_textures()
     add_texture("shotgunpowerup", "shotgunpowerup.png");
     add_texture("no_texture", "no_texture.png");
     add_texture("wood_floor","water_damaged_wood.png");
+    add_texture("floor_with_star","floor_star.png");
     add_texture("player", "no_texture.png");
     add_texture("wall", "wall.png");
-    add_texture("iron_door", "multiple_door.png"); //single_door.png
+    add_texture("iron_door", "single_door.png"); //single_door.png
     add_texture("ceiling", "ceiling.png");
 }
 
