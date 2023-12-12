@@ -63,7 +63,7 @@ void Credits::set_up_text()
     if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
     std::cout << "Error loading font" << std::endl;
 
-    description.setString("Tack till Eric-Grupp-03!");
+    description.setString("Tack till Eric-Grupp-03!\nhttps://youtu.be/2fO3foJgQMg");
     description.setFont(font);
     description.setFillColor(sf::Color::White);
     description.setOutlineColor(sf::Color::Red);

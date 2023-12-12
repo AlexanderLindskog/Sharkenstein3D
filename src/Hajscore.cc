@@ -25,6 +25,8 @@ void Hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
 
 void Hajscore::render(sf::RenderWindow& window)
 {
+    //For the text: Set string, set char. size, set position, 
+    //draw, repeat. 
     sf::Vector2u size {1280,720};
     score_text.setString("Hajscore");
     unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
@@ -61,6 +63,7 @@ void Hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
 
 void Hajscore::load_data()
 {
+    //Load the data from the csv file "hajscore.csv".
     std::ifstream ip("resources/data/hajscore.csv");
     if(!ip.is_open()) 
     {
@@ -71,6 +74,7 @@ void Hajscore::load_data()
     std::string name {};
     std::string score {};
     
+    //Only load the first 5 scores, if there is more than 5 scores.
     int i {0};
     while(ip.good())
     {

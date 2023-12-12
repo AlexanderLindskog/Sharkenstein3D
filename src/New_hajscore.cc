@@ -20,6 +20,9 @@ New_hajscore::New_hajscore(int init_incomingscore)
 
 void New_hajscore::handle(sf::Event const& event)
 {
+    //Read the input text from keyboard. If the user presses
+    //the backspace key, whithout having any text in the input
+    //than do nothing, otherwise erase the last character.
     if (event.type == sf::Event::TextEntered && input_text.size() < 10)
     {
         if (event.text.unicode < 128)
@@ -42,6 +45,8 @@ void New_hajscore::render(sf::RenderWindow& window)
 {
     sf::Vector2u size{1280,720};
     std::stringstream ss;
+
+    //Write "Your score"
     ss << "Your score: " << incoming_score;
     score_text.setString(ss.str());
     unsigned int width = size.x / 2 - score_text.getLocalBounds().width / 2;
@@ -51,6 +56,7 @@ void New_hajscore::render(sf::RenderWindow& window)
     score_text.setFillColor(sf::Color::White);
     window.draw(score_text); 
 
+    //Write the input text
     score_text.setString(input_text);
     height += score_text.getLocalBounds().height;
     width = size.x / 2 - score_text.getLocalBounds().width / 2;
@@ -58,6 +64,7 @@ void New_hajscore::render(sf::RenderWindow& window)
     score_text.setColor(sf::Color::Red);
     window.draw(score_text);
 
+    //Wrie Press Enter to save
     score_text.setString("Press Enter to save");
     height += score_text.getLocalBounds().height;
     width = size.x / 2 - score_text.getLocalBounds().width / 2;
@@ -69,6 +76,9 @@ void New_hajscore::render(sf::RenderWindow& window)
 
 void New_hajscore::get_next_state(std::stack<std::shared_ptr<State>>& states)
 {   
+    //If the user press enter, save the score and change the state
+    //to the hajscore state. If there is no text in the input,
+    //the name sets to "Finn" instead.
     if (!sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
     {
         return;
@@ -98,6 +108,7 @@ void New_hajscore::load_text()
 
 void New_hajscore::save_data()
 {
+    //Insertion sort algorithm
     std::vector<std::tuple<std::string, int>> temp_hajscores;
     if (hajscores.size() > 0)
     {
@@ -128,7 +139,7 @@ void New_hajscore::save_data()
     }
 
     hajscores = temp_hajscores;
- 
+    //Save the hajscores to the csv file.
     std::ofstream HajscoreFile("resources/data/hajscore.csv");
     if (hajscores.size() > 0)
     {
