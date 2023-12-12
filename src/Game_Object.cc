@@ -43,7 +43,18 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
     float middle_screen_y {static_cast<float>(0.5 * 720)};
     float line_bottom {middle_screen_y + line_height / 2 - float_point};
     
-    sf::Vector2u texture_size = game_data.textures.at(data_desc.texture_string).getSize();
+    float render_angle {static_cast<float>(std::fmod(player_angle-angle, 360))};
+    if (render_angle > 180)
+    {
+        render_angle -= 360;
+    }
+    else if (render_angle < -180)
+    {
+        render_angle += 360;
+    }
+
+    sf::Texture const* object_texture {get_texture(render_angle)};
+    sf::Vector2u texture_size = object_texture->getSize();
 
     bool can_be_seen {false};
 
@@ -69,16 +80,8 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
     if (can_be_seen == true)
     {
         sf::RenderStates states;
-        float render_angle {std::fmod(player_angle-angle, 360)};
-        if (render_angle > 180)
-        {
-            render_angle -= 360;
-        }
-        else if (render_angle < -180)
-        {
-            render_angle += 360;
-        }
-        states.texture = get_texture(render_angle);
+        
+        states.texture = object_texture;
 
         sprite_render_texture.clear(sf::Color(0,0,0,0));
 
