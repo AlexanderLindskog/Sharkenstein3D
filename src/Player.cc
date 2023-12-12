@@ -22,10 +22,11 @@
 #include "Minigun.h"
 #include "Minipowerup.h"
 
-Player::Player(float const x, float const y, Data const& game_data, Data_desc const& description, float const theta, Map& map)
+Player::Player(float const x, float const y, Data const& game_data,
+               Data_desc const& description, float const theta, Map& map)
 : Mortal{x, y, game_data, description, theta}, stars_left{},
-  angular_velocity{instance_stats.at("angular_velocity")},
-  weapon{}, next_movement{}, won_game{false}, map{map}, font {}, damage_sound {}
+  angular_velocity{instance_stats.at("angular_velocity")}, weapon{},
+  next_movement{}, won_game{false}, map{map}, font {}, damage_sound {}
 {
     if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
     {
@@ -42,7 +43,12 @@ void Player::init_weapon(Game_Object_Vector& game_objects)
     {
         throw std::runtime_error("Attempted to use a null shared_ptr.");
     }
-    weapon = std::make_shared<Rocket_Launcher>(player_shared, game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
+    
+    Data_desc rocket_launcher_desc {"rocket_launcher", "rocket_launcher"};
+    weapon = std::make_shared<Rocket_Launcher>
+    (
+        player_shared, game_data, rocket_launcher_desc
+    );
     game_objects.push_back(weapon);
 }
 
@@ -56,27 +62,36 @@ int Player::get_stars_left()
     return stars_left;
 }
 
-void Player::handle_collision(Game_Object* game_object, Game_Object_Vector & object_vector)
+void Player::handle_collision(Game_Object* game_object,
+                              Game_Object_Vector & object_vector)
 {
-    if((dynamic_cast<Enemy*>(game_object) || dynamic_cast<Projectile*>(game_object)) && invincibility_frame <= 0)
+    if((  dynamic_cast<Enemy*>(game_object)
+       || dynamic_cast<Projectile*>(game_object)) && invincibility <= 0)
     {
-        hp -= 1;
-        invincibility_frame = 1;
         damage_sound.setBuffer(game_data.sounds.at("damage"));
         damage_sound.play();
-        invincibility_frame = instance_stats.at("invincibility");
+        
+        hp -= 1;
+        invincibility = instance_stats.at("invincibility");
     } 
     if (dynamic_cast<Star*>(game_object))
     {
-        if (stars_left == 1)
+        if (stars_left == 1)  // Last star spawn boss
         {
-            object_vector.push_back(std::make_shared<Boss>(game_data, Data_desc {"boss", "boss"}, 0, shared_from_this(), map));
+            Data_desc boss_desc {"boss", "boss"};
+            object_vector.push_back
+            (
+                std::make_shared<Boss>
+                (
+                    game_data, boss_desc, 0, shared_from_this(), map
+                )
+            );
         }
         if (stars_left > 0)
         {
             --stars_left;
         }
-        else if (stars_left == 0)
+        else if (stars_left == 0)  // Grand star is collected and game is won
         {
             won_game = true;
         }
@@ -111,17 +126,19 @@ void Player::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
     get_next_movement(t_delta);
 
     // Invincibillity
-    if (invincibility_frame > 0)
+    if (invincibility > 0)
     {
-        invincibility_frame -= t_delta.asSeconds();
+        invincibility -= t_delta.asSeconds();
     }
-    
-    // Creates something when all stars is collected?
 
     // Return to default weapon if current is expired
     if (weapon->is_expired())
     {
-        weapon = std::make_shared<Rocket_Launcher>(shared_from_this(), game_data, Data_desc {"rocket_launcher", "rocket_launcher"});
+        Data_desc rocket_launcher_desc {"rocket_launcher", "rocket_launcher"};
+        weapon = std::make_shared<Rocket_Launcher>
+        (
+            shared_from_this(), game_data, rocket_launcher_desc
+        );
         object_vector.push_back(weapon);
     }
 }
@@ -134,67 +151,67 @@ void Player::set_position(float const x, float const y)
 
 void Player::map_collision(Map& map,Game_Object_Vector & game_objects)
 {   
-    
-    if( map.has_collided(position_vec.x + next_movement.x, position_vec.y + next_movement.y, get_radius() ) == false)
-    {   
+    sf::Vector2f next_position {position_vec + next_movement};
+    // Next position is not in a wall
+    if(!map.has_collided(next_position.x, next_position.y, get_radius()))
+    {
         position_vec += next_movement;
-        sprite.sf::Sprite::setPosition(position_vec);
     }
-    else if( map.has_collided(position_vec.x + next_movement.x, position_vec.y, get_radius() ) == false)
+    // Next x position is not in a wall
+    else if(!map.has_collided(next_position.x, position_vec.y, get_radius()))
     {   
         position_vec.x += next_movement.x;
-        sprite.sf::Sprite::setPosition(position_vec);
     }
-    else if( map.has_collided(position_vec.x, position_vec.y + next_movement.y, get_radius() ) == false)
+    // Next y position is not in a wall
+    else if(!map.has_collided(position_vec.x, next_position.y, get_radius()))
     {   
         position_vec.y += next_movement.y;
-        sprite.sf::Sprite::setPosition(position_vec);
     }
-
+    sprite.setPosition(position_vec);
 }
 
-//Takes input and moves player
+// Calculates players next movement based on keyboard input
 void Player::get_next_movement(sf::Time const& t_delta)
 {
-    next_movement.x = 0.f;
-    next_movement.y = 0.f;
+    next_movement = sf::Vector2f(0, 0);
+
+    // Left
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
         next_movement.x += cos(2 * M_PI * angle / 360 - M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 - M_PI_2);
     }
+    // Right
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
         next_movement.x += cos(2 * M_PI * angle / 360 + M_PI_2);
         next_movement.y += sin(2 * M_PI * angle / 360 + M_PI_2);
     }
+    // Backwards
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
     {
         next_movement.x += cos(2 * M_PI * angle / 360  + M_PI);
         next_movement.y += sin(2 * M_PI * angle / 360  + M_PI);
     }
+    // Forward
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
         next_movement.x += cos(2 * M_PI * angle / 360);
         next_movement.y += sin(2 * M_PI * angle / 360);
     }
     
-    if (next_movement.x < 0.000001 && next_movement.x > -0.000001)
+    float next_movement_norm
     {
-        next_movement.x = 0;
-    }
-    if (next_movement.y < 0.000001 && next_movement.y > -0.000001)
-    {
-        next_movement.y = 0;
-    }
+        static_cast<float>(sqrt(  pow(next_movement.x, 2)
+                                + pow(next_movement.y, 2)))
+    };
     
-    if (next_movement.x != 0.f && next_movement.y != 0.f)
+    // Check if a direction is well defined (norm can be 1 or sqrt(2) so .1 is enough)
+    if (next_movement_norm > .1f)
     {
-        next_movement.x = next_movement.x / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
-        next_movement.y = next_movement.y / sqrt(pow(next_movement.x, 2) + pow(next_movement.y, 2));
+        next_movement *= 1 / next_movement_norm;
     }
-    next_movement.x *= speed * t_delta.asSeconds();
-    next_movement.y *= speed * t_delta.asSeconds();
+    next_movement *= speed * t_delta.asSeconds();
     return;
 }
 
@@ -214,37 +231,41 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     weapon->render_hud(window);
 
     // Give screen red hue when player takes damage
-    if(invincibility_frame > 0)
+    if(invincibility > 0)
     {
+        float intensity {invincibility / instance_stats.at("invincibility")};
         sf::RectangleShape rectangle;
-        rectangle.setSize(sf::Vector2f(window.getSize().x, window.getSize().y));
+        rectangle.setSize(sf::Vector2f(screen_width, screen_height));
         rectangle.setPosition(0, 0);
-        rectangle.setFillColor(sf::Color{255,0,0,
-                                         sf::Uint8(invincibility_frame/instance_stats.at("invincibility")*255.f)});
+        rectangle.setFillColor(sf::Color{255,0,0, sf::Uint8(intensity*255)});
         window.draw(rectangle);
     }
 
     // Render the text part of the HUD
-    sf::Vector2u window_size {1280, 720};
-
     sf::Text text {};
+    std::stringstream ss {};
+    
     text.setFont(font);
     text.setFillColor(sf::Color::White);
     text.setOutlineColor(sf::Color::Black);
     text.setOutlineThickness(2);
-    std::stringstream ss;
+    text.setCharacterSize(screen_height / 6);
+    
+    // HP in bottom left corner
     ss << "HP: " << get_hp(); 
     text.setString(ss.str());
-    text.setCharacterSize(window_size.y / 6);
-    text.setPosition(window_size.x*0.05, window_size.y * 0.95 - 1.5*text.getLocalBounds().height);
+    text.setPosition(screen_width*0.05,
+                     screen_height*0.95 - 1.5*text.getLocalBounds().height);
     window.draw(text);
     
+    // Score in top left corner
     ss.str("");
     ss << "Score: " << score;
     text.setString(ss.str());
-    text.setPosition(window_size.x*0.05, window_size.y*0.05);
+    text.setPosition(screen_width*0.05, screen_height*0.05);
     window.draw(text);
 
+    // Time under minimap
     ss.str("");
     int minutes {};
     int seconds {};
@@ -289,12 +310,13 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     {
         milliseconds_string = std::to_string(time);
     }
-    ss << "Time: " << minutes_string << ":" << seconds_string << ":" << milliseconds_string;
+    ss << "Time: " << minutes_string
+       << ":"      << seconds_string
+       << ":"      << milliseconds_string;
     text.setString(ss.str());
-    text.setCharacterSize(window_size.x/ 20);
-    text.setPosition(0.7*window_size.x, 0.3*window_size.y);
+    text.setCharacterSize(screen_width/ 20);
+    text.setPosition(0.7*screen_width, 0.3*screen_height);
     window.draw(text);
-
 }
 
 int Player::get_hp()

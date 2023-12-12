@@ -20,7 +20,7 @@ public:
 
 protected:
    int hp;
-   float invincibility_frame; 
+   float invincibility; 
 };
 
 #endif

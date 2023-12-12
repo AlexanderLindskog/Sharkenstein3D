@@ -392,6 +392,7 @@ void Map::open_doors(int const door_number)
 {
     for (auto& map_tile : map_tiles)
     {
+        // If map_tile has the same door number replace door tile with floor
         if (map_tile->description == '0' + door_number)
         {
             map_tile = std::make_shared<Map_Tile>
