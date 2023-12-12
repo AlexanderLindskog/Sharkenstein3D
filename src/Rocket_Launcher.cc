@@ -81,3 +81,8 @@ void Rocket_Launcher::animate(sf::Time const& t_delta)
     uvRect.top = current_image.y * uvRect.height;
     sprite.setTextureRect(uvRect);
 }
+
+std::string Rocket_Launcher::get_status()
+{
+    return "";
+}
