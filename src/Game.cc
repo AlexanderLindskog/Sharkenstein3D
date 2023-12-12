@@ -36,7 +36,8 @@
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
   view{sf::Vector2f(screen_width / 2, screen_height / 2), sf::Vector2f(screen_width, screen_height)}, 
-  score{}, clock{}, frames_since_last{}, fps_update_time{0.5}, fps_font{}, fps_text{}
+  score{}, clock{}, fps_font{}, fps_text{},
+  frames_since_last{}, fps_update_time{0.5}
 {   
     // Load and initialize the texture, stats, and sound that are used 
     load_textures();
@@ -125,12 +126,12 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     fps_update_time -= t_delta.asSeconds();
     frames_since_last += 1.f;
 
+    // FPS-counter
     if (fps_update_time <= 0.f)
     {
-        fps_string.str("");
+        std::stringstream fps_string {};
         fps_update_time = 0.5;
-        current_fps = frames_since_last / fps_update_time;
-        fps_string << current_fps;
+        fps_string << frames_since_last / fps_update_time;
         fps_text.setString(fps_string.str());
         frames_since_last = 0;
     }
@@ -138,9 +139,6 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     // All the new game objects that are created during the update are stored here
     // and later appended to the main list of game_objects
     Game_Object_Vector new_game_objects {};
-
-    //FPS-counter
-    //std::cout << current_fps << std::endl;
 
     // Check for and handle collisions between all game objects
     for (unsigned i { 0 }; i < game_objects.size(); ++i)

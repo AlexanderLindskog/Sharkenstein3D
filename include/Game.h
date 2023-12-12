@@ -25,8 +25,6 @@ class Game : public State
 public:
     Game();
     ~Game() = default;
-    Game(Game const&) = delete;
-    Game& operator=(Game const&) = delete;
 
     void handle(sf::Event const&, sf::RenderWindow&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
@@ -62,12 +60,10 @@ private:
 
     sf::Font fps_font;
     sf::Text fps_text;
-    std::stringstream fps_string;
     void set_up_fps_text();
 
     float frames_since_last;
     float fps_update_time;
-    float current_fps;
 };
 
 #endif // GAME
