@@ -8,7 +8,7 @@
 #include <iostream>
 
 Game_Over::Game_Over()
-: State {"game_over.ogg"},
+: State {"everlong.ogg"},
   you_died     {sf::Vector2f{1000, 300}, sf::Vector2f{640, 150}, "resources/images/you_died.png"},
   restart_game {sf::Vector2f{500, 120}, sf::Vector2f{640, 350}, "resources/images/restart_button.png"},
   main_menu    {sf::Vector2f{500, 120}, sf::Vector2f{640, 500}, "resources/images/main_menu_button.png"}

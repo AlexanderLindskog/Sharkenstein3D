@@ -4,6 +4,9 @@
 #include "Credits.h"
 #include "Main_Menu.h"
 #include <iostream>
+#include <fstream>
+#include <sstream>
+#include <ios>
 
 using namespace std;
 
@@ -58,10 +61,23 @@ void Credits::get_next_state(std::stack<std::shared_ptr<State>>& states)
 // Function that helps to set up the description text
 void Credits::set_up_text()
 {
-    if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
-    std::cout << "Error loading font" << std::endl;
+    std::ifstream file;
+    std::string line {};
+    std::ostringstream oss {};
 
-    description.setString("Tack till Eric-Grupp-03!\nhttps://youtu.be/2fO3foJgQMg");
+    if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
+    {
+        std::cout << "Error loading font" << std::endl;
+    }
+
+    file.open("resources/data/Credits.txt");
+    while ( getline(file, line, '\n') )
+    { 
+        oss << " " << line << "\n";
+    }
+    file.close();
+
+    description.setString(oss.str());
     description.setFont(font);
     description.setFillColor(sf::Color::White);
     description.setOutlineColor(sf::Color::Red);

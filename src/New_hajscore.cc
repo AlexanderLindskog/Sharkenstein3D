@@ -12,7 +12,7 @@
 #include <vector>
 
 New_hajscore::New_hajscore(int init_incomingscore)
-: State {"offspring.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, new_name {""}, hajscores{}
+: State {"fuel.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, new_name {""}, hajscores{}
 {
     New_hajscore::load_text();
     New_hajscore::load_data();
