@@ -16,7 +16,7 @@ public:
     Main_Menu();
     ~Main_Menu() = default;
 
-    void handle(sf::Event const&) override;
+    void handle(sf::Event const&, sf::RenderWindow&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
@@ -48,7 +48,6 @@ private:
     bool is_menu_1;
     bool is_secret_on_1;
     bool is_secret_on_2;
-    float cooldown;
 };
 
 #endif // MAIN_MENU

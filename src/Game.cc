@@ -119,7 +119,7 @@ Game::Game()
     map.build_texture();
 }
 
-void Game::handle(sf::Event const& event)
+void Game::handle(sf::Event const& event, sf::RenderWindow& window)
 {}
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
@@ -304,15 +304,12 @@ void Game::load_textures()
 {   
     add_texture("star", "star.png");
     add_texture("grand_star", "grand_star.png");
-    add_texture("cobble", "cobblestone.png");
-    add_texture("cobble_with_star","cobble_star.png");
-    add_texture("brick", "Wall1.png");
-    add_texture("player", "shooter.png");
+    add_texture("brick", "bricks.png");
     add_texture("explosion", "explosion.png");
-    add_texture("melee", "newmelee.png");
-    add_texture("range", "newrange.png");
+    add_texture("melee", "melee.png");
+    add_texture("range", "range.png");
     add_texture("boss", "bosshaj.png");
-    add_texture("projectile", "missile.png");
+    add_texture("projectile", "missile_back.png");
     add_texture("missile_front", "missile_front.png");
     add_texture("missile_side_front_left", "missile_side_front_left.png");
     add_texture("missile_side_left", "missile_side_left.png");
@@ -321,7 +318,17 @@ void Game::load_textures()
     add_texture("missile_side_right", "missile_side_right.png");
     add_texture("missile_side_back_right", "missile_side_back_right.png");
     add_texture("missile_back", "missile_back.png");
-    add_texture("rocket_launcher", "animation.png");
+
+    add_texture("star_front","star_front.png");
+    add_texture("star_front_left","star_front_left.png");
+    add_texture("star_left","star_left.png");
+    add_texture("star_back_left","star_back_left.png");
+    add_texture("star_back","star_back.png");
+    add_texture("star_back_right","star_back_right.png");
+    add_texture("star_right","star_right.png");
+    add_texture("star_front_right","star_front_right.png");
+
+    add_texture("rocket_launcher", "rocket_launcher.png");
     add_texture("bullet", "bullet.png");
     add_texture("chainsaw", "chainsaw.png");
     add_texture("chainpowerup", "chainpowerup.png");
@@ -330,21 +337,9 @@ void Game::load_textures()
     add_texture("shotgun", "shotgun.png");
     add_texture("shotgunpowerup", "shotgunpowerup.png");
     add_texture("no_texture", "no_texture.png");
-    add_texture("wood_floor","spruce_planks.png");
-    add_texture("stone_roof","blackstone.png");
-    add_texture("wood_wall", "acacia_trapdoor.png");
-    add_texture("blomma", "tinted_glass.png");
+    add_texture("wood","spruce_planks.png");
     add_texture("door", "door3d.png");
-    add_texture("floor1", "floor1.png");
-    add_texture("1", "door1.png");
-    add_texture("2", "door2.png");
-    add_texture("3", "door3.png");
-    add_texture("4", "door4.png");
-    add_texture("5", "door5.png");
-    add_texture("6", "door6.png");
-    add_texture("7", "door7.png");
-    add_texture("8", "door8.png");
-    add_texture("9", "door9.png");
+    add_texture("player", "no_texture.png");
 }
 
 // Add a texture key and a corresponding texture to game_data.textures, if not possible

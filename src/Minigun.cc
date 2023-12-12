@@ -61,6 +61,7 @@ std::string Minigun::get_type_name()
     return "Minigun";
 }
 
+//Changes texture when shooting
 void Minigun::animate(sf::Time const& t_delta)
 {
     sf::Vector2u current_image {};

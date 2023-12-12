@@ -153,6 +153,7 @@ void Player::map_collision(Map& map,Game_Object_Vector & game_objects)
 
 }
 
+//Takes input and moves player
 void Player::get_next_movement(sf::Time const& t_delta)
 {
     next_movement.x = 0.f;
@@ -225,12 +226,6 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
 
     // Render the text part of the HUD
     sf::Vector2u window_size {1280, 720};
-    /*
-    sf::RectangleShape rectangle(sf::Vector2f(0.8*window_size.x, 0.2*window_size.y));
-    rectangle.setFillColor(sf::Color(100,250,50));
-    rectangle.setPosition(0.1*window_size.x, 0.75*window_size.y);
-    window.draw(rectangle);
-    */
     sf::Text text {};
     text.setFont(font);
     text.setFillColor(sf::Color::White);

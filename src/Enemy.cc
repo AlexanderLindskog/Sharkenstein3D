@@ -197,6 +197,7 @@ void Enemy::search(sf::Time const& t_delta, Game_Object_Vector & object_vector)
     return;
 }
 
+//Returns the lenght of a vector
 float Enemy::len(sf::Vector2f const vect)
 {
     return std::sqrt(vect.x*vect.x + vect.y * vect.y);

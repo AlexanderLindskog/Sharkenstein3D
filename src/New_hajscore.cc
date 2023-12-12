@@ -18,7 +18,7 @@ New_hajscore::New_hajscore(int init_incomingscore)
     New_hajscore::load_data();
 }
 
-void New_hajscore::handle(sf::Event const& event)
+void New_hajscore::handle(sf::Event const& event, sf::RenderWindow& window)
 {
     if (event.type == sf::Event::TextEntered && input_text.size() < 10)
     {
