@@ -7,6 +7,7 @@
 #include <cmath>
 #include <vector>
 #include "Data.h"
+#include "Gib.h"
 #include <memory>
 
 Range::Range(float const x, float const y, Data const& game_data, Data_desc const& description,
@@ -20,6 +21,10 @@ void Range::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     weapon_cooldown -= t_delta.asSeconds();
     search(t_delta, object_vector);
+    if(expired)
+    {
+        object_vector.push_back(std::make_shared<Gib>(position_vec.x, position_vec.y, game_data, Data_desc {"gib", "gib"}, 0));
+    }
 }
 
 //Moves the shark in the right direction

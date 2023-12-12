@@ -31,6 +31,7 @@
 #include "Hud.h"
 #include "Minipowerup.h"
 #include "Shotgunpowerup.h"
+#include "Gib.h"
 
 // The default size of the screen
 unsigned const screenw {1280};
@@ -304,7 +305,7 @@ void Game::load_textures()
 {   
     add_texture("star", "star.png");
     add_texture("grand_star", "grand_star.png");
-    add_texture("brick", "bricks.png");
+    add_texture("brick", "test_tile_blue.png");
     add_texture("explosion", "explosion.png");
     add_texture("melee", "melee.png");
     add_texture("range", "range.png");
@@ -327,6 +328,10 @@ void Game::load_textures()
     add_texture("star_back_right","star_back_right.png");
     add_texture("star_right","star_right.png");
     add_texture("star_front_right","star_front_right.png");
+
+    add_texture("gib1","gib1.png");
+    add_texture("gib2","gib2.png");
+    add_texture("gib3","gib3.png");
 
     add_texture("rocket_launcher", "rocket_launcher.png");
     add_texture("bullet", "bullet.png");
