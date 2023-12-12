@@ -60,7 +60,7 @@ void Weapon::render_hud(sf::RenderWindow& window)
 
 void Weapon::load_text()
 {
-    if (!font.loadFromFile("resources/GresickMetal-51LXV.otf"))
+    if (!font.loadFromFile("resources/fonts/GresickMetal-51LXV.otf"))
     {
         std::cout << "Error loading font" << std::endl;
         return;
