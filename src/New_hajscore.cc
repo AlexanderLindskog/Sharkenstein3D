@@ -13,7 +13,7 @@
 
 New_hajscore::New_hajscore(int init_incomingscore, int init_new_time)
 : State {"fuel.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, 
-        new_name {""}, hajscores{}, new_time {init_new_time}
+        new_name {""}, new_time {init_new_time}, hajscores{}
 {
     New_hajscore::load_text();
     New_hajscore::load_data();
