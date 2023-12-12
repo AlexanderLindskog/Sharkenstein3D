@@ -28,17 +28,40 @@ std::string Gib::get_type_name()
 
 sf::Texture const* Gib::get_texture(float render_angle)
 {
-    sf::IntRect rect{0,0,176,213};
-    if (time_alive > 0.15f)
+    if (time_alive > 0.35f)
     {
         return &game_data.textures.at("gib1");
     }
-    else if (time_alive > 0.1f)
+    else if (time_alive > 0.3f)
     {
         return &game_data.textures.at("gib2");
     }
-    else
+     else if (time_alive > 0.25f)
     {
         return &game_data.textures.at("gib3");
+    }
+     else if (time_alive > 0.2f)
+    {
+        return &game_data.textures.at("gib4");
+    }
+     else if (time_alive > 0.15f)
+    {
+        return &game_data.textures.at("gib5");
+    }
+     else if (time_alive > 0.1f)
+    {
+        return &game_data.textures.at("gib6");
+    }
+     else if (time_alive > 0.05f)
+    {
+        return &game_data.textures.at("gib7");
+    }
+     else if (time_alive > 0.02f)
+    {
+        return &game_data.textures.at("gib8");
+    }
+    else
+    {
+        return &game_data.textures.at("gib9");
     }
 }

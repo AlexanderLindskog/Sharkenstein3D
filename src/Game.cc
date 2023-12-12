@@ -344,6 +344,12 @@ void Game::load_textures()
     add_texture("gib1","gib1.png");
     add_texture("gib2","gib2.png");
     add_texture("gib3","gib3.png");
+    add_texture("gib4","gib4.png");
+    add_texture("gib5","gib5.png");
+    add_texture("gib6","gib6.png");
+    add_texture("gib7","gib7.png");
+    add_texture("gib8","gib8.png");
+    add_texture("gib9","gib9.png");
 
     add_texture("rocket_launcher", "rocket_launcher.png");
     add_texture("bullet", "bullet.png");
