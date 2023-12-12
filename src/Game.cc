@@ -311,8 +311,7 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
 
 // Load all the textures used for diffrent game_objectsSa
 void Game::load_textures()
-{   
-    add_texture("star", "star.png");
+{
     add_texture("grand_star", "grand_star.png");
     add_texture("brick", "wall.png");
     add_texture("explosion", "explosion.png");

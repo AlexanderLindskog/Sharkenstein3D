@@ -8,3 +8,4 @@ objdir/*
 *.d
 resources/hajscore.csv
 resources/data/hajscore.csv
+play

@@ -29,7 +29,7 @@ STATES = Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o New_hajscore.o
 MAIN = $(addprefix $(OBJDIR)/, main.o  $(GAME_OBJECTS) $(MAP) $(STATES))
 
 # Main objectives - created with 'make' or 'make main'.
-main.out: $(MAIN)
+play: $(MAIN)
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Part objectives
