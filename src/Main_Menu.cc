@@ -32,8 +32,7 @@ Main_Menu::Main_Menu()
   no_shark_sprite   {},
   no_shark_texture  {},
   sus_sprite        {},
-  sus_texture       {},
-  cooldown          {2}
+  sus_texture       {}
 {
     no_shark_texture.loadFromFile("resources/images/mainmenu_1_secret.png");
     no_shark_sprite.setTexture(no_shark_texture);
@@ -44,15 +43,11 @@ Main_Menu::Main_Menu()
     sus_sprite.setPosition(sf::Vector2f(1280, 0));
 }
 
-void Main_Menu::handle(sf::Event const& event)
-{}
-
-void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
-{    
+void Main_Menu::handle(sf::Event const& event, sf::RenderWindow& window)
+{
     // Check if any of the buttons on the menu has been pressed.
-    if (sf::Mouse::isButtonPressed(sf::Mouse::Left) && cooldown <= 0)
+    if (event.type == sf::Event::EventType::MouseButtonPressed)
     {   
-        cooldown = 1.f;
         // Where in the window did the player click
         sf::Vector2f click {window.mapPixelToCoords(sf::Mouse::getPosition(window))};
 
@@ -76,8 +71,10 @@ void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
             secret_2.handle_click(click);
         }
     }
-    cooldown -= t_delta.asSeconds();
 }
+
+void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
+{}
 
 void Main_Menu::render(sf::RenderWindow& window)
 {   

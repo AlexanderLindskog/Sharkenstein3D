@@ -18,15 +18,10 @@ Credits::Credits()
     set_up_text();
 }
 
-void Credits::handle(sf::Event const& event)
-{}
-
-void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
+void Credits::handle(sf::Event const& event, sf::RenderWindow& window)
 {
-    window.setView(view);
-    
     // Check if any of the buttons on the menu has been pressed.
-    if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+    if (event.type == sf::Event::EventType::MouseButtonPressed)
     {
         // Where in the window did the player click
         sf::Vector2f click {window.mapPixelToCoords(sf::Mouse::getPosition(window))};
@@ -35,6 +30,9 @@ void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
         exit_to_menu.handle_click(click);
     }
 }
+
+void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
+{}
 
 void Credits::render(sf::RenderWindow& window)
 {   

@@ -119,7 +119,7 @@ Game::Game()
     map.build_texture();
 }
 
-void Game::handle(sf::Event const& event)
+void Game::handle(sf::Event const& event, sf::RenderWindow& window)
 {}
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
