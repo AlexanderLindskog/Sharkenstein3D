@@ -11,21 +11,21 @@ using namespace std;
 
 Main_Menu::Main_Menu()
 : State {"menu_music.ogg"},
-  game_1            {sf::Vector2f{220, 76}, sf::Vector2f{1016, 263}, "resources/images/buttonstart1.png"},
+  game_1            {sf::Vector2f{220, 76}, sf::Vector2f{1016, 263}, "resources/images/start_1.png"},
   game_2            {sf::Vector2f{160, 40}, sf::Vector2f{652, 462}, "resources/images/invisible_texture.png"},
-  haj_score_1       {sf::Vector2f{220, 76}, sf::Vector2f{1016, 350}, "resources/images/hajscore1.png"},
+  haj_score_1       {sf::Vector2f{220, 76}, sf::Vector2f{1016, 350}, "resources/images/hajscore_1.png"},
   haj_score_2       {sf::Vector2f{160, 40}, sf::Vector2f{652, 512}, "resources/images/invisible_texture.png"},
-  background_1      {sf::Vector2f{1280, 720}, sf::Vector2f{640, 360}, "resources/images/mainmenu2.png"},
-  background_2      {sf::Vector2f{1280, 720}, sf::Vector2f{640, 360}, "resources/images/petter_mainmenu.png"},
-  credits_1         {sf::Vector2f{220, 76}, sf::Vector2f{1016, 437}, "resources/images/credits1.png"},
+  background_1      {sf::Vector2f{1280, 720}, sf::Vector2f{640, 360}, "resources/images/mainmenu_1.png"},
+  background_2      {sf::Vector2f{1280, 720}, sf::Vector2f{640, 360}, "resources/images/mainmenu_2.png"},
+  credits_1         {sf::Vector2f{220, 76}, sf::Vector2f{1016, 437}, "resources/images/credits_1.png"},
   credits_2         {sf::Vector2f{160, 40}, sf::Vector2f{652, 562}, "resources/images/invisible_texture.png"},
-  exit_game_1       {sf::Vector2f{220, 76}, sf::Vector2f{1016, 524}, "resources/images/exit1.png"},
+  exit_game_1       {sf::Vector2f{220, 76}, sf::Vector2f{1016, 524}, "resources/images/exit_1.png"},
   exit_game_2       {sf::Vector2f{78, 32}, sf::Vector2f{652, 683}, "resources/images/invisible_texture.png"},
-  description_1     {sf::Vector2f{332, 200}, sf::Vector2f{240, 320}, "resources/images/description.png"},
-  description_2     {sf::Vector2f{332, 200}, sf::Vector2f{1100, 320}, "resources/images/description2.png"},
+  description_1     {sf::Vector2f{332, 200}, sf::Vector2f{240, 320}, "resources/images/description_1.png"},
+  description_2     {sf::Vector2f{332, 200}, sf::Vector2f{1100, 320}, "resources/images/description_2.png"},
   secret_1          {sf::Vector2f{34, 36}, sf::Vector2f{448, 683}, "resources/images/invisible_texture.png"},
   secret_2          {sf::Vector2f{44, 38}, sf::Vector2f{652, 628}, "resources/images/invisible_texture.png"},
-  view              {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)},
+  view              {sf::Vector2f(640, 360), sf::Vector2f(1280, 720)},
   is_menu_1         {true},
   is_secret_on_1    {false},
   is_secret_on_2    {false},
@@ -35,11 +35,11 @@ Main_Menu::Main_Menu()
   sus_texture       {},
   cooldown          {2}
 {
-    no_shark_texture.loadFromFile("resources/images/mainmenu2_no_shark.png");
+    no_shark_texture.loadFromFile("resources/images/mainmenu_1_secret.png");
     no_shark_sprite.setTexture(no_shark_texture);
     no_shark_sprite.setPosition(sf::Vector2f(1280, 0));
 
-    sus_texture.loadFromFile("resources/images/mainmenu_2_sus.png");
+    sus_texture.loadFromFile("resources/images/mainmenu_2_secret.png");
     sus_sprite.setTexture(sus_texture);
     sus_sprite.setPosition(sf::Vector2f(1280, 0));
 }

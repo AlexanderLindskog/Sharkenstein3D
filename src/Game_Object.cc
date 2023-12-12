@@ -92,8 +92,6 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
         
         window.draw(sprite);
     }
-
-
 }
 
 sf::Texture const* Game_Object::get_texture(float rotation)
@@ -119,7 +117,8 @@ float Game_Object::get_radius()
 bool Game_Object::has_collided(Game_Object* const game_object) const
 {
     return (std::pow(game_object->get_position().x - position_vec.x, 2) + 
-           std::pow(game_object->get_position().y - position_vec.y, 2)) <= std::pow(radius + game_object->get_radius(), 2);
+            std::pow(game_object->get_position().y - position_vec.y, 2)) <= 
+            std::pow(radius + game_object->get_radius(), 2);
 }
 
 bool Game_Object::is_expired() const
