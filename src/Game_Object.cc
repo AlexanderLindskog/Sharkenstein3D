@@ -10,7 +10,7 @@
 Game_Object::Game_Object(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
 : data_desc{description}, game_data{game_data}, instance_stats{game_data.stats.at(data_desc.data_string)},
   sprite{}, sprite_render_texture{}, position_vec{sf::Vector2f(x,y)}, angle{theta},
-  radius{instance_stats.at("radius")},
+  radius{instance_stats.at("radius")}, wobble{0},
   expired{false}
 {
     sprite_render_texture.create(1280,720);
@@ -37,7 +37,7 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
     
     float sprite_height {(1280 / 2) * instance_stats.at("sprite_height") / straight_len};
     float half_sprite_width {(1280 / 4) * instance_stats.at("sprite_width") / straight_len};
-    float float_point {2 * instance_stats.at("float_point") / straight_len * 256};
+    float float_point {2 * (instance_stats.at("float_point") + wobble )/ straight_len * 256};
 
     float line_height {static_cast<float>((1280 / 2) / straight_len * 256)};
     float middle_screen_y {static_cast<float>(0.5 * 720)};

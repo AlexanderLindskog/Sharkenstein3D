@@ -318,6 +318,16 @@ void Game::load_textures()
     add_texture("missile_side_right", "missile_side_right.png");
     add_texture("missile_side_back_right", "missile_side_back_right.png");
     add_texture("missile_back", "missile_back.png");
+
+    add_texture("star_front","star_front.png");
+    add_texture("star_front_left","star_front_left.png");
+    add_texture("star_left","star_left.png");
+    add_texture("star_back_left","star_back_left.png");
+    add_texture("star_back","star_back.png");
+    add_texture("star_back_right","star_back_right.png");
+    add_texture("star_right","star_right.png");
+    add_texture("star_front_right","star_front_right.png");
+
     add_texture("rocket_launcher", "rocket_launcher.png");
     add_texture("bullet", "bullet.png");
     add_texture("chainsaw", "chainsaw.png");

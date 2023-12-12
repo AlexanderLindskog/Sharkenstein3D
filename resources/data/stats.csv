@@ -1,5 +1,5 @@
 *,radius,speed,hp,weapon_time,invincibility,angular_velocity,sprite_width,sprite_height,sprite_offset_x,sprite_offset_y,float_point
-star,50,0,0,0,0,0,128,128,0,0,64
+star,50,0,0,0,0,300,128,128,0,0,64
 grand_star,150,0,0,0,0,0,150,150,0,0,40
 chainpowerup,50,0,0,0,0,0,128,128,0,0,0
 minipowerup,50,0,0,0,0,0,128,128,0,0,0
