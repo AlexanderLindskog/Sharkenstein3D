@@ -22,6 +22,8 @@ public:
     // Return true if the button has been pressed
     bool is_pressed();
 
+    void set_is_pressed(bool);
+
 private:
     sf::Texture texture;
     sf::RectangleShape sprite;
