@@ -35,15 +35,16 @@
 
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
-  view{sf::Vector2f(screen_width/2, screen_height/2), sf::Vector2f(screen_width, screen_height)}, 
-  score{}, clock{}
+  view{sf::Vector2f(screen_width / 2, screen_height / 2), sf::Vector2f(screen_width, screen_height)}, 
+  score{}, clock{}, frames_since_last{}, fps_update_time{0.5}, fps_font{}, fps_text{}
 {   
     // Load and initialize the texture, stats, and sound that are used 
     load_textures();
     load_stats();
     load_sounds();
 
-    
+    set_up_fps_text();
+
     //Create a player, set the position later based on the map file
     player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "player"}, 0, map);
     game_objects.push_back(player);
@@ -121,12 +122,25 @@ void Game::handle(sf::Event const& event, sf::RenderWindow& window)
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
+    fps_update_time -= t_delta.asSeconds();
+    frames_since_last += 1.f;
+
+    if (fps_update_time <= 0.f)
+    {
+        fps_string.str("");
+        fps_update_time = 0.5;
+        current_fps = frames_since_last / fps_update_time;
+        fps_string << current_fps;
+        fps_text.setString(fps_string.str());
+        frames_since_last = 0;
+    }
+
     // All the new game objects that are created during the update are stored here
     // and later appended to the main list of game_objects
     Game_Object_Vector new_game_objects {};
 
     //FPS-counter
-    std::cout << 1 / t_delta.asSeconds() << std::endl;
+    //std::cout << current_fps << std::endl;
 
     // Check for and handle collisions between all game objects
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -246,6 +260,8 @@ void Game::render(sf::RenderWindow& window)
         iterator.second->render(window, based_vect, player->get_angle(), map.len_to_wall);
     }
     
+    window.draw(fps_text);
+
     // Render the mini-map
     sf::RectangleShape black_box;
     black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
@@ -338,9 +354,11 @@ void Game::load_textures()
     add_texture("shotgun", "shotgun.png");
     add_texture("shotgunpowerup", "shotgunpowerup.png");
     add_texture("no_texture", "no_texture.png");
-    add_texture("wood","spruce_planks.png");
-    add_texture("door", "door3d.png");
+    add_texture("wood_floor","water_damaged_wood.png");
     add_texture("player", "no_texture.png");
+    add_texture("wall", "iron_wall_lower.png");
+    add_texture("iron_door", "irondoor.png");
+    add_texture("ceiling", "tiled_ceiling.png");
 }
 
 // Add a texture key and a corresponding texture to game_data.textures, if not possible
@@ -412,4 +430,17 @@ void Game::load_sounds()
     {
         throw std::logic_error("Could not load chainsaw_start_sound.ogg");
     }
+}
+
+void Game::set_up_fps_text()
+{
+    if (!fps_font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
+    std::cout << "Error loading font" << std::endl;
+
+    fps_text.setFont(fps_font);
+    fps_text.setFillColor(sf::Color(0,0,0,100));
+    fps_text.setOutlineColor(sf::Color(255,255,255,100));
+    fps_text.setOutlineThickness(2);
+    fps_text.setPosition(5,0);
+    fps_text.setOrigin(0,0);
 }

@@ -7,7 +7,7 @@ Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Text
     switch (description)
     {
     case 'W':
-        sprite.setTexture(textures["brick"]);
+        sprite.setTexture(textures["wall"]);
         break;
     case 'V':
         break;
@@ -18,11 +18,11 @@ Map_Tile::Map_Tile(int x, int y, char description, std::map<std::string,sf::Text
     default:
         if (isdigit(description))
         {
-            sprite.setTexture(textures[std::string(1, description)]);
+            sprite.setTexture(textures["iron_door"]);
         }
         else
         {
-            sprite.setTexture(textures["cobble"]);
+            sprite.setTexture(textures["wood_floor"]);
         }
         break;
     }

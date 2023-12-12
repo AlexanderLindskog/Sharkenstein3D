@@ -42,7 +42,6 @@ void Credits::render(sf::RenderWindow& window)
     window.setView(view);
     
     // Set the positio of the text, and draw it
-    description.setPosition(sf::Vector2f(0,0));
     window.draw(description);
 
     // draw the buttons

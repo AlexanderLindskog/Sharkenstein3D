@@ -6,6 +6,7 @@
 #include <SFML/Graphics.hpp>
 #include <map>
 #include <string>
+#include <sstream>
 
 #include "Game_Object.h"
 #include "Map.h"
@@ -58,6 +59,15 @@ private:
     void load_stats();
     void load_sounds();
     void add_texture(std::string, std::string);
+
+    sf::Font fps_font;
+    sf::Text fps_text;
+    std::stringstream fps_string;
+    void set_up_fps_text();
+
+    float frames_since_last;
+    float fps_update_time;
+    float current_fps;
 };
 
 #endif // GAME

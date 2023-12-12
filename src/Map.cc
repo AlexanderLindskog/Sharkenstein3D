@@ -105,10 +105,10 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     wall_render_texture.clear(sf::Color(0,0,0,0));
 
     sf::RenderStates states;
-    states.texture = &textures["brick"];
+    states.texture = &textures["wall"];
     wall_render_texture.draw(wall_lines, states);
     //window.draw(wall_lines, states);
-    states.texture = &textures["door"];
+    states.texture = &textures["iron_door"];
     
     wall_render_texture.draw(door_lines, states);
     wall_render_texture.display();
