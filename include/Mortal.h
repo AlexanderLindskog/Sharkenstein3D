@@ -7,6 +7,11 @@
 #include <vector>
 #include "Data.h"
 
+/*  
+ * Virtual class that represents the different living/"killable" objects of the game
+ * children: Player, Enemy
+ */
+
 class Mortal : public Dynamic
 {
 public:
