@@ -43,7 +43,7 @@ void Minigun::update(sf::Time const& t_delta,
         sf::Vector2f bullet_offset {position_vec};
         bullet_offset.x += 2 * radius * cos(angle * M_PI / 180);
         bullet_offset.y += 2 * radius * sin(angle * M_PI / 180);
-        game_objects.push_back(std::make_shared<Bullet>(bullet_offset.x, bullet_offset.y, game_data, Data_desc {"projectile", "bullet"}, angle));
+        game_objects.push_back(std::make_shared<Bullet>(bullet_offset.x, bullet_offset.y, game_data, Data_desc {"bullet", "bullet"}, angle));
         
         weapon_time = instance_stats.at("weapon_time");
         

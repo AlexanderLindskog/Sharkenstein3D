@@ -11,22 +11,23 @@
 #include "Data.h"
 #include "Star.h"
 #include "Chainsaw.h"
+#include "Bullet.h"
 
 Boss::Boss(Data const& game_data, Data_desc const& description,
            float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
 : Enemy{game_data.boss_spawn.x, game_data.boss_spawn.y, game_data, description, theta, p_ptr, map}
-{
-}
+{}
 
 void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {
-    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object))
+    if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object) || dynamic_cast<Bullet*>(game_object))
     {
-        if (hp != 1)
+        if (hp != 1 && invincibility_frame <= 0)
         {
             hp -= 1;
+            invincibility_frame = 0.5;
         }
-        else
+        else if (hp == 1 && invincibility_frame <= 0)
         {
             game_objects.push_back(std::make_shared<Star>(position_vec.x, position_vec.y, game_data, Data_desc {"grand_star", "grand_star"}, 0));
             expired = true;
@@ -37,6 +38,7 @@ void Boss::handle_collision(Game_Object* game_object, Game_Object_Vector & game_
 void Boss::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     weapon_cooldown -= t_delta.asSeconds();
+    invincibility_frame -= t_delta.asSeconds();
     search(t_delta, object_vector);
 }
 

@@ -7,3 +7,4 @@ objdir/*
 *.ghc
 *.d
 resources/hajscore.csv
+resources/data/hajscore.csv

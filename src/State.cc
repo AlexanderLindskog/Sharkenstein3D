@@ -9,7 +9,7 @@ State::State(std::string const filename)
 
 void State::play_music(sf::Music & music)
 {
-    if (!music.openFromFile("resources/" + music_file))
+    if (!music.openFromFile("resources/sounds/" + music_file))
     {
         throw std::logic_error("Failed to load music for state");
     }
