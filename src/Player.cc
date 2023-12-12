@@ -226,6 +226,7 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
 
     // Render the text part of the HUD
     sf::Vector2u window_size {1280, 720};
+
     sf::Text text {};
     text.setFont(font);
     text.setFillColor(sf::Color::White);
@@ -236,7 +237,6 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     text.setString(ss.str());
     text.setCharacterSize(window_size.y / 6);
     text.setPosition(window_size.x*0.05, window_size.y * 0.95 - 1.5*text.getLocalBounds().height);
-    //text.setPosition(0, 0);
     window.draw(text);
     
     ss.str("");
