@@ -42,3 +42,39 @@ std::string Projectile::get_type_name()
 {
     return "projectile";
 }
+
+sf::Texture const* Projectile::get_texture(float render_angle)
+{
+    if (-135.f - 22.5f <= render_angle && render_angle < -90.f - 22.5f)
+    {
+        return &game_data.textures.at("missile_side_front_right");
+    }
+    else if (-90.f - 22.5f <= render_angle && render_angle < -45.f - 22.5f)
+    {
+        return &game_data.textures.at("missile_side_right");
+    }
+    else if (-45.f - 22.5f <= render_angle && render_angle < - 22.5f)
+    {
+        return &game_data.textures.at("missile_side_back_right");
+    }
+    else if (-22.5f <= render_angle && render_angle < 22.5f) // Away from player
+    {
+        return &game_data.textures.at("missile_back");
+    }
+    else if (22.5f <= render_angle && render_angle < 45.f + 22.5f)
+    {
+        return &game_data.textures.at("missile_side_back_left");
+    }
+    else if (45.f + 22.5f <= render_angle && render_angle < 90.f + 22.5f)
+    {
+        return &game_data.textures.at("missile_side_left");
+    }
+    else if (90.f + 22.5f <= render_angle && render_angle < 135.f + 22.5f)
+    {
+        return &game_data.textures.at("missile_side_front_left");
+    }
+    else // Towards player
+    {
+        return &game_data.textures.at("missile_front");
+    }
+}
