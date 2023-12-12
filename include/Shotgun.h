@@ -17,6 +17,8 @@ public:
     void update(sf::Time const&,
                 Game_Object_Vector&) override;
     virtual std::string get_type_name() override;
+    std::string get_status() override;
+
     void animate(sf::Time const&);
 private:
     int ammo;

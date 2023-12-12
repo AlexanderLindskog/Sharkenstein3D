@@ -247,7 +247,7 @@ void Player::render_hud(sf::RenderWindow& window, int score, int time)
     ss.str("");
     ss << "Score: " << score;
     text.setString(ss.str());
-    text.setPosition(0.95*window_size.x - text.getLocalBounds().width, 0.95*window_size.y - 1.5*text.getLocalBounds().height);
+    text.setPosition(window_size.x*0.05, window_size.y*0.05);
     window.draw(text);
 
     ss.str("");

@@ -4,6 +4,7 @@
 #include "Weapon.h"
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include <string>
 #include "Data.h"
 
 class Chainsaw : public Weapon
@@ -16,7 +17,7 @@ public:
 
     virtual std::string get_type_name() override;
     //virtual void map_collision(Map& map, Game_Object_Vector &) override;
-
+    std::string get_status() override;
     void animate(sf::Time const&);
 private:
     sf::IntRect uvRect;

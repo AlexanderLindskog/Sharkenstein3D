@@ -4,6 +4,7 @@
 #include <vector>
 #include <stack>
 #include <memory>
+#include <string>
 
 #include "Weapon.h"
 #include "Data.h"
@@ -17,6 +18,8 @@ public:
     void update(sf::Time const&,
                 Game_Object_Vector&) override;
     virtual std::string get_type_name() override;
+    std::string get_status() override;
+
     void animate(sf::Time const&);
 private:
     int ammo;

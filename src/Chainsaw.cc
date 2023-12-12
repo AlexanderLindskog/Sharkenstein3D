@@ -7,6 +7,7 @@
 #include <cmath>
 #include <iostream>
 #include <memory>
+#include <sstream>
 
 Chainsaw::Chainsaw(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
 : Weapon{init_player, game_data, description}, uvRect{}, blink{1}
@@ -67,6 +68,8 @@ void Chainsaw::animate(sf::Time const& t_delta)
     sprite.setTextureRect(uvRect);
 }
 
+
+
 /* Chainsaw is useless with map_collision but it is a requirement
 void Chainsaw::map_collision(Map& map, Game_Object_Vector & object_vector)
 {   
@@ -76,3 +79,33 @@ void Chainsaw::map_collision(Map& map, Game_Object_Vector & object_vector)
     }
 }
 */
+
+std::string Chainsaw::get_status()
+{
+    std::stringstream ss {};
+    ss << "Time left: ";
+    if (weapon_time >10)
+    {
+        ss << (int)weapon_time;
+    }
+    else if (weapon_time >1)
+    {
+        ss << "0" << (int)weapon_time;
+    }
+    else
+    {
+        ss << "00";
+    }
+    ss << ":";
+    
+    if (weapon_time - (int)weapon_time > 0.01)
+    {
+        ss << (int)((weapon_time - (int)weapon_time)*10);
+    }
+    
+    else
+    {
+        ss << "0";
+    }
+    return ss.str();
+}

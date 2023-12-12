@@ -13,6 +13,7 @@ public:
     void handle_collision(Game_Object*, Game_Object_Vector &) override;
     void map_collision(Map& map, Game_Object_Vector & game_objects) override;
     virtual std::string get_type_name() override;
+    sf::Texture const* get_texture(float) override;
 private:
     
 };

@@ -7,6 +7,8 @@
 #include "Projectile.h"
 #include "Data.h"
 #include <iostream>
+#include <string>
+#include <sstream>
 
 Shotgun::Shotgun(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
 : Weapon{init_player, game_data, description}, ammo{12}, uvRect{}
@@ -92,4 +94,11 @@ void Shotgun::animate(sf::Time const& t_delta)
     uvRect.left = current_image.x * uvRect.width;
     uvRect.top = current_image.y * uvRect.height;
     sprite.setTextureRect(uvRect);
+}
+
+std::string Shotgun::get_status()
+{
+    std::stringstream ss {};
+    ss << "Ammo left: " << ammo;
+    return ss.str();
 }

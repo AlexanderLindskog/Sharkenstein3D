@@ -20,7 +20,8 @@ public:
     virtual bool has_collided(Game_Object* const) const;
     virtual void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &);
     virtual void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) = 0;
-    virtual void render(sf::RenderWindow &, sf::Vector2f, std::vector<float>);
+    virtual void render(sf::RenderWindow &, sf::Vector2f, float, std::vector<float>);
+    virtual sf::Texture const* get_texture(float);
     virtual float get_radius();
     virtual bool is_expired() const;
     virtual void map_collision(Map& map, std::vector<std::shared_ptr<Game_Object>> &);
