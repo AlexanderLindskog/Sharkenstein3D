@@ -64,6 +64,9 @@ private:
 
     float frames_since_last;
     float fps_update_time;
+
+    sf::Sprite minimap_border;
+    void set_up_minimap_border();
 };
 
 #endif // GAME

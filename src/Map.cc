@@ -33,7 +33,7 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     map_file.close();
 
     floor_src_image.loadFromFile("resources/images/water_damaged_wood.png");
-    ceil_src_image.loadFromFile("resources/images/ceiling.png");
+    ceil_src_image.loadFromFile("resources/images/blue_tile.png");
     floor_ceil_image.create(1280, 720);
 
     y_vector.reserve(screen_width);
@@ -108,7 +108,7 @@ void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_ve
     states.texture = &textures["wall"];
     wall_render_texture.draw(wall_lines, states);
     //window.draw(wall_lines, states);
-    states.texture = &textures["iron_door"];
+    states.texture = &textures["door"];
     
     wall_render_texture.draw(door_lines, states);
     wall_render_texture.display();

@@ -35,8 +35,8 @@
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
   view{sf::Vector2f(screen_width / 2, screen_height / 2), sf::Vector2f(screen_width, screen_height)}, 
-  score{}, clock{}, fps_font{}, fps_text{},
-  frames_since_last{}, fps_update_time{0.5}
+  score{}, clock{}, fps_font{}, fps_text{}, frames_since_last{}, 
+  fps_update_time{0.5}, minimap_border{}
 {   
     // Load and initialize the texture, stats, and sound that are used 
     load_textures();
@@ -44,6 +44,7 @@ Game::Game()
     load_sounds();
 
     set_up_fps_text();
+    set_up_minimap_border();
 
     //Create a player, set the position later based on the map file
     player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "player"}, 0, map);
@@ -255,11 +256,10 @@ void Game::render(sf::RenderWindow& window)
     window.draw(fps_text);
 
     // Render the mini-map
-    sf::RectangleShape black_box;
-    black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
-    black_box.setPosition(sf::Vector2f(1280 * 0.7, 0));
-    black_box.setFillColor(sf::Color::Black);
-    window.draw(black_box);
+    //black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
+    //black_box.setPosition(sf::Vector2f(1280 * 0.7, 0));
+    //black_box.setFillColor(sf::Color::Black);
+    window.draw(minimap_border);
     
     view.setCenter(player->get_position());
     view.setViewport(sf::FloatRect(0.7f, 0.f, 0.3f, 0.3f));
@@ -267,6 +267,7 @@ void Game::render(sf::RenderWindow& window)
     window.setView(view);
     
     map.render_map_2D(window);
+    player->render(window);
     
     view.zoom(0.25f);
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
@@ -307,12 +308,12 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
 // Load all the textures used for diffrent game_objectsSa
 void Game::load_textures()
 {
-    add_texture("grand_star", "grand_star.png");
-    add_texture("brick", "wall.png");
-    add_texture("explosion", "explosion.png");
+    add_texture("player", "player.png");
     add_texture("melee", "melee.png");
     add_texture("range", "range.png");
     add_texture("boss", "bosshaj.png");
+
+    add_texture("explosion", "explosion.png");
     add_texture("projectile", "missile_back.png");
     add_texture("missile_front", "missile_front.png");
     add_texture("missile_side_front_left", "missile_side_front_left.png");
@@ -323,6 +324,7 @@ void Game::load_textures()
     add_texture("missile_side_back_right", "missile_side_back_right.png");
     add_texture("missile_back", "missile_back.png");
 
+    add_texture("grand_star", "grand_star.png");
     add_texture("star_front","star_front.png");
     add_texture("star_front_left","star_front_left.png");
     add_texture("star_left","star_left.png");
@@ -350,13 +352,15 @@ void Game::load_textures()
     add_texture("minipowerup", "minipowerup.png");
     add_texture("shotgun", "shotgun.png");
     add_texture("shotgunpowerup", "shotgunpowerup.png");
+
     add_texture("no_texture", "no_texture.png");
     add_texture("wood_floor","water_damaged_wood.png");
     add_texture("floor_with_star","floor_star.png");
-    add_texture("player", "no_texture.png");
-    add_texture("wall", "wall.png");
-    add_texture("iron_door", "single_door.png"); //single_door.png
-    add_texture("ceiling", "ceiling.png");
+    add_texture("door", "single_door.png");
+    add_texture("minimap_door", "door_minimap.png");
+    add_texture("ceiling", "blue_tile.png");
+    add_texture("wall", "futuristic_wall.png");
+    add_texture("minimap_border", "minimap_border.png");
 }
 
 // Add a texture key and a corresponding texture to game_data.textures, if not possible
@@ -441,4 +445,11 @@ void Game::set_up_fps_text()
     fps_text.setOutlineThickness(2);
     fps_text.setPosition(5,0);
     fps_text.setOrigin(0,0);
+}
+
+void Game::set_up_minimap_border()
+{
+    minimap_border.setTexture(game_data.textures.at("minimap_border"));
+    minimap_border.setOrigin(game_data.textures.at("minimap_border").getSize().x, 0);
+    minimap_border.setPosition(screen_width, 0);
 }

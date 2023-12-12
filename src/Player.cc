@@ -33,6 +33,14 @@ Player::Player(float const x, float const y, Data const& game_data,
         std::cout << "Error loading font" << std::endl;
         return;
     }
+
+    sprite.setTexture(game_data.textures.at("player"));
+    sprite.setOrigin(sf::Vector2f(sprite.getTexture()->getSize().x / 2,
+                                  sprite.getTexture()->getSize().y / 2));
+    sprite.setScale(sf::Vector2f(instance_stats.at("radius") 
+                                 / sprite.getTexture()->getSize().x * 3,
+                                 instance_stats.at("radius") 
+                                 / sprite.getTexture()->getSize().y * 3));
 }
 
 void Player::init_weapon(Game_Object_Vector& game_objects)
@@ -121,6 +129,8 @@ void Player::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
     {
         angle += angular_velocity * rotation_multiplier * t_delta.asSeconds();
     }
+
+    sprite.setRotation(angle);
 
     // Movement
     get_next_movement(t_delta);
@@ -223,6 +233,12 @@ bool Player::has_won() const
 bool Player::is_dead() const
 {
     return hp <= 0;
+}
+
+void Player::render(sf::RenderWindow& window)
+{
+    window.draw(sprite);
+    return;
 }
 
 void Player::render_hud(sf::RenderWindow& window, int score, int time)
