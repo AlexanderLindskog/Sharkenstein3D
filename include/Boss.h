@@ -19,7 +19,7 @@ public:
     void get_next_movement(sf::Time const&, Game_Object_Vector &, sf::Vector2f const, float const,bool) override;
     void use_weapon(Game_Object_Vector & object_vector) override;
     virtual std::string get_type_name() override;
-    virtual void render(sf::RenderWindow &, sf::Vector2f, std::vector<float>) override;
+    virtual void render(sf::RenderWindow &, sf::Vector2f, float, std::vector<float>) override;
 private:
 };
 
