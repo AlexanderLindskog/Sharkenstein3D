@@ -4,29 +4,27 @@
 #include "Credits.h"
 #include "Main_Menu.h"
 #include <iostream>
+#include <fstream>
+#include <sstream>
+#include <ios>
 
 using namespace std;
 
 
 Credits::Credits()
-: State {"menu_music.ogg"},
+: State         {"theballadof.ogg"},
+  view          {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)},
   exit_to_menu  {sf::Vector2f{500, 120}, sf::Vector2f{640, 640}, "resources/images/return_menu.png"},
   font          {},
-  description   {},
-  view          {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)}
+  description   {}
 {
     set_up_text();
 }
 
-void Credits::handle(sf::Event const& event)
-{}
-
-void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
+void Credits::handle(sf::Event const& event, sf::RenderWindow& window)
 {
-    window.setView(view);
-    
     // Check if any of the buttons on the menu has been pressed.
-    if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+    if (event.type == sf::Event::EventType::MouseButtonPressed)
     {
         // Where in the window did the player click
         sf::Vector2f click {window.mapPixelToCoords(sf::Mouse::getPosition(window))};
@@ -36,12 +34,14 @@ void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
     }
 }
 
+void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
+{}
+
 void Credits::render(sf::RenderWindow& window)
 {   
     window.setView(view);
     
     // Set the positio of the text, and draw it
-    description.setPosition(sf::Vector2f(0,0));
     window.draw(description);
 
     // draw the buttons
@@ -60,10 +60,23 @@ void Credits::get_next_state(std::stack<std::shared_ptr<State>>& states)
 // Function that helps to set up the description text
 void Credits::set_up_text()
 {
-    if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
-    std::cout << "Error loading font" << std::endl;
+    std::ifstream file;
+    std::string line {};
+    std::ostringstream oss {};
 
-    description.setString("Tack till Eric-Grupp-03!\nhttps://youtu.be/2fO3foJgQMg");
+    if (!font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
+    {
+        std::cout << "Error loading font" << std::endl;
+    }
+
+    file.open("resources/data/Credits.txt");
+    while ( getline(file, line, '\n') )
+    { 
+        oss << " " << line << "\n";
+    }
+    file.close();
+
+    description.setString(oss.str());
     description.setFont(font);
     description.setFillColor(sf::Color::White);
     description.setOutlineColor(sf::Color::Red);

@@ -12,14 +12,14 @@
 #include <vector>
 
 New_hajscore::New_hajscore(int init_incomingscore, int init_new_time)
-: State {"offspring.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, 
+: State {"fuel.ogg"}, input_text{}, font{}, score_text{}, incoming_score {init_incomingscore}, 
         new_name {""}, hajscores{}, new_time {init_new_time}
 {
     New_hajscore::load_text();
     New_hajscore::load_data();
 }
 
-void New_hajscore::handle(sf::Event const& event)
+void New_hajscore::handle(sf::Event const& event, sf::RenderWindow& window)
 {
     //Read the input text from keyboard. If the user presses
     //the backspace key, whithout having any text in the input

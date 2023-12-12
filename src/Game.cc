@@ -31,22 +31,21 @@
 #include "Hud.h"
 #include "Minipowerup.h"
 #include "Shotgunpowerup.h"
-
-// The default size of the screen
-unsigned const screenw {1280};
-unsigned const screenh {720};
+#include "Gib.h"
 
 Game::Game()
 : State{"atdoomsgate.ogg"}, game_data{}, map{game_data.textures}, player{}, game_objects{},
-  view{sf::Vector2f(screenw/2, screenh/2), sf::Vector2f(screenw, screenh)}, 
-  score{}, clock{}
+  view{sf::Vector2f(screen_width / 2, screen_height / 2), sf::Vector2f(screen_width, screen_height)}, 
+  score{}, clock{}, fps_font{}, fps_text{},
+  frames_since_last{}, fps_update_time{0.5}
 {   
     // Load and initialize the texture, stats, and sound that are used 
     load_textures();
     load_stats();
     load_sounds();
 
-    
+    set_up_fps_text();
+
     //Create a player, set the position later based on the map file
     player = std::make_shared<Player>(0, 0, game_data, Data_desc {"player", "player"}, 0, map);
     game_objects.push_back(player);
@@ -119,17 +118,27 @@ Game::Game()
     map.build_texture();
 }
 
-void Game::handle(sf::Event const& event)
+void Game::handle(sf::Event const& event, sf::RenderWindow& window)
 {}
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 {
+    fps_update_time -= t_delta.asSeconds();
+    frames_since_last += 1.f;
+
+    // FPS-counter
+    if (fps_update_time <= 0.f)
+    {
+        std::stringstream fps_string {};
+        fps_update_time = 0.5;
+        fps_string << frames_since_last / fps_update_time;
+        fps_text.setString(fps_string.str());
+        frames_since_last = 0;
+    }
+
     // All the new game objects that are created during the update are stored here
     // and later appended to the main list of game_objects
     Game_Object_Vector new_game_objects {};
-
-    //FPS-counter
-    std::cout << 1 / t_delta.asSeconds() << std::endl;
 
     // Check for and handle collisions between all game objects
     for (unsigned i { 0 }; i < game_objects.size(); ++i)
@@ -249,6 +258,8 @@ void Game::render(sf::RenderWindow& window)
         iterator.second->render(window, based_vect, player->get_angle(), map.len_to_wall);
     }
     
+    window.draw(fps_text);
+
     // Render the mini-map
     sf::RectangleShape black_box;
     black_box.setSize(sf::Vector2f(1280 * 0.3, 720 * 0.3));
@@ -266,7 +277,7 @@ void Game::render(sf::RenderWindow& window)
     view.zoom(0.25f);
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
     
-    view.setCenter(screenw / 2, screenh / 2);
+    view.setCenter(screen_width / 2, screen_height / 2);
 
     window.setView(view);
     
@@ -304,15 +315,12 @@ void Game::load_textures()
 {   
     add_texture("star", "star.png");
     add_texture("grand_star", "grand_star.png");
-    add_texture("cobble", "cobblestone.png");
-    add_texture("cobble_with_star","cobble_star.png");
-    add_texture("brick", "Wall1.png");
-    add_texture("player", "shooter.png");
+    add_texture("brick", "test_tile9.png");
     add_texture("explosion", "explosion.png");
-    add_texture("melee", "newmelee.png");
-    add_texture("range", "newrange.png");
-    add_texture("boss", "haj.png");
-    add_texture("projectile", "missile.png");
+    add_texture("melee", "melee.png");
+    add_texture("range", "range.png");
+    add_texture("boss", "bosshaj.png");
+    add_texture("projectile", "missile_back.png");
     add_texture("missile_front", "missile_front.png");
     add_texture("missile_side_front_left", "missile_side_front_left.png");
     add_texture("missile_side_left", "missile_side_left.png");
@@ -321,7 +329,27 @@ void Game::load_textures()
     add_texture("missile_side_right", "missile_side_right.png");
     add_texture("missile_side_back_right", "missile_side_back_right.png");
     add_texture("missile_back", "missile_back.png");
-    add_texture("rocket_launcher", "animation.png");
+
+    add_texture("star_front","star_front.png");
+    add_texture("star_front_left","star_front_left.png");
+    add_texture("star_left","star_left.png");
+    add_texture("star_back_left","star_back_left.png");
+    add_texture("star_back","star_back.png");
+    add_texture("star_back_right","star_back_right.png");
+    add_texture("star_right","star_right.png");
+    add_texture("star_front_right","star_front_right.png");
+
+    add_texture("gib1","gib1.png");
+    add_texture("gib2","gib2.png");
+    add_texture("gib3","gib3.png");
+    add_texture("gib4","gib4.png");
+    add_texture("gib5","gib5.png");
+    add_texture("gib6","gib6.png");
+    add_texture("gib7","gib7.png");
+    add_texture("gib8","gib8.png");
+    add_texture("gib9","gib9.png");
+
+    add_texture("rocket_launcher", "rocket_launcher.png");
     add_texture("bullet", "bullet.png");
     add_texture("chainsaw", "chainsaw.png");
     add_texture("chainpowerup", "chainpowerup.png");
@@ -330,21 +358,11 @@ void Game::load_textures()
     add_texture("shotgun", "shotgun.png");
     add_texture("shotgunpowerup", "shotgunpowerup.png");
     add_texture("no_texture", "no_texture.png");
-    add_texture("wood_floor","spruce_planks.png");
-    add_texture("stone_roof","blackstone.png");
-    add_texture("wood_wall", "acacia_trapdoor.png");
-    add_texture("blomma", "tinted_glass.png");
-    add_texture("door", "door3d.png");
-    add_texture("floor1", "floor1.png");
-    add_texture("1", "door1.png");
-    add_texture("2", "door2.png");
-    add_texture("3", "door3.png");
-    add_texture("4", "door4.png");
-    add_texture("5", "door5.png");
-    add_texture("6", "door6.png");
-    add_texture("7", "door7.png");
-    add_texture("8", "door8.png");
-    add_texture("9", "door9.png");
+    add_texture("wood_floor","water_damaged_wood.png");
+    add_texture("player", "no_texture.png");
+    add_texture("wall", "wall.png");
+    add_texture("iron_door", "multiple_door.png"); //single_door.png
+    add_texture("ceiling", "ceiling.png");
 }
 
 // Add a texture key and a corresponding texture to game_data.textures, if not possible
@@ -416,4 +434,17 @@ void Game::load_sounds()
     {
         throw std::logic_error("Could not load chainsaw_start_sound.ogg");
     }
+}
+
+void Game::set_up_fps_text()
+{
+    if (!fps_font.loadFromFile("resources/fonts/SuperMario256.ttf")) 
+    std::cout << "Error loading font" << std::endl;
+
+    fps_text.setFont(fps_font);
+    fps_text.setFillColor(sf::Color(0,0,0,100));
+    fps_text.setOutlineColor(sf::Color(255,255,255,100));
+    fps_text.setOutlineThickness(2);
+    fps_text.setPosition(5,0);
+    fps_text.setOrigin(0,0);
 }

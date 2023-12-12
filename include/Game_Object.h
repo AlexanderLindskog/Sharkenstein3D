@@ -38,6 +38,7 @@ protected:
     sf::Vector2f position_vec;
     float angle;
     float radius;
+    float wobble;
     bool expired;
 };
 

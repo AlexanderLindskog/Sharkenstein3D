@@ -16,7 +16,7 @@ public:
     Main_Menu();
     ~Main_Menu() = default;
 
-    void handle(sf::Event const&) override;
+    void handle(sf::Event const&, sf::RenderWindow&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
@@ -41,14 +41,13 @@ private:
     Button description_2;
     Button secret_1;
     Button secret_2;
-    sf::Sprite no_shark_sprite;
     sf::Texture no_shark_texture;
-    sf::Sprite sus_sprite;
+    sf::Sprite no_shark_sprite;
     sf::Texture sus_texture;
+    sf::Sprite sus_sprite;
     bool is_menu_1;
     bool is_secret_on_1;
     bool is_secret_on_2;
-    float cooldown;
 };
 
 #endif // MAIN_MENU

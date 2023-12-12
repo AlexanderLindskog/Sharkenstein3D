@@ -18,7 +18,7 @@ Hajscore::Hajscore()
     Hajscore::load_text();
 }
 
-void Hajscore::handle(sf::Event const& event)
+void Hajscore::handle(sf::Event const& event, sf::RenderWindow& window)
 {}
 
 void Hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)

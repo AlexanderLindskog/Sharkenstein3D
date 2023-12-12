@@ -8,18 +8,15 @@
 #include <iostream>
 
 Game_Over::Game_Over()
-: State {"game_over.ogg"},
+: State {"everlong.ogg"},
   you_died     {sf::Vector2f{1000, 300}, sf::Vector2f{640, 150}, "resources/images/you_died.png"},
   restart_game {sf::Vector2f{500, 120}, sf::Vector2f{640, 350}, "resources/images/restart_button.png"},
   main_menu    {sf::Vector2f{500, 120}, sf::Vector2f{640, 500}, "resources/images/main_menu_button.png"}
 {}
 
-void Game_Over::handle(sf::Event const& event)
-{}
-
-void Game_Over::update(sf::RenderWindow& window, sf::Time const& t_delta)
+void Game_Over::handle(sf::Event const& event, sf::RenderWindow& window)
 {
-    if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+    if (event.type == sf::Event::EventType::MouseButtonPressed)
     {
         sf::Vector2f click {window.mapPixelToCoords(sf::Mouse::getPosition(window))};
         
@@ -27,6 +24,9 @@ void Game_Over::update(sf::RenderWindow& window, sf::Time const& t_delta)
         main_menu.handle_click(click);
     }
 }
+
+void Game_Over::update(sf::RenderWindow& window, sf::Time const& t_delta)
+{}
 
 void Game_Over::render(sf::RenderWindow& window)
 {   

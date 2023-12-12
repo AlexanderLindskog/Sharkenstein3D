@@ -9,6 +9,10 @@
 #include "Map.h"
 #include "Data.h"
 
+/*  
+ * Virtual class that represents the different Enemys of the game
+ * children: Meele, Range, Boss
+ */
 
 class Enemy : public Mortal
 {

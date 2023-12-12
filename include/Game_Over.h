@@ -10,7 +10,7 @@ public:
     Game_Over();
     ~Game_Over() = default;
 
-    void handle(sf::Event const&) override;
+    void handle(sf::Event const&, sf::RenderWindow&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;

@@ -153,6 +153,7 @@ void Player::map_collision(Map& map,Game_Object_Vector & game_objects)
 
 }
 
+//Takes input and moves player
 void Player::get_next_movement(sf::Time const& t_delta)
 {
     next_movement.x = 0.f;

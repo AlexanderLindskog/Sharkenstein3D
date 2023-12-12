@@ -52,9 +52,8 @@ void Program::start()
             if ( event.type == sf::Event::Closed )
             {
                 prog_is_running = false;
-                window.close();
             }
-            active_state->handle(event);
+            active_state->handle(event, window);
         }
 
         // Update the active state
@@ -71,7 +70,7 @@ void Program::start()
         if (states.empty())
         {
             prog_is_running = false;
-            window.close();
         }
     }
+    window.close();
 }

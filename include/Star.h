@@ -13,6 +13,8 @@ public:
 
     void handle_collision(Game_Object*, Game_Object_Vector &) override;
     std::string get_type_name() override;
+    void update(sf::Time const&, Game_Object_Vector &) override;
+    sf::Texture const* get_texture(float) override;
 private:
 
 };

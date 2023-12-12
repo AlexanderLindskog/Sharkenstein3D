@@ -6,6 +6,7 @@
 #include <SFML/Graphics.hpp>
 #include <map>
 #include <string>
+#include <sstream>
 
 #include "Game_Object.h"
 #include "Map.h"
@@ -24,10 +25,8 @@ class Game : public State
 public:
     Game();
     ~Game() = default;
-    Game(Game const&) = delete;
-    Game& operator=(Game const&) = delete;
 
-    void handle(sf::Event const&) override;
+    void handle(sf::Event const&, sf::RenderWindow&) override;
     void update(sf::RenderWindow&, sf::Time const&) override;
     void render(sf::RenderWindow&) override;
     void get_next_state(std::stack<std::shared_ptr<State>>&) override;
@@ -58,6 +57,13 @@ private:
     void load_stats();
     void load_sounds();
     void add_texture(std::string, std::string);
+
+    sf::Font fps_font;
+    sf::Text fps_text;
+    void set_up_fps_text();
+
+    float frames_since_last;
+    float fps_update_time;
 };
 
 #endif // GAME

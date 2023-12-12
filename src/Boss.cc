@@ -42,6 +42,7 @@ void Boss::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
     search(t_delta, object_vector);
 }
 
+//Moves the shark in the right direction
 void Boss::get_next_movement(sf::Time const& t_delta, Game_Object_Vector & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, bool player_is_seen)
 {
@@ -54,7 +55,7 @@ void Boss::get_next_movement(sf::Time const& t_delta, Game_Object_Vector & objec
     use_weapon(object_vector);
 }    
 
-
+//Fires weapon in the right direction if its loaded
 void Boss::use_weapon(Game_Object_Vector & object_vector)
 {
     if (weapon_cooldown > 0)
