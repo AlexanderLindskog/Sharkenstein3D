@@ -16,9 +16,16 @@ Credits::Credits()
   view          {sf::Vector2f(1280/2, 720/2), sf::Vector2f(1280, 720)},
   exit_to_menu  {sf::Vector2f{500, 120}, sf::Vector2f{640, 640}, "resources/images/return_menu.png"},
   font          {},
-  description   {}
+  description   {},
+  cursor_texture{},
+  cursor_sprite {}
 {
     set_up_text();
+
+    //Setting up the cursor
+    cursor_texture.loadFromFile("resources/images/cursor.png");
+    cursor_sprite.setTexture(cursor_texture);
+    cursor_sprite.setScale(sf::Vector2f(0.5, 0.5));
 }
 
 void Credits::handle(sf::Event const& event, sf::RenderWindow& window)
@@ -35,7 +42,10 @@ void Credits::handle(sf::Event const& event, sf::RenderWindow& window)
 }
 
 void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
-{}
+{
+    //Updating the cursors position
+    cursor_sprite.setPosition(window.mapPixelToCoords(sf::Mouse::getPosition(window)));
+}
 
 void Credits::render(sf::RenderWindow& window)
 {   
@@ -46,6 +56,9 @@ void Credits::render(sf::RenderWindow& window)
 
     // draw the buttons
     exit_to_menu.render(window);
+
+    //Cursor rendering
+    window.draw(cursor_sprite);
 }
 
 void Credits::get_next_state(std::stack<std::shared_ptr<State>>& states)

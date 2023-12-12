@@ -32,8 +32,11 @@ Main_Menu::Main_Menu()
   sus_sprite        {},
   is_menu_1         {true},
   is_secret_on_1    {false},
-  is_secret_on_2    {false}
+  is_secret_on_2    {false},
+  cursor_texture    {},
+  cursor_sprite     {}
 {
+    //Setting up secrets
     no_shark_texture.loadFromFile("resources/images/mainmenu_1_secret.png");
     no_shark_sprite.setTexture(no_shark_texture);
     no_shark_sprite.setPosition(sf::Vector2f(1280, 0));
@@ -41,6 +44,11 @@ Main_Menu::Main_Menu()
     sus_texture.loadFromFile("resources/images/mainmenu_2_secret.png");
     sus_sprite.setTexture(sus_texture);
     sus_sprite.setPosition(sf::Vector2f(1280, 0));
+
+    //Setting up cursor
+    cursor_texture.loadFromFile("resources/images/cursor.png");
+    cursor_sprite.setTexture(cursor_texture);
+    cursor_sprite.setScale(sf::Vector2f(0.5, 0.5));
 }
 
 void Main_Menu::handle(sf::Event const& event, sf::RenderWindow& window)
@@ -74,7 +82,10 @@ void Main_Menu::handle(sf::Event const& event, sf::RenderWindow& window)
 }
 
 void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
-{}
+{
+    //Updating the cursors position
+    cursor_sprite.setPosition(window.mapPixelToCoords(sf::Mouse::getPosition(window)));
+}
 
 void Main_Menu::render(sf::RenderWindow& window)
 {   
@@ -103,6 +114,7 @@ void Main_Menu::render(sf::RenderWindow& window)
         description_2.render(window);
         secret_2.render(window);
     }
+    window.draw(cursor_sprite);
 }
 
 void Main_Menu::get_next_state(std::stack<std::shared_ptr<State>>& states)

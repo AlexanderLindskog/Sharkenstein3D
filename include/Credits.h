@@ -33,6 +33,9 @@ private:
 
     // Function that initializes description
     void set_up_text();
+
+    sf::Texture cursor_texture;
+    sf::Sprite cursor_sprite;
     
 };
 

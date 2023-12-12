@@ -48,6 +48,8 @@ private:
     bool is_menu_1;
     bool is_secret_on_1;
     bool is_secret_on_2;
+    sf::Texture cursor_texture;
+    sf::Sprite cursor_sprite;
 };
 
 #endif // MAIN_MENU

@@ -18,6 +18,9 @@ private:
     Button you_died;
     Button restart_game;
     Button main_menu;
+
+    sf::Texture cursor_texture;
+    sf::Sprite cursor_sprite;
 };
 
 #endif // GAME_OVER

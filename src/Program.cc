@@ -33,6 +33,9 @@ void Program::start()
     // Pointer to the state that is currently active
     std::shared_ptr<State> active_state = states.top();
 
+    // Turning off the cursor for custom cursor in menus
+    window.setMouseCursorVisible(false);
+
     while (prog_is_running)
     {
         // Handle the music
