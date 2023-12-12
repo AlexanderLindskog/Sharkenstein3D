@@ -28,7 +28,6 @@
 #include "Boss.h"
 #include "Data.h"
 #include "Game_Over.h"
-#include "Hud.h"
 #include "Minipowerup.h"
 #include "Shotgunpowerup.h"
 #include "Gib.h"
