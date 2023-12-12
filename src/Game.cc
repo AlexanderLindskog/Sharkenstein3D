@@ -304,7 +304,7 @@ void Game::load_textures()
 {   
     add_texture("star", "star.png");
     add_texture("grand_star", "grand_star.png");
-    add_texture("brick", "bricks.png");
+    add_texture("brick", "test_tile_blue.png");
     add_texture("explosion", "explosion.png");
     add_texture("melee", "melee.png");
     add_texture("range", "range.png");
