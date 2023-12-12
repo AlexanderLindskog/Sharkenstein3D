@@ -48,6 +48,8 @@ void Enemy::set_angle(sf::Vector2f const& vec)
     }
 }
 
+//Search for the player
+//If player in sight it calls get_next_movement
 void Enemy::search(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
     
@@ -174,11 +176,13 @@ void Enemy::search(sf::Time const& t_delta, Game_Object_Vector & object_vector)
     return;
 }
 
+//Returns the lenght of a vector
 float Enemy::len(sf::Vector2f const vect)
 {
     return std::sqrt(vect.x*vect.x + vect.y * vect.y);
 }
 
+//Moves the shark in the right direction
 void Enemy::get_next_movement(sf::Time const& t_delta, Game_Object_Vector & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, bool)
 {

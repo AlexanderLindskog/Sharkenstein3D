@@ -22,12 +22,14 @@ void Melee::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
     search(t_delta, object_vector);
 } 
 
+//Moves the shark in the right direction
 void Melee::get_next_movement(sf::Time const& t_delta, Game_Object_Vector & object_vector,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, bool player_is_seen)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
 }
 
+//Empty for the classes that dont override
 void Melee::use_weapon(Game_Object_Vector & object_vector)
 {}
 

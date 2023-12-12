@@ -16,15 +16,7 @@ Game_Object::Game_Object(float const x, float const y, Data const& game_data, Da
     sprite_render_texture.create(1280,720);
 }
 
-void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
-{   
-    //sprite.setTexture(texture);
-    //sprite.setPosition(position_vec);
-    //sprite.setScale((radius * 2) / texture.getSize().x * scale, (radius * 2) / texture.getSize().y * scale);
-    //sprite.setOrigin(texture.getSize().x / 2, texture.getSize().y / 2);
-    return;
-}
-
+//Empty for the classes that dont override
 void Game_Object::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
 {}
 
@@ -92,8 +84,6 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
         
         window.draw(sprite);
     }
-
-
 }
 
 sf::Texture const* Game_Object::get_texture(float rotation)
