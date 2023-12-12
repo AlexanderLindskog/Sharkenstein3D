@@ -308,7 +308,7 @@ void Game::load_textures()
     add_texture("explosion", "explosion.png");
     add_texture("melee", "melee.png");
     add_texture("range", "range.png");
-    add_texture("boss", "haj.png");
+    add_texture("boss", "bosshaj.png");
     add_texture("projectile", "missile_back.png");
     add_texture("missile_front", "missile_front.png");
     add_texture("missile_side_front_left", "missile_side_front_left.png");
