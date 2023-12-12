@@ -315,7 +315,7 @@ void Game::load_textures()
 {   
     add_texture("star", "star.png");
     add_texture("grand_star", "grand_star.png");
-    add_texture("brick", "test_tile_blue.png");
+    add_texture("brick", "test_tile9.png");
     add_texture("explosion", "explosion.png");
     add_texture("melee", "melee.png");
     add_texture("range", "range.png");
@@ -360,9 +360,9 @@ void Game::load_textures()
     add_texture("no_texture", "no_texture.png");
     add_texture("wood_floor","water_damaged_wood.png");
     add_texture("player", "no_texture.png");
-    add_texture("wall", "iron_wall_lower.png");
-    add_texture("iron_door", "irondoor.png");
-    add_texture("ceiling", "tiled_ceiling.png");
+    add_texture("wall", "wall.png");
+    add_texture("iron_door", "multiple_doors.png"); //single_door.png
+    add_texture("ceiling", "ceiling.png");
 }
 
 // Add a texture key and a corresponding texture to game_data.textures, if not possible

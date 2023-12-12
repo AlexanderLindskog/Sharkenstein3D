@@ -32,8 +32,8 @@ Map::Map(std::map<std::string,sf::Texture>& textures)
     }
     map_file.close();
 
-    floor_src_image.loadFromFile("resources/images/floor1.png");
-    ceil_src_image.loadFromFile("resources/images/spruce_planks.png");
+    floor_src_image.loadFromFile("resources/images/spruce_planks.png");
+    ceil_src_image.loadFromFile("resources/images/ceiling.png");
     floor_ceil_image.create(1280, 720);
 
     y_vector.reserve(screen_width);
