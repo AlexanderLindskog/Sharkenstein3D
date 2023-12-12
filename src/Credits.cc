@@ -9,7 +9,7 @@ using namespace std;
 
 
 Credits::Credits()
-: State {"menu_music.ogg"},
+: State {"theballadof.ogg"},
   exit_to_menu  {sf::Vector2f{500, 120}, sf::Vector2f{640, 640}, "resources/images/return_menu.png"},
   font          {},
   description   {},
