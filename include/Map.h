@@ -24,7 +24,7 @@ public:
     float scalar_prod(sf::Vector2f, sf::Vector2f);
     void create_walls(sf::Vector2f const&, sf::Vector2f &, sf::Vector2f &);
     void create_floor_ceil_sprite(sf::Vector2f const&, sf::Vector2f &, sf::Vector2f &);
-
+    void open_doors(int);
     std::vector< std::shared_ptr<Map_Tile> > map_tiles;
     int col_nr;
     int row_nr;

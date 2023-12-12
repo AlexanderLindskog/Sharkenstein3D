@@ -169,41 +169,36 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
     // Delete game objects that are expired, and update the player score
     for (unsigned i { 0 }; i < game_objects.size();)
     {
-        if (game_objects.at(i)->is_expired())
-        { 
-            if (dynamic_cast<Melee*>(game_objects.at(i).get()))
-            {
-                score += 100.0;
-            }
-            else if (dynamic_cast<Range*>(game_objects.at(i).get()))
-            {
-                score += 200.0;
-            }
-            else if (dynamic_cast<Boss*>(game_objects.at(i).get()))
-            {
-                score += 500.0;
-            }
-            else if (dynamic_cast<Star*>(game_objects.at(i).get()))
-            {
-                auto unlock_doors = game_data.doors.find(game_data.stars - player->get_stars_left());
-                
-                if (unlock_doors != game_data.doors.end())
-                {
-                    for (auto const& unlock_door : unlock_doors->second)
-                    {
-                        int map_tile_nr {unlock_door.x + unlock_door.y * map.col_nr};
-                        map.map_tiles.at(map_tile_nr) = std::make_shared<Map_Tile>(unlock_door.x, unlock_door.y, ' ', game_data.textures);
-                    }
-                }
-                score += 25.0;
-            }
-            std::swap(game_objects.at(i), game_objects.back());
-            game_objects.pop_back();
-        }
-        else
+        // Dont delete game_object if not expired
+        if (!game_objects.at(i)->is_expired())
         {
             ++i;
+            continue;
         }
+
+        // Handle delete
+        if (dynamic_cast<Melee*>(game_objects.at(i).get()))
+        {
+            score += 100.0;
+        }
+        else if (dynamic_cast<Range*>(game_objects.at(i).get()))
+        {
+            score += 200.0;
+        }
+        else if (dynamic_cast<Boss*>(game_objects.at(i).get()))
+        {
+            score += 500.0;
+        }
+        else if (dynamic_cast<Star*>(game_objects.at(i).get()))
+        {
+            int collected_stars {game_data.stars - player->get_stars_left()};
+            map.open_doors(collected_stars);
+            score += 25.0;
+        }
+
+        // Put expired game_object last and remove it
+        std::swap(game_objects.at(i), game_objects.back());
+        game_objects.pop_back();
     }
 
     // Add new objects to objects
