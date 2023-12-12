@@ -15,16 +15,22 @@ OBJDIR := objdir
 CCC = g++
 
 # Compiling flags
-CCFLAGS += -MMD -Wno-deprecated-declarations -Wall -Wextra -pedantic -std=c++17 -Weffc++ -I$(SFML_ROOT)/include -Wno-unused-parameter
+CCFLAGS += -MMD -Wno-deprecated-declarations -Wall -Wextra -pedantic \
+	       -std=c++17 -Weffc++ -I$(SFML_ROOT)/include -Wno-unused-parameter
 
-LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-system
+LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window \
+		   -lsfml-system
 
 # Object modules
-GAME_OBJECTS = Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o Player.o Enemy.o Melee.o Weapon.o Rocket_Launcher.o Minigun.o Power_Up.o Chainpowerup.o Minipowerup.o Chainsaw.o Explosion.o Range.o Boss.o Bullet.o Shotgun.o Shotgunpowerup.o Gib.o
+GAME_OBJECTS = Game_Object.o Static.o Dynamic.o Star.o Projectile.o Mortal.o \
+               Player.o Enemy.o Melee.o Weapon.o Rocket_Launcher.o Minigun.o \
+			   Power_Up.o Chainpowerup.o Minipowerup.o Chainsaw.o Explosion.o\
+			   Range.o Boss.o Bullet.o Shotgun.o Shotgunpowerup.o Gib.o
 
 MAP = Map.o Map_Tile.o
 
-STATES = Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o New_hajscore.o Game_Over.o Credits.o
+STATES = Program.o State.o Game.o Hajscore.o Main_Menu.o Button.o \
+         New_hajscore.o Game_Over.o Credits.o
 
 MAIN = $(addprefix $(OBJDIR)/, main.o  $(GAME_OBJECTS) $(MAP) $(STATES))
 
