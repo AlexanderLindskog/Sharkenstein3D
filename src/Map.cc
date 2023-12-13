@@ -81,6 +81,14 @@ bool Map::has_collided(float x, float y, double radius)
     return false;
 }
 
+/*
+We have used inspiration from 
+Lodev: https://lodev.org/cgtutor/raycasting.html 
+Permadi: https://permadi.com/1996/05/ray-casting-tutorial-table-of-contents/
+Liam Wynn: https://wynnliam.github.io/raycaster/news/tutorial/2019/04/03/raycaster-part-02.html
+for the ray casting.
+*/
+
 void Map::render_map(sf::RenderWindow& window,
                      sf::Vector2f const player_pos_vec,
                      float const player_rot)
@@ -109,7 +117,6 @@ void Map::render_map(sf::RenderWindow& window,
     sf::RenderStates states;
     states.texture = &textures["wall"];
     wall_render_texture.draw(wall_lines, states);
-    //window.draw(wall_lines, states);
     states.texture = &textures["door"];
     
     wall_render_texture.draw(door_lines, states);
@@ -117,7 +124,6 @@ void Map::render_map(sf::RenderWindow& window,
     wall_sprite.setTexture(wall_render_texture.getTexture());
     
     window.draw(wall_sprite);
-    //window.draw(door_lines, states);
     return;
 }
 
@@ -155,14 +161,12 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
     wall_lines.clear();
     door_lines.clear();
     len_to_wall.clear(); 
-    
-    // Lista med alla linjer som ska ritas ut
-    //sf::VertexArray lines(sf::Lines, 1280);
 
     //Beräkar rutan spelaren befinner sig i
     int player_x { static_cast<int>(std::floor(player_pos_vec.x / (64*4)))};
     int player_y { static_cast<int>(std::floor(player_pos_vec.y / (64*4)))};
-    
+
+    // Here we used code and inspiration from Lodev
     // wall casting
     for (int x {0}; x <= screen_width; x+=1)
     {   
@@ -262,10 +266,8 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
         draw_end = drawend(distance_wall);
         
         len_to_wall.push_back(distance_wall);
-        //len_to_wall.push_back(distance_wall);
 
         y_vector.push_back(draw_end - 1);
-        //y_vector.push_back(draw_end - 1);
 
         // Hitta den relativa textur kordinaten
         float wall_x{};
@@ -295,12 +297,6 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                         color,sf::Vector2f(tex_x,0.f)));
             door_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                         color,sf::Vector2f(tex_x,64.f)));
-            /*
-            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
-                        color,sf::Vector2f(tex_x,0.f)));
-            door_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
-                        color,sf::Vector2f(tex_x,64.f)));
-            */
         }
         else // Väggar
         {
@@ -308,12 +304,6 @@ void Map::create_walls(sf::Vector2f const& player_pos_vec, sf::Vector2f &directi
                         color,sf::Vector2f(tex_x,0.f)));
             wall_lines.append(sf::Vertex(sf::Vector2f(x, draw_end),
                         color,sf::Vector2f(tex_x,64.f)));
-            /*
-            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_start),
-                        color,sf::Vector2f(tex_x,0.f)));
-            wall_lines.append(sf::Vertex(sf::Vector2f(x+1, draw_end),
-                        color,sf::Vector2f(tex_x,64.f))); 
-            */
         }
     }
     return;

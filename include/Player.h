@@ -30,7 +30,7 @@ public:
     bool is_dead() const;
     void set_position(float const, float const);
     void render_hud(sf::RenderWindow&, int, int);
-    void render(sf::RenderWindow&);
+    void render_2d(sf::RenderWindow&);
     int get_hp();
     int get_stars_left();
     virtual std::string get_type_name() override;

@@ -235,7 +235,7 @@ bool Player::is_dead() const
     return hp <= 0;
 }
 
-void Player::render(sf::RenderWindow& window)
+void Player::render_2d(sf::RenderWindow& window)
 {
     window.draw(sprite);
     return;

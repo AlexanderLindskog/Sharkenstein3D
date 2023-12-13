@@ -1,5 +1,4 @@
 #include <SFML/Graphics.hpp>
-#include <SFML/Window/VideoMode.hpp>
 #include "Program.h"
 #include "Main_Menu.h"
 #include <string>

@@ -267,7 +267,7 @@ void Game::render(sf::RenderWindow& window)
     window.setView(view);
     
     map.render_map_2D(window);
-    player->render(window);
+    player->render_2d(window);
     
     view.zoom(0.25f);
     view.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));

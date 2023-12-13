@@ -24,6 +24,12 @@ void Game_Object::set_up_sprite(sf::Texture&, float)
 void Game_Object::handle_collision(Game_Object*, Game_Object_Vector&)
 {}
 
+/*
+We have used inspiration from 
+Liam Wynn: https://wynnliam.github.io/raycaster/news/tutorial/2019/04/03/raycaster-part-02.html
+for "sprite" rendering.
+*/
+
 void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, float player_angle, std::vector<float> len_to_wall)
 {   
     sf::VertexArray sprite_lines{sf::Lines};
@@ -54,10 +60,12 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
 
     bool can_be_seen {false};
 
+    // Create lines with the correct texture of the "sprite".
     for (int sprite_col = -half_sprite_width; sprite_col < half_sprite_width; sprite_col++)
     {   
         float middle_sprite_x {640 + perpendicular_len/straight_len * 640};
 
+        // Only create line if in front of wall.
         if (len_to_wall.at(std::clamp(static_cast<int>(middle_sprite_x + sprite_col), 0, 1279)) > straight_len / 256 && straight_len / 256 < 15)
         {   
             can_be_seen = true;
@@ -72,7 +80,8 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
             sprite_lines.append(sf::Vertex(sf::Vector2f(middle_sprite_x + sprite_col, line_bottom), color, sf::Vector2f(texture_x, texture_size.y)));
         }
     }
-        
+    
+    // Only render the "sprite" if at least one line can be seen.
     if (can_be_seen == true)
     {
         sf::RenderStates states;

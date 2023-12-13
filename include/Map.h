@@ -30,7 +30,6 @@ public:
     std::vector<float> len_to_wall;
 
 private:
-    int wall_height = 256;
     int fade_dist = 15;
     std::map<std::string,sf::Texture>& textures;
     std::vector<float> y_vector;
