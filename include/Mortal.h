@@ -7,15 +7,20 @@
 #include <vector>
 #include "Data.h"
 
+/*  
+ * Virtual class that represents the different living/"killable" objects of the game
+ * children: Player, Enemy
+ */
+
 class Mortal : public Dynamic
 {
 public:
-    Mortal(float const, float const, Data&, Data_desc const&, float const&);
+    Mortal(float const, float const, Data const&, Data_desc const&, float const&);
     virtual ~Mortal() = default;
 
 protected:
    int hp;
-   double invincibility_frame; 
+   float invincibility; 
 };
 
 #endif

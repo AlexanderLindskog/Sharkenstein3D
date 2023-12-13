@@ -12,14 +12,14 @@
 class Boss : public Enemy
 {
 public:
-    Boss(Data&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
+    Boss(Data const&, Data_desc const&, float const&, std::shared_ptr<Player> const&, Map&);
     ~Boss() = default;
-    void handle_collision(Game_Object*, std::vector<std::shared_ptr<Game_Object>> &) override;
-    void update(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &) override;
-    bool n_terms(int const) override;
-    void get_next_movement(sf::Time const&, std::vector<std::shared_ptr<Game_Object>> &, sf::Vector2f const, float const, int const) override;
-    void use_weapon(std::vector<std::shared_ptr<Game_Object>> & object_vector) override;
+    void handle_collision(Game_Object*, Game_Object_Vector &) override;
+    void update(sf::Time const&, Game_Object_Vector &) override;
+    void get_next_movement(sf::Time const&, Game_Object_Vector &, sf::Vector2f const, float const,bool) override;
+    void use_weapon(Game_Object_Vector & object_vector) override;
     virtual std::string get_type_name() override;
+    virtual void render(sf::RenderWindow &, sf::Vector2f, float, std::vector<float>) override;
 private:
 };
 

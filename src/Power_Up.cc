@@ -6,13 +6,13 @@
 #include "Data.h"
 #include <memory>
 
-Power_Up::Power_Up(float const x, float const y, Data& game_data, Data_desc const& description, float const& theta)
+Power_Up::Power_Up(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
 : Static{x, y, game_data, description, theta}
 {}
 
-void Power_Up::handle_collision(Game_Object* game_object, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Power_Up::handle_collision(Game_Object* game_object, Game_Object_Vector&)
 {
-    if (typeid(*game_object) == typeid(Player))
+    if (dynamic_cast<Player*>(game_object))
     {
         expired = true;
     }

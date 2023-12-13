@@ -19,6 +19,8 @@ void Button::render(sf::RenderWindow& target) const
     target.draw(sprite);
 }
 
+// Takes the point where a user clicked on the screen, set the status of the button
+//      to pressed if the player clicked on the button
 void Button::handle_click(sf::Vector2f const& click)
 {
     if (sprite.getGlobalBounds().contains(click))
@@ -27,6 +29,7 @@ void Button::handle_click(sf::Vector2f const& click)
     }
 }
 
+// If the button has been pressed return true and un-press it, else return false
 bool Button::is_pressed()
 {
     if (pressed)
@@ -35,4 +38,9 @@ bool Button::is_pressed()
         return true;
     }
     return false;
+}
+
+void Button::set_is_pressed(bool is_pressed)
+{
+    pressed = is_pressed;
 }
