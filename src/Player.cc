@@ -23,8 +23,8 @@
 #include "Minipowerup.h"
 
 Player::Player(float const x, float const y, Data const& game_data,
-               Data_desc const& description, float const theta, Map& map)
-: Mortal{x, y, game_data, description, theta}, stars_left{},
+               Data_desc const& data_desc, float const theta, Map& map)
+: Mortal{x, y, game_data, data_desc, theta}, stars_left{},
   angular_velocity{instance_stats.at("angular_velocity")}, weapon{},
   next_movement{}, won_game{false}, map{map}, font {}, damage_sound {}
 {
@@ -34,7 +34,7 @@ Player::Player(float const x, float const y, Data const& game_data,
         return;
     }
 
-    sprite.setTexture(game_data.textures.at("player"));
+    sprite.setTexture(game_data.textures.at(data_desc.texture_string));
     sprite.setOrigin(sf::Vector2f(sprite.getTexture()->getSize().x / 2,
                                   sprite.getTexture()->getSize().y / 2));
     sprite.setScale(sf::Vector2f(instance_stats.at("radius") 
