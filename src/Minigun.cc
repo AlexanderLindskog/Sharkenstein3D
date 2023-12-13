@@ -11,7 +11,7 @@
 #include <sstream>
 
 Minigun::Minigun(std::shared_ptr<Game_Object> const& init_player, Data const& game_data, Data_desc const& description)
-: Weapon{init_player, game_data, description}, ammo{200}, uvRect{}, blink{1}
+: Weapon{init_player, game_data, description}, ammo{500}, uvRect{}, blink{1}
 {
     //Antimation
     sf::Texture const& texture {game_data.textures.at(description.texture_string)};
