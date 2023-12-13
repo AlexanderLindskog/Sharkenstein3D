@@ -3,20 +3,28 @@
 
 #include <vector>
 #include <stack>
+#include <memory>
 
 #include "Weapon.h"
+#include "Data.h"
 
 class Rocket_Launcher : public Weapon
 {
 public:
-    Rocket_Launcher(Game_Object* const, std::string const&);
-    
-    void handle_collision(Game_Object*) override;
+    Rocket_Launcher(std::shared_ptr<Game_Object> const&, Data const&, Data_desc const&);
+    ~Rocket_Launcher() = default;
+
     void update(sf::Time const&,
-                std::vector<Game_Object*>&) override;
-    void use(Game_Object* const, std::vector<Game_Object*>&) override;
+                Game_Object_Vector&) override;
+    virtual std::string get_type_name() override;
+    std::string get_status() override;
+    void animate();
+
 protected:
-    float cooldown;
+
+private:
+    sf::IntRect uvRect;
+    float switch_time;
 };
 
 #endif

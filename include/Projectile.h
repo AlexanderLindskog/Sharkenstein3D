@@ -8,11 +8,12 @@
 class Projectile : public Dynamic
 {
 public:
-    Projectile(double const, double const, std::string const&, double const&);
-
-    void update(sf::Time const&, std::vector<Game_Object*> &) override;
-    void handle_collision(Game_Object*) override;
-    void map_collision(Map& map) override; 
+    Projectile(float const, float const, Data const&, Data_desc const&, float const&);
+    void update(sf::Time const&, Game_Object_Vector &) override;
+    void handle_collision(Game_Object*, Game_Object_Vector &) override;
+    void map_collision(Map& map, Game_Object_Vector & game_objects) override;
+    virtual std::string get_type_name() override;
+    sf::Texture const* get_texture(float) override;
 private:
     
 };

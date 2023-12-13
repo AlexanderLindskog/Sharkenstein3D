@@ -8,10 +8,13 @@
 class Star : public Static
 {
 public:
-    Star(double const, double const, std::string const&, double const&);
+    Star(float const, float const, Data const&, Data_desc const&, float const& = 0);
     ~Star() = default;
 
-    void handle_collision(Game_Object*) override;
+    void handle_collision(Game_Object*, Game_Object_Vector &) override;
+    std::string get_type_name() override;
+    void update(sf::Time const&, Game_Object_Vector &) override;
+    sf::Texture const* get_texture(float) override;
 private:
 
 };

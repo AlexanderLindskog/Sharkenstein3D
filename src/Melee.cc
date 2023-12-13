@@ -2,40 +2,45 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
-#include <typeinfo>
 #include "Projectile.h"
 #include "Player.h"
-
+#include "Gib.h"
+#include "Chainpowerup.h"
+#include <cmath>
+#include "Map.h"
 #include <iostream>
+#include "Data.h"
+#include <memory>
 
-Melee::Melee(double const x, double const y, std::string const& filename, double const& theta)
-: Enemy{x, y, filename, theta, 2, 0}
-{}
-
-void Melee::handle_collision(Game_Object* game_object)
+Melee::Melee(float const x, float const y, Data const& game_data, Data_desc const& description, 
+             float const& theta, std::shared_ptr<Player> const& p_ptr, Map& map)
+: Enemy{x, y, game_data, description, theta, p_ptr, map}
 {
-    
-    if(typeid(*game_object) == typeid(Projectile))
-    {
-        if (hp != 1)
-        {
-            hp -= 1;
-        }
-        else
-        {
-            expired = true;
-        }
-    }
 }
 
-
-void Melee::update(sf::Time const& t_delta, std::vector<Game_Object*> & object_vector)
+void Melee::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
 {
-    //sf::Vector2f move_enemy;
+    search(t_delta, object_vector);
 
-    //position_vec += move_enemy;
-    //sprite.sf::Sprite::setRotation(angle);
-    //sprite.sf::Sprite::setPosition(position_vec); 
-
+    if(expired)
+    {
+        object_vector.push_back(std::make_shared<Gib>(position_vec.x, position_vec.y, game_data, Data_desc {"gib", "gib"}, 0));
+    }
 } 
 
+//Moves the shark in the right direction
+void Melee::get_next_movement(sf::Time const& t_delta, Game_Object_Vector&,
+                              sf::Vector2f const distance_vec,
+                              float const distance_vec_lenght, bool)
+{
+    position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;
+}
+
+//Empty for the classes that dont override
+void Melee::use_weapon(Game_Object_Vector&)
+{}
+
+std::string Melee::get_type_name() 
+{
+    return "melee";
+}

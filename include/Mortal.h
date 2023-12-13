@@ -5,19 +5,22 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include "Data.h"
+
+/*  
+ * Virtual class that represents the different living/"killable" objects of the game
+ * children: Player, Enemy
+ */
 
 class Mortal : public Dynamic
 {
 public:
-    Mortal(double const, double const, std::string const&, double const&, int, double);
+    Mortal(float const, float const, Data const&, Data_desc const&, float const&);
     virtual ~Mortal() = default;
-
-    virtual void handle_collision(Game_Object*) = 0;
-    virtual void update(sf::Time const&, std::vector<Game_Object*> &) = 0;
 
 protected:
    int hp;
-   double invincibility_frame; 
+   float invincibility; 
 };
 
 #endif
