@@ -1,5 +1,4 @@
 #include "catch.hpp"
-
 #include <fstream>
 #include <sstream>
 #include "Enemy.h"
@@ -7,6 +6,7 @@
 #include "Data.h"
 #include "Melee.h"
 #include "Star.h"
+#include "Projectile.h"
 #include <iostream>
 
 TEST_CASE("Kollision med spelare och enemy")
@@ -75,6 +75,10 @@ TEST_CASE("Kollision med spelare och enemy")
     std::shared_ptr<Melee> melee = std::make_shared<Melee>(0, 0, game_data, Data_desc {"no_texture", "melee"}, 0, player, map);
     game_objects.push_back(melee);
 
+    // Make a projectile
+    std::shared_ptr<Projectile> projectile = std::make_shared<Projectile>(0, 0, game_data, Data_desc {"no_texture", "projectile"}, 0);
+    game_objects.push_back(projectile);
+
 
     /*
      * BEGIN TESTING 
@@ -99,18 +103,31 @@ TEST_CASE("Kollision med spelare och enemy")
 
         // Check that the player has collided with the star
         CHECK(player->has_collided(star.get()));
+
+        //Check that player has collided with projectile
+        CHECK(player->has_collided(projectile.get()));
         
         
     }
 
     SECTION("Handle collision, with enemy, missile and star")
     {
-        // Update the player and handle the collision
+        // Update the player and handle the collision with melee
         player->update(sf::seconds(game_data.stats.at("player").at("invincibility") + 1.0f), game_objects);
         player->handle_collision(melee.get(),game_objects);
 
         // Check that the player has lost one HP    
         CHECK(player->get_hp() == game_data.stats["player"]["hp"] - 1);
+        // Handle the collision between the player and the star
+        player->handle_collision(star.get(),game_objects);
+
+        // Update the player and handle the collision with projectile
+        player->update(sf::seconds(game_data.stats.at("player").at("invincibility") + 1.0f), game_objects);
+        player->handle_collision(projectile.get(),game_objects);
+
+        // Check that the player has lost one HP    
+        CHECK(player->get_hp() == game_data.stats["player"]["hp"] - 2);
+
         // Handle the collision between the player and the star
         player->handle_collision(star.get(),game_objects);
         
@@ -123,6 +140,14 @@ TEST_CASE("Kollision med spelare och enemy")
         // Check that player has won!
         CHECK(player->has_won());
 
+
+        //Checks if player has died when hp == 0
+        while (player->get_hp() > 0)
+        {
+            player->update(sf::seconds(game_data.stats.at("player").at("invincibility") + 1.0f), game_objects);
+            player->handle_collision(projectile.get(),game_objects);
+        }
+        CHECK(player->is_dead());
     }
     
 
