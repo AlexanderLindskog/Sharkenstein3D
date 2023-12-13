@@ -81,7 +81,7 @@ void Main_Menu::handle(sf::Event const& event, sf::RenderWindow& window)
     }
 }
 
-void Main_Menu::update(sf::RenderWindow& window, sf::Time const& t_delta)
+void Main_Menu::update(sf::RenderWindow& window, sf::Time const&)
 {
     //Updating the cursors position
     cursor_sprite.setPosition(window.mapPixelToCoords(sf::Mouse::getPosition(window)));

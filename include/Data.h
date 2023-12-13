@@ -6,6 +6,7 @@
 #include <vector>
 #include <map>
 
+// These are the screen dimensions we use, for bigger screens the window is scaled up
 const int screen_width = 1280;
 const int screen_height = 720;
 

@@ -21,7 +21,7 @@ Chainsaw::Chainsaw(std::shared_ptr<Game_Object> const& init_player, Data const& 
 }
 
 void Chainsaw::update(sf::Time const& t_delta,
-                     Game_Object_Vector& game_objects)
+                     Game_Object_Vector&)
 {
     std::shared_ptr<Game_Object> player = player_ptr.lock();
     // Position
@@ -42,7 +42,7 @@ void Chainsaw::update(sf::Time const& t_delta,
         expired = true;
     }
     //Animation
-    Chainsaw::animate(t_delta);
+    Chainsaw::animate();
 }
 
 std::string Chainsaw::get_type_name() 
@@ -50,7 +50,7 @@ std::string Chainsaw::get_type_name()
     return "chainsaw";
 }
 
-void Chainsaw::animate(sf::Time const& t_delta)
+void Chainsaw::animate()
 {
     sf::Vector2u current_image {};
     if (blink == 1)

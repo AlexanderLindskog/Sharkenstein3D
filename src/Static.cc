@@ -8,5 +8,5 @@ Static::Static(float const x, float const y, Data const& game_data, Data_desc co
 : Game_Object{x, y, game_data, description, theta}
 {}
 
-void Static::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
+void Static::update(sf::Time const&, Game_Object_Vector&)
 {}

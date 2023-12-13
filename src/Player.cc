@@ -159,7 +159,7 @@ void Player::set_position(float const x, float const y)
     position_vec.y = y;
 }
 
-void Player::map_collision(Map& map,Game_Object_Vector & game_objects)
+void Player::map_collision(Map& map,Game_Object_Vector&)
 {   
     sf::Vector2f next_position {position_vec + next_movement};
     // Next position is not in a wall

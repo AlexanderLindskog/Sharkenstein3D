@@ -32,7 +32,7 @@ void Game_Over::handle(sf::Event const& event, sf::RenderWindow& window)
     }
 }
 
-void Game_Over::update(sf::RenderWindow& window, sf::Time const& t_delta)
+void Game_Over::update(sf::RenderWindow& window, sf::Time const&)
 {
     //Update cursors position
     cursor_sprite.setPosition(window.mapPixelToCoords(sf::Mouse::getPosition(window)));

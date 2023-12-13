@@ -18,7 +18,7 @@ public:
     virtual std::string get_type_name() override;
     //virtual void map_collision(Map& map, Game_Object_Vector &) override;
     std::string get_status() override;
-    void animate(sf::Time const&);
+    void animate();
 private:
     sf::IntRect uvRect;
     int blink;

@@ -13,8 +13,7 @@ class Map
 public:
     Map(std::map<std::string,sf::Texture>&);
 
-    void move_map();
-    void render_map(sf::RenderWindow &, sf::Vector2f const, float const, float const);
+    void render_map(sf::RenderWindow&, sf::Vector2f const, float const);
     void render_map_2D(sf::RenderWindow&);
     void build_texture();
     bool has_collided(float, float, double);

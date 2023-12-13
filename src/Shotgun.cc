@@ -57,7 +57,7 @@ void Shotgun::update(sf::Time const& t_delta,
         }
     }
     //Animation
-    Shotgun::animate(t_delta);
+    Shotgun::animate();
 }
 
 std::string Shotgun::get_type_name() 
@@ -65,7 +65,7 @@ std::string Shotgun::get_type_name()
     return "shotgun";
 }
 
-void Shotgun::animate(sf::Time const& t_delta)
+void Shotgun::animate()
 {
     sf::Vector2u current_image {};
     float time {instance_stats.at("weapon_time")};

@@ -20,7 +20,7 @@ public:
     virtual std::string get_type_name() override;
     std::string get_status() override;
 
-    void animate(sf::Time const&);
+    void animate();
 private:
     int ammo;
     sf::IntRect uvRect;

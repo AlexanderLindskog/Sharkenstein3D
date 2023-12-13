@@ -9,19 +9,17 @@
 
 Star::Star(float const x, float const y, Data const& game_data, Data_desc const& description, float const& theta)
 : Static{x, y, game_data, description, theta}
-{   
-}
+{}
 
-void Star::handle_collision(Game_Object* game_object, Game_Object_Vector & object_vector)
+void Star::handle_collision(Game_Object* game_object, Game_Object_Vector&)
 {
     if (dynamic_cast<Player*>(game_object))
     {
         expired = true;
     }
-        
 }
 
-void Star::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
+void Star::update(sf::Time const& t_delta, Game_Object_Vector&)
 {
     angle += instance_stats.at("angular_velocity")*t_delta.asSeconds();
     instance_stats.at("angular_velocity");
@@ -68,5 +66,3 @@ sf::Texture const* Star::get_texture(float render_angle)
         return &game_data.textures.at("star_front");
     }
 }
-
-

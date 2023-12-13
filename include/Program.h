@@ -19,7 +19,7 @@ class Program
 {
 public:
     // The program is initilazied with the size of the default window
-    Program(unsigned const, unsigned const);
+    Program();
 
     ~Program() = default;
 

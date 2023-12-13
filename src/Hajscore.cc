@@ -18,10 +18,10 @@ Hajscore::Hajscore()
     Hajscore::load_text();
 }
 
-void Hajscore::handle(sf::Event const& event, sf::RenderWindow& window)
+void Hajscore::handle(sf::Event const&, sf::RenderWindow&)
 {}
 
-void Hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
+void Hajscore::update(sf::RenderWindow&, sf::Time const&)
 {}
 
 void Hajscore::render(sf::RenderWindow& window)

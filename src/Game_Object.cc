@@ -15,13 +15,13 @@ Game_Object::Game_Object(float const x, float const y, Data const& game_data, Da
     sprite_render_texture.create(1280,720);
 }
 
-void Game_Object::set_up_sprite(sf::Texture& texture, float scale)
+void Game_Object::set_up_sprite(sf::Texture&, float)
 {   
     return;
 }
 
 //Empty for the classes that dont override
-void Game_Object::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
+void Game_Object::handle_collision(Game_Object*, Game_Object_Vector&)
 {}
 
 void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, float player_angle, std::vector<float> len_to_wall)
@@ -90,7 +90,7 @@ void Game_Object::render(sf::RenderWindow & window, sf::Vector2f based_vect, flo
     }
 }
 
-sf::Texture const* Game_Object::get_texture(float rotation)
+sf::Texture const* Game_Object::get_texture(float)
 {
     return &game_data.textures.at(data_desc.texture_string);
 }
@@ -122,7 +122,7 @@ bool Game_Object::is_expired() const
     return expired;
 }
 
-void Game_Object::map_collision(Map& map,Game_Object_Vector & game_objects)
+void Game_Object::map_collision(Map&, Game_Object_Vector&)
 {
     return;
 }

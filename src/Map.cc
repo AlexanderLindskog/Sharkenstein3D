@@ -81,7 +81,9 @@ bool Map::has_collided(float x, float y, double radius)
     return false;
 }
 
-void Map::render_map(sf::RenderWindow & window, sf::Vector2f const player_pos_vec, float const player_rot, float const player_radius)
+void Map::render_map(sf::RenderWindow& window,
+                     sf::Vector2f const player_pos_vec,
+                     float const player_rot)
 {
     
     

@@ -41,7 +41,7 @@ void Credits::handle(sf::Event const& event, sf::RenderWindow& window)
     }
 }
 
-void Credits::update(sf::RenderWindow& window, sf::Time const& t_delta)
+void Credits::update(sf::RenderWindow& window, sf::Time const&)
 {
     //Updating the cursors position
     cursor_sprite.setPosition(window.mapPixelToCoords(sf::Mouse::getPosition(window)));

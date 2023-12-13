@@ -15,7 +15,7 @@ Bullet::Bullet(float const x, float const y, Data const& game_data, Data_desc co
 : Dynamic(x, y, game_data, description, angle)
 {}
 
-void Bullet::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>> & object_vector)
+void Bullet::update(sf::Time const& t_delta, std::vector<std::shared_ptr<Game_Object>>&)
 {
     position_vec.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
     position_vec.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();

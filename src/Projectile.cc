@@ -14,13 +14,13 @@ Projectile::Projectile(float const x, float const y, Data const& game_data, Data
 : Dynamic(x, y, game_data, description, angle)
 {}
 
-void Projectile::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
+void Projectile::update(sf::Time const& t_delta, Game_Object_Vector&)
 {
     position_vec.x += speed * cos(2 * M_PI * angle / 360) * t_delta.asSeconds();
     position_vec.y += speed * sin(2 * M_PI * angle / 360) * t_delta.asSeconds();
 }
 
-void Projectile::handle_collision(Game_Object* game_object, Game_Object_Vector & object_vector)
+void Projectile::handle_collision(Game_Object* game_object, Game_Object_Vector& object_vector)
 {
     if(dynamic_cast<Enemy*>(game_object) || dynamic_cast<Player*>(game_object))
     {
@@ -30,7 +30,7 @@ void Projectile::handle_collision(Game_Object* game_object, Game_Object_Vector &
 }
 
 void Projectile::map_collision(Map& map, Game_Object_Vector & object_vector)
-{   
+{
     if( map.has_collided(get_position().x, get_position().y, get_radius() ) == true)
     {   
         expired = true;

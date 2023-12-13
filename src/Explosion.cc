@@ -12,7 +12,7 @@ Explosion::Explosion(float const x, float const y, Data const& game_data, Data_d
     explosion_sound.play();
 }
 
-void Explosion::update(sf::Time const& t_delta, Game_Object_Vector & object_vector)
+void Explosion::update(sf::Time const& t_delta, Game_Object_Vector&)
 {
     time_alive -= t_delta.asSeconds();
 

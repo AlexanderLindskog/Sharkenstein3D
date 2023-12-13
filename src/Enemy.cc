@@ -24,9 +24,8 @@ Enemy::Enemy(float const x, float const y, Data const& game_data, Data_desc cons
          weapon_cooldown{instance_stats.at("weapon_time")}, player_last_seen_at{position_vec}
 {}
 //Function that handle collition with other game objects
-void Enemy::handle_collision(Game_Object* game_object, Game_Object_Vector & game_objects)
+void Enemy::handle_collision(Game_Object* game_object, Game_Object_Vector&)
 {
-    
     //All enemy looses a live when hit with a missile/bullet or the chainsaw
     if(dynamic_cast<Projectile*>(game_object) || dynamic_cast<Chainsaw*>(game_object) || dynamic_cast<Bullet*>(game_object))
     {
@@ -204,7 +203,7 @@ float Enemy::len(sf::Vector2f const vect)
 }
 
 //movement function for all enemys, the enemy takes a small delta step in a given direction
-void Enemy::get_next_movement(sf::Time const& t_delta, Game_Object_Vector & object_vector,
+void Enemy::get_next_movement(sf::Time const& t_delta, Game_Object_Vector&,
                               sf::Vector2f const distance_vec, float const distance_vec_lenght, bool)
 {
     position_vec += speed * t_delta.asSeconds() * distance_vec / distance_vec_lenght;

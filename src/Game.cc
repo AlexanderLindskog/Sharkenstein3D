@@ -118,7 +118,7 @@ Game::Game()
     map.build_texture();
 }
 
-void Game::handle(sf::Event const& event, sf::RenderWindow& window)
+void Game::handle(sf::Event const&, sf::RenderWindow&)
 {}
 
 void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
@@ -211,7 +211,7 @@ void Game::update(sf::RenderWindow&, sf::Time const& t_delta)
 void Game::render(sf::RenderWindow& window)
 {   
     // Render the walls, floor and ceiling
-    map.render_map(window, player->get_position(), player->get_angle(), player->get_radius());
+    map.render_map(window, player->get_position(), player->get_angle());
     
     // Only render the game objects that are in the players fov (90 degrees)
     // do some calculations that are the same for every instans 

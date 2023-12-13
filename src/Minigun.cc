@@ -53,7 +53,7 @@ void Minigun::update(sf::Time const& t_delta,
         }
     }
     //Animation
-    Minigun::animate(t_delta);
+    Minigun::animate();
 }
 
 std::string Minigun::get_type_name() 
@@ -62,7 +62,7 @@ std::string Minigun::get_type_name()
 }
 
 //Changes texture when shooting
-void Minigun::animate(sf::Time const& t_delta)
+void Minigun::animate()
 {
     sf::Vector2u current_image {};
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space) && blink == 1)

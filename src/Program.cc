@@ -10,7 +10,7 @@
 #include <stack>
 #include <memory>
 
-Program::Program(unsigned const screenw, unsigned const screenh) :
+Program::Program() :
     prog_is_running{true}, 
     window{sf::VideoMode(sf::VideoMode::getDesktopMode().width, sf::VideoMode::getDesktopMode().height), "Hajar ibland oss", sf::Style::Fullscreen},
     states{},

@@ -19,7 +19,7 @@ New_hajscore::New_hajscore(int init_incomingscore, int init_new_time)
     New_hajscore::load_data();
 }
 
-void New_hajscore::handle(sf::Event const& event, sf::RenderWindow& window)
+void New_hajscore::handle(sf::Event const& event, sf::RenderWindow&)
 {
     //Read the input text from keyboard. If the user presses
     //the backspace key, whithout having any text in the input
@@ -39,7 +39,7 @@ void New_hajscore::handle(sf::Event const& event, sf::RenderWindow& window)
     }
 }
 
-void New_hajscore::update(sf::RenderWindow&, sf::Time const& t_delta)
+void New_hajscore::update(sf::RenderWindow&, sf::Time const&)
 {}
 
 void New_hajscore::render(sf::RenderWindow& window)

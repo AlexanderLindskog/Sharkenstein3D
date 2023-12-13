@@ -47,7 +47,7 @@ void Rocket_Launcher::update(sf::Time const& t_delta,
     }
 
     //Animation
-    Rocket_Launcher::animate(t_delta);
+    Rocket_Launcher::animate();
 
 }
 
@@ -56,7 +56,7 @@ std::string Rocket_Launcher::get_type_name()
     return "rocket_launcher";
 }
 
-void Rocket_Launcher::animate(sf::Time const& t_delta)
+void Rocket_Launcher::animate()
 {
     sf::Vector2u current_image {};
     current_image.y = 1;
