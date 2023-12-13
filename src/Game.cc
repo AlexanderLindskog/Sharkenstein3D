@@ -293,9 +293,10 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
     // When the player wins, go to the screen where new highscores are entered
     if (player->has_won())
     {
-        sf::Time time1 = clock.getElapsedTime();
+        sf::Time time = clock.getElapsedTime();
+        score -= static_cast<int>(time.asSeconds()) + 100*player->get_hp();
         states.pop();
-        states.push(std::make_shared<New_hajscore>(score - (int) time1.asSeconds() + 100*player->get_hp(), time1.asMilliseconds()));
+        states.push(std::make_shared<New_hajscore>(score, time.asMilliseconds()));
     }
     // When a player dies go to the game over screen
     if (player->is_dead())

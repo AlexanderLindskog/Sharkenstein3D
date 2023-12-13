@@ -86,11 +86,11 @@ std::string Chainsaw::get_status()
     ss << "Time left: ";
     if (weapon_time >10)
     {
-        ss << (int)weapon_time;
+        ss << static_cast<int>(weapon_time);
     }
     else if (weapon_time >1)
     {
-        ss << "0" << (int)weapon_time;
+        ss << "0" << static_cast<int>(weapon_time);
     }
     else
     {
@@ -98,11 +98,10 @@ std::string Chainsaw::get_status()
     }
     ss << ":";
     
-    if (weapon_time - (int)weapon_time > 0.01)
+    if (weapon_time - static_cast<int>(weapon_time) > 0.01)
     {
-        ss << (int)((weapon_time - (int)weapon_time)*10);
+        ss << static_cast<int>((weapon_time - static_cast<int>(weapon_time))*10);
     }
-    
     else
     {
         ss << "0";

@@ -121,7 +121,7 @@ void New_hajscore::render(sf::RenderWindow& window)
     height += 1.5*score_text.getLocalBounds().height;
     width = size.x / 2 - score_text.getLocalBounds().width / 2;
     score_text.setPosition(width, height);
-    score_text.setColor(sf::Color::Red);
+    score_text.setFillColor(sf::Color::Red);
     window.draw(score_text);
 
     //Wrie Press Enter to save
@@ -205,7 +205,9 @@ void New_hajscore::save_data()
     {
         for (unsigned long int i = 0; i < hajscores.size(); i++)
         {
-            HajscoreFile << std::get<0>(hajscores[i]) << "," << std::get<1>(hajscores[i]) << "," << std::get<2>(hajscores[i]) << '\n';
+            HajscoreFile << std::get<0>(hajscores[i]) << ","
+                         << std::get<1>(hajscores[i]) << ","
+                         << std::get<2>(hajscores[i]) << '\n';
         }
     }
     else

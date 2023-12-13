@@ -15,8 +15,8 @@ OBJDIR := objdir
 CCC = g++
 
 # Compiling flags
-CCFLAGS += -MMD -Wno-deprecated-declarations -Wall -Wextra -pedantic \
-	       -std=c++17 -Weffc++ -I$(SFML_ROOT)/include
+CCFLAGS += -MMD -std=c++17 -Wall -Wextra -pedantic -Weffc++ -Wold-style-cast \
+		   -I$(SFML_ROOT)/include
 
 LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window \
 		   -lsfml-system
