@@ -294,7 +294,7 @@ void Game::get_next_state(std::stack<std::shared_ptr<State>>& states)
     if (player->has_won())
     {
         sf::Time time = clock.getElapsedTime();
-        score -= static_cast<int>(time.asSeconds()) + 100*player->get_hp();
+        score -= static_cast<int>(time.asSeconds()) - 100*player->get_hp();
         states.pop();
         states.push(std::make_shared<New_hajscore>(score, time.asMilliseconds()));
     }
